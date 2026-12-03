@@ -1,4 +1,4 @@
-"""Long-form editorial copy for the ScholarSkills hub.
+"""Long-form editorial copy for the catalogue hub.
 
 Kept out of build_site.py so that changing a paragraph does not mean editing the
 renderer. Every string here is display copy: identifiers, DOIs, counts and links
@@ -133,9 +133,9 @@ CONCEPTS = {
 <figcaption>O pesquisador define o problema, supervisiona e pode interromper o ciclo. O agente carrega a skill, consulta o modelo e opera ferramentas; a skill não chama a ferramenta por conta própria. Resultados e registros voltam ao pesquisador para interpretação e validação.</figcaption>
 </figure>
 
-<h2 class="sec-h">O que é uma skill científica no ScholarSkills?</h2>
+<h2 class="sec-h">O que é uma skill científica no {site}?</h2>
 <div class="prose">
-<p>No ScholarSkills, uma skill científica é um pacote documentado que operacionaliza procedimentos metodológicos ou atividades de apoio à pesquisa. A proposta editorial do projeto acrescenta ao formato técnico de Agent Skills requisitos de fundamentação, transparência, avaliação, atribuição de autoria e explicitação de limites.</p>
+<p>No {site}, uma skill científica é um pacote documentado que operacionaliza procedimentos metodológicos ou atividades de apoio à pesquisa. A proposta editorial do projeto acrescenta ao formato técnico de Agent Skills requisitos de fundamentação, transparência, avaliação, atribuição de autoria e explicitação de limites.</p>
 <p>Uma skill deve declarar, conforme sua finalidade: objetivo e condições de uso; entradas e saídas; requisitos e permissões; procedimento e critérios de parada; referências verificáveis; testes e evidências; limites metodológicos, éticos e legais; versão, licença, autoria e citação quando disponível.</p>
 <p class="callout">A operacionalização de um procedimento não garante validade científica nem transforma resultados em evidências confiáveis automaticamente. A responsabilidade pelo desenho, interpretação e avaliação da pesquisa permanece humana.</p>
 </div>
@@ -148,7 +148,7 @@ CONCEPTS = {
 
 <h2 class="sec-h">Base normativa e terminológica</h2>
 <div class="prose">
-<p>A <a href="https://agentskills.io/specification" rel="noopener">especificação aberta Agent Skills</a> define o formato técnico mínimo: um arquivo <code>SKILL.md</code> com frontmatter YAML contendo <code>name</code> e <code>description</code>, além de recursos opcionais. O ScholarSkills acrescenta requisitos editoriais e científicos próprios, descritos na <a href="{policy}">política editorial</a>.</p>
+<p>A <a href="https://agentskills.io/specification" rel="noopener">especificação aberta Agent Skills</a> define o formato técnico mínimo: um arquivo <code>SKILL.md</code> com frontmatter YAML contendo <code>name</code> e <code>description</code>, além de recursos opcionais. O {site} acrescenta requisitos editoriais e científicos próprios, descritos na <a href="{policy}">política editorial</a>.</p>
 <p>README, DOI, testes, revisão por pares e <code>CITATION.cff</code> não são exigências universais da especificação: são escolhas deste projeto para tornar a proveniência e a avaliação explícitas.</p>
 </div>
 <p class="page-back"><a href="{catalogue}">Explorar o catálogo</a></p>
@@ -178,9 +178,9 @@ CONCEPTS = {
 <figcaption>The researcher frames the problem, supervises and can stop the cycle. The agent loads the skill, consults the model and operates tools; the skill does not call the tool on its own. Results and records return to the researcher for interpretation and validation.</figcaption>
 </figure>
 
-<h2 class="sec-h">What is a scientific skill in ScholarSkills?</h2>
+<h2 class="sec-h">What is a scientific skill in {site}?</h2>
 <div class="prose">
-<p>In ScholarSkills, a scientific skill is a documented package that operationalises methodological procedures or research-support activities. The project's editorial proposal adds requirements of grounding, transparency, assessment, authorship and explicit limits to the technical Agent Skills format.</p>
+<p>In {site}, a scientific skill is a documented package that operationalises methodological procedures or research-support activities. The project's editorial proposal adds requirements of grounding, transparency, assessment, authorship and explicit limits to the technical Agent Skills format.</p>
 <p>A skill should state, as its purpose requires: objective and conditions of use; inputs and outputs; requirements and permissions; procedure and stop criteria; verifiable references; tests and evidence; methodological, ethical and legal limits; version, licence, authorship and citation when available.</p>
 <p class="callout">Operationalising a procedure does not guarantee scientific validity, nor does it automatically turn results into reliable evidence. Responsibility for research design, interpretation and assessment remains human.</p>
 </div>
@@ -193,7 +193,7 @@ CONCEPTS = {
 
 <h2 class="sec-h">Normative and terminological basis</h2>
 <div class="prose">
-<p>The open <a href="https://agentskills.io/specification" rel="noopener">Agent Skills specification</a> defines the minimum technical format: a <code>SKILL.md</code> file with YAML frontmatter containing <code>name</code> and <code>description</code>, plus optional resources. ScholarSkills adds its own editorial and scientific requirements, described in the <a href="{policy}">editorial policy</a>.</p>
+<p>The open <a href="https://agentskills.io/specification" rel="noopener">Agent Skills specification</a> defines the minimum technical format: a <code>SKILL.md</code> file with YAML frontmatter containing <code>name</code> and <code>description</code>, plus optional resources. {site} adds its own editorial and scientific requirements, described in the <a href="{policy}">editorial policy</a>.</p>
 <p>README, DOI, tests, peer review and <code>CITATION.cff</code> are not universal requirements of the specification: they are this project's choices for making provenance and assessment explicit.</p>
 </div>
 <p class="page-back"><a href="{catalogue}">Browse the catalogue</a></p>
@@ -403,7 +403,7 @@ EVIDENCE = {
 ABOUT = {
 "pt": """
 <h2 class="sec-h">Escopo</h2><div class="prose">
-<p>O ScholarSkills é um repositório acadêmico aberto de skills para agentes de IA, mantido pelo Laboratório de Humanidades Digitais da Universidade Federal da Bahia (LABHDUFBA), no âmbito da iniciativa Métodos Digitais. Reúne pacotes que operacionalizam procedimentos de pesquisa ou atividades de apoio à pesquisa, com documentação, testes, limites e autoria explícitos.</p>
+<p>O {site} é um repositório acadêmico aberto de skills para agentes de IA, mantido pelo Laboratório de Humanidades Digitais da Universidade Federal da Bahia (LABHDUFBA), no âmbito da iniciativa Métodos Digitais. Reúne pacotes que operacionalizam procedimentos de pesquisa ou atividades de apoio à pesquisa, com documentação, testes, limites e autoria explícitos.</p>
 <p>O catálogo não é um diretório de prompts nem uma loja de plugins. A inclusão de um pacote não implica revisão por pares, replicação ou endosso institucional de seus resultados.</p>
 </div>
 
@@ -442,7 +442,7 @@ ABOUT = {
 "en": """
 <h2 class="sec-h">Scope</h2>
 <div class="prose">
-<p>ScholarSkills is an open academic repository of skills for AI agents, maintained by the Digital Humanities Laboratory of the Federal University of Bahia (LABHDUFBA) within the Métodos Digitais initiative. It gathers packages that operationalise research procedures or research-support activities, with explicit documentation, tests, limits and authorship.</p>
+<p>{site} is an open academic repository of skills for AI agents, maintained by the Digital Humanities Laboratory of the Federal University of Bahia (LABHDUFBA) within the Métodos Digitais initiative. It gathers packages that operationalise research procedures or research-support activities, with explicit documentation, tests, limits and authorship.</p>
 <p>The catalogue is neither a prompt directory nor a plugin store. Inclusion does not imply peer review, replication or institutional endorsement of a package's results.</p>
 </div>
 

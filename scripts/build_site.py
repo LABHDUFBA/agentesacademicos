@@ -302,16 +302,16 @@ T_EXTRA = {
   "evidence_teaser_cta": "Ler as dimensões de evidência",
   "page_concepts_h": "Modelos, agentes, skills e ferramentas",
   "page_concepts_p": "O vocabulário mínimo para ler o catálogo sem confundir prompt, plugin, método e ferramenta.",
-  "page_concepts_d": "Definições de LLM, agente, skill e ferramenta, o que é uma skill científica no ScholarSkills e o diagrama do ciclo de uso.",
+  "page_concepts_d": "Definições de LLM, agente, skill e ferramenta, o que é uma skill científica neste catálogo e o diagrama do ciclo de uso.",
   "page_using_h": "Como utilizar uma skill",
   "page_using_p": "Do clone à verificação de que o agente reconheceu a skill, sem confundir instalação com ativação.",
   "page_using_d": "Guia para obter, instalar, ativar, verificar e citar uma skill científica em agentes compatíveis com Agent Skills.",
   "page_evidence_h": "Evidências e maturidade",
   "page_evidence_p": "Seis dimensões independentes, com o que cada uma exige e o que o catálogo registra hoje.",
-  "page_evidence_d": "Dimensões de evidência do ScholarSkills: conformidade estrutural, testes funcionais, avaliação metodológica, revisão por pares, reexecução e replicação.",
-  "page_about_h": "Sobre o ScholarSkills",
+  "page_evidence_d": "Dimensões de evidência do catálogo: conformidade estrutural, testes funcionais, avaliação metodológica, revisão por pares, reexecução e replicação.",
+  "page_about_h": "Sobre o projeto",
   "page_about_p": "Escopo, equipe, governança, licenças, acessibilidade e como citar o projeto.",
-  "page_about_d": "Informações institucionais e editoriais do ScholarSkills, iniciativa do LABHDUFBA.",
+  "page_about_d": "Informações institucionais e editoriais do catálogo, iniciativa do LABHDUFBA.",
   "footer_policy": "Política editorial", "footer_registry": "Catálogo JSON",
   "footer_github": "GitHub", "footer_about": "Sobre", "footer_license": "Licença",
   "lang_aria": "Mudar para inglês", "menu_aria": "Navegação principal",
@@ -393,16 +393,16 @@ T_EXTRA = {
   "evidence_teaser_cta": "Read the evidence dimensions",
   "page_concepts_h": "Models, agents, skills and tools",
   "page_concepts_p": "The minimum vocabulary for reading the catalogue without confusing prompt, plugin, method and tool.",
-  "page_concepts_d": "Definitions of LLM, agent, skill and tool, what a scientific skill is in ScholarSkills, and the use-cycle diagram.",
+  "page_concepts_d": "Definitions of LLM, agent, skill and tool, what a scientific skill is in this catalogue, and the use-cycle diagram.",
   "page_using_h": "How to use a skill",
   "page_using_p": "From clone to checking that the agent recognised the skill, without confusing installation with activation.",
   "page_using_d": "A guide to obtaining, installing, activating, checking and citing a scientific skill in Agent Skills-compatible agents.",
   "page_evidence_h": "Evidence and maturity",
   "page_evidence_p": "Six independent dimensions, what each requires and what the catalogue records today.",
-  "page_evidence_d": "ScholarSkills evidence dimensions: structural conformance, functional tests, methodological assessment, peer review, re-execution and replication.",
-  "page_about_h": "About ScholarSkills",
+  "page_evidence_d": "Evidence dimensions of the catalogue: structural conformance, functional tests, methodological assessment, peer review, re-execution and replication.",
+  "page_about_h": "About the project",
   "page_about_p": "Scope, team, governance, licences, accessibility and how to cite the project.",
-  "page_about_d": "Institutional and editorial information for ScholarSkills, a LABHDUFBA initiative.",
+  "page_about_d": "Institutional and editorial information for the catalogue, a LABHDUFBA initiative.",
   "footer_policy": "Editorial policy", "footer_registry": "JSON catalogue",
   "footer_github": "GitHub", "footer_about": "About", "footer_license": "Licence",
   "lang_aria": "Switch to Portuguese", "menu_aria": "Main navigation",
@@ -479,6 +479,12 @@ def alt_path(page: str, lang: str, slug: str | None = None) -> str:
 
 def canonical(page: str, lang: str, hub: dict, slug: str | None = None) -> str:
     target = skill_path(slug, lang) if page == "skill" else page_path(page, lang)
+    # a home canônica é a raiz, não /index.html: dois endereços para o mesmo conteúdo dividem
+    # autoridade e confundem quem cita.
+    for cauda in ("index.html", "en/index.html"):
+        if target == cauda:
+            target = target[: -len("index.html")]
+            break
     return site_root(hub) + target
 
 
@@ -1465,7 +1471,7 @@ def html_head(title: str, description: str, rel: str, lang: str, hub: dict,
 <link rel="alternate" hreflang="pt-BR" href="{esc(pt_url)}">
 <link rel="alternate" hreflang="en" href="{esc(en_url)}">
 <link rel="alternate" hreflang="x-default" href="{esc(pt_url)}">
-<meta property="og:site_name" content="ScholarSkills">
+<meta property="og:site_name" content="{esc(site_name(hub, lang))}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:type" content="website">
@@ -1509,7 +1515,7 @@ def site_header(rel: str, lang: str, hub: dict, page: str = "home",
     return f"""<header class="site"><div class="wrap">
   <a class="brand" href="{rel}{page_path('home', lang)}">
     <span class="mark"><img src="{rel}assets/img/labhd.webp" alt="LABHDUFBA"></span>
-    <span class="brand-name">ScholarSkills<small>{brand_small}</small></span></a>
+    <span class="brand-name">{esc(site_name(hub, lang))}<small>{brand_small}</small></span></a>
   <button class="theme-toggle" id="theme-toggle" type="button"
     aria-label="Alternar tema claro e escuro" title="Tema claro / escuro">
     <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -1724,11 +1730,11 @@ def render_index(reg: dict, lang: str) -> str:
     ordered = sorted(skills, key=lambda s: (0 if s.get("status") == "available" else 1,
                                             0 if s.get("highlight") else 1, s.get("id") or ""))
     title = ((hub.get("title_pt") if lang == "pt" else hub.get("title"))
-             or "ScholarSkills")
+             or site_name(hub, lang))
     jsonld = {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "name": "ScholarSkills",
+        "name": site_name(hub, lang),
         "alternateName": "Métodos Digitais",
         "url": site_root(hub),
         "description": hub.get("description" if lang == "en" else "description_pt", ""),
@@ -1744,7 +1750,7 @@ def render_index(reg: dict, lang: str) -> str:
   <div class="hero-grid">
     <div class="hero-copy">
       <p class="initiative">{esc(t(lang, 'hero_initiative'))}</p>
-      <h1>ScholarSkills</h1>
+      <h1>{esc(site_name(hub, lang))}</h1>
       <p class="hero-sub">{esc(hub.get('tagline_pt' if lang == 'pt' else 'tagline', ''))}</p>
       <p class="lede">{esc(hub.get('description_pt' if lang == 'pt' else 'description', ''))}</p>
       <p class="desc">{esc(t(lang, 'hero_note'))}</p>
@@ -1866,6 +1872,7 @@ def _fill(text: str, lang: str, rel: str, hub: dict) -> str:
         "{contribute}": rel + page_path("contribute", lang),
         "{about}": rel + page_path("about", lang),
         "{concepts}": rel + page_path("concepts", lang),
+        "{site}": site_name(hub, lang),
         "{entenda}": page_path("entenda", lang),
         "{entenda_agentes}": page_path("entenda_agentes", lang),
         "{entenda_funciona}": page_path("entenda_funciona", lang),
@@ -1920,7 +1927,7 @@ def _webpage_ld(page: str, lang: str, hub: dict, title: str, description: str,
         "description": description,
         "url": canonical(page, lang, hub, slug),
         "inLanguage": "pt-BR" if lang == "pt" else "en",
-        "isPartOf": {"@type": "WebSite", "name": "ScholarSkills", "url": site_root(hub)},
+        "isPartOf": {"@type": "WebSite", "name": site_name(hub, lang), "url": site_root(hub)},
     }
 
 
@@ -2560,6 +2567,13 @@ def build(out: Path) -> dict:
         json.dumps(reg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     (out / "sitemap.xml").write_text(sitemap(reg, hub), encoding="utf-8")
+    host = (hub.get("site_url") or "").split("//")[-1].split("/")[0]
+    if host and not host.endswith("github.io"):
+        (out / "CNAME").write_text(host + "\n", encoding="utf-8")
+    elif (out / "CNAME").exists():
+        # sem domínio próprio, um CNAME esquecido no diretório derruba o Pages: o GitHub passa a
+        # servir no domínio do arquivo e a URL antiga deixa de responder.
+        (out / "CNAME").unlink()
     (out / "robots.txt").write_text(
         "User-agent: *\nAllow: /\nSitemap: " + site_root(hub) + "sitemap.xml\n", encoding="utf-8")
 

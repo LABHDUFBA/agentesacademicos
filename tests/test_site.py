@@ -172,6 +172,9 @@ class HubTests(unittest.TestCase):
         for loc in locs:
             self.assertTrue(loc.startswith(prefix), loc)
             rel = loc[len(prefix):]
+            # a home canônica é a raiz do diretório, servida por index.html
+            if rel in ("", "en/"):
+                rel += "index.html"
             self.assertTrue((self.out / rel).is_file(), rel)
 
     def test_accessibility_scaffold(self):
