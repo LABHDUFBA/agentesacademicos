@@ -930,6 +930,34 @@ forçado. Só depois disso a marca nova e a URL nova coincidem.
 
 ---
 
+## Entry 033 — 2026-12-03 — Repositório renomeado para `agentesacademicos`
+
+**Status:** done, com uma perda conhecida
+
+Repositório `LABHDUFBA/scholarskills` → **`LABHDUFBA/agentesacademicos`**. Site em
+`https://labhdufba.github.io/agentesacademicos/`. O nome de exibição continua **Agentes Acadêmicos**;
+o slug do repositório não aceita acento e ficou sem hífen por decisão do Leo.
+
+Atualizados: `site_url` e `repo_url` no registry, os três fallbacks do gerador, os comandos de clone e
+o link do rodapé, `prepare_deposit.py`, `CITATION.cff` e `README.md`.
+
+**O que quebrou, medido:** a URL antiga de Pages (`/scholarskills/`) passou a **404** — o GitHub
+redireciona o repositório (`github.com/LABHDUFBA/scholarskills` → **301**), mas não redireciona Pages
+de projeto. Consequência: links para o site publicados antes de hoje ficam mortos até a virada para o
+domínio próprio. As citações depositadas seguem resolvendo, porque apontam para Zenodo e para
+`github.com`, não para Pages.
+
+Também 404 a tentativa intermediária `/agentes-academicos/` — renomear duas vezes em uma hora deixa um
+caminho morto a mais. Vale como argumento para o domínio próprio: uma vez que a URL não depende do
+nome do repositório, renomeação deixa de ter custo público.
+
+**Verificação:** 12 testes verdes, `--check` estável, CI `validate` e `hub` verdes; `/`,
+`/entenda.html`, `/glossario.html` e `/en/glossary.html` respondem 200 no endereço novo; canônico e
+sitemap apontando para `labhdufba.github.io/agentesacademicos/`; nenhuma ocorrência de
+`agentes-academicos` restante no artefato.
+
+---
+
 ## Next steps (ordered)
 
 1. ~~Operator authorises repository creation (private first)~~ — done, private repository exists.
