@@ -1290,10 +1290,10 @@ summary:focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
 .hero-panel li b{display:block;font-size:0.875rem;color:var(--brand-ink)}
 .hero-panel li span{display:block;font-size:0.8125rem;color:var(--muted);line-height:1.45;margin-top:2px}
 .hero-panel .repo-link{margin-top:12px;font-size:0.75rem}
-@media(max-width:1000px){.hero-grid{grid-template-columns:1fr;gap:24px}
-  /* o percurso é a tese da página: no celular ele vem antes dos parágrafos */
-  .hero-panel{order:1;margin-top:4px}
-  .hero-copy{order:2}}
+@media(max-width:1000px){.hero-grid{grid-template-columns:1fr;gap:28px}
+  /* No celular o percurso vem depois da apresentação: primeiro o leitor sabe onde
+     está; no topo virava um cartão solto antes do título da página. */
+  .hero-panel{order:2;margin-top:2px}}
 .repo-link{font-size:0.8125rem;color:var(--brand-ink);font-weight:600;display:inline-flex;
   align-items:center;min-height:44px}
 .stats-note{margin:12px 0 0;font-size:0.75rem;color:var(--muted);max-width:82ch}
