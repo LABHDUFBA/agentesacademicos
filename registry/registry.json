@@ -1526,7 +1526,7 @@
     "tagline": "Scientific skills for artificial intelligence agents",
     "institution": "Laboratório de Humanidades Digitais — Universidade Federal da Bahia (LABHDUFBA)",
     "description": "An open academic repository of research protocols, procedures and resources organised for use by AI agents. Published packages state their requirements, procedure, evidence, limits, authorship and conditions of reuse.",
-    "site_url": "https://labhdufba.github.io/agentesacademicos/",
+    "site_url": "https://agentes.metodosdigitais.org/",
     "repo_url": "https://github.com/LABHDUFBA/agentesacademicos",
     "submission_url": "https://github.com/LABHDUFBA/scholarskills/blob/main/CONTRIBUTING.md",
     "doi_policy": "Um DOI de conceito e um de versão por skill, mais um do catálogo. Cada skill evolui no próprio ciclo: nova versão de uma não altera o DOI das outras.",
@@ -1556,7 +1556,7 @@
     "institution_short": "LABHDUFBA · UFBA",
     "short_name": "Agentes Acadêmicos",
     "short_name_en": "Agentes Acadêmicos",
-    "brand_note": "Nome de exibição: 'Agentes Acadêmicos', igual nos dois idiomas — a marca não se traduz; o que se traduz é a tagline. 'Métodos Digitais' permanece como nome da iniciativa do LABHDUFBA. O identificador técnico não muda: repositório 'scholarskills', prefixo SS-NNNN e os DOI já depositados. Endereço definitivo previsto: https://agentes.metodosdigitais.org/ — enquanto o CNAME não resolver, site_url continua a URL de Pages, e o build só gera o arquivo CNAME quando site_url apontar para o domínio próprio. Citações e metadados de versões arquivadas que dizem 'ScholarSkills' ou 'Métodos Digitais' não são reescritos retroativamente: são registro de depósito.",
+    "brand_note": "Nome de exibição: 'Agentes Acadêmicos', igual nos dois idiomas — a marca não se traduz; o que se traduz é a tagline. 'Métodos Digitais' permanece como nome da iniciativa do LABHDUFBA. O identificador técnico do depósito é o que está congelado: prefixo SS-NNNN e os DOI já publicados; o repositório foi renomeado para 'agentesacademicos' em 2026-12-03. Endereço canônico: https://agentes.metodosdigitais.org/ (CNAME para labhdufba.github.io, arquivo CNAME gerado pelo build). Citações e metadados de versões arquivadas que dizem 'ScholarSkills', 'Métodos Digitais' ou apontam para a URL antiga de Pages não são reescritos retroativamente: são registro de depósito.",
     "authors": [
       {
         "name": "Leonardo Fernandes Nascimento",
