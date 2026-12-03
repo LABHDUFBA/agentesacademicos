@@ -96,9 +96,9 @@ def metadata(root: Path, version: str) -> dict:
         "keywords": ["agent skills", "research methods", "reproducibility", "open science",
                      "digital humanities", "methodology"],
         "related_identifiers": [
-            {"identifier": "https://github.com/LABHDUFBA/scholarskills",
+            {"identifier": "https://github.com/LABHDUFBA/agentesacademicos",
              "relation": "isSupplementTo", "scheme": "url"},
-            {"identifier": "https://labhdufba.github.io/scholarskills/",
+            {"identifier": "https://labhdufba.github.io/agentesacademicos/",
              "relation": "isDocumentedBy", "scheme": "url"},
         ],
     }
@@ -172,7 +172,7 @@ def main(argv=None) -> int:
         "metadata": meta,
         "archive": {"name": zipname, "sha256": digest,
                     "size_bytes": target.stat().st_size},
-        "source": {"repository": "https://github.com/LABHDUFBA/scholarskills",
+        "source": {"repository": "https://github.com/LABHDUFBA/agentesacademicos",
                    "commit": commit, "generated": datetime.now(timezone.utc).isoformat()},
         "files": [{"path": f.relative_to(root).as_posix(),
                    "bytes": f.stat().st_size, "sha256": sha256(f)} for f in files],

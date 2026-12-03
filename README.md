@@ -4,7 +4,7 @@ Nome de exibição: **ScholarSkills**, iniciativa **Métodos Digitais** do LABHD
 
 ScholarSkills is a public catalogue of agent skills for research, maintained by the [Digital Humanities Laboratory at the Federal University of Bahia (LABHDUFBA)](https://labhd.ufba.br). Each available skill has its own directory, documentation, tests, version and citation metadata. The project aims to make research procedures inspectable and reproducible; an agent's output does not replace a researcher's judgment.
 
-**Explore the catalogue:** https://labhdufba.github.io/scholarskills/ · **Machine-readable registry:** [`registry/registry.json`](registry/registry.json) · **How to contribute:** [`CONTRIBUTING.md`](CONTRIBUTING.md)
+**Explore the catalogue:** https://labhdufba.github.io/agentesacademicos/ · **Machine-readable registry:** [`registry/registry.json`](registry/registry.json) · **How to contribute:** [`CONTRIBUTING.md`](CONTRIBUTING.md)
 
 ## Available skills
 
@@ -34,7 +34,7 @@ Métodos Digitais keeps these packages in **one Git repository**, rather than re
 Requires Python 3.10+ and Git. Individual skills may require additional dependencies, network access or operator-provided credentials; consult the package README before running it.
 
 ```bash
-git clone https://github.com/LABHDUFBA/scholarskills.git
+git clone https://github.com/LABHDUFBA/agentesacademicos.git
 cd scholarskills
 python3 -m pip install pyyaml
 python3 scientific-agent-skill-development/scripts/validate_skill.py scientific-agent-skill-development
@@ -49,7 +49,7 @@ To validate another package, pass its directory to `validate_skill.py` and run i
 - [`skill-template/`](skill-template/) — starting point for a new package; its placeholders are intentional and it is not an available skill.
 - The seven package directories listed above — available skills and their local evidence.
 - [`scripts/`](scripts/) — site generation and deposit tooling. Deposit and publication require operator authorization.
-- [`site/`](site/) — generated bilingual hub, published through [GitHub Pages](https://labhdufba.github.io/scholarskills/). The registry drives the skill pages.
+- [`site/`](site/) — generated bilingual hub, published through [GitHub Pages](https://labhdufba.github.io/agentesacademicos/). The registry drives the skill pages.
 - [`tests/`](tests/) — tests for repository-level tooling.
 - [`DEPLOYMENT_LOG.md`](DEPLOYMENT_LOG.md) — historical implementation and deposit decisions. Earlier entries describe past states; use the current registry for current status.
 

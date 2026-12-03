@@ -217,7 +217,7 @@ USING = {
 
 <h2 class="sec-h">2. Obtenha o pacote</h2>
 <div class="prose"><p>O repositório reúne todas as skills. Para uma skill isolada, copie apenas o diretório dela.</p></div>
-<pre><code>git clone https://github.com/LABHDUFBA/scholarskills.git
+<pre><code>git clone https://github.com/LABHDUFBA/agentesacademicos.git
 cd scholarskills</code></pre>
 
 <h2 class="sec-h">3. Ative a skill no agente</h2>
@@ -283,7 +283,7 @@ python3 -m pip install -r requirements.txt</code></pre>
 
 <h2 class="sec-h">2. Get the package</h2>
 <div class="prose"><p>The repository holds every skill. For a single skill, copy only its directory.</p></div>
-<pre><code>git clone https://github.com/LABHDUFBA/scholarskills.git
+<pre><code>git clone https://github.com/LABHDUFBA/agentesacademicos.git
 cd scholarskills</code></pre>
 
 <h2 class="sec-h">3. Enable the skill in the agent</h2>
@@ -432,7 +432,7 @@ ABOUT = {
 </div>
 
 <h2 class="sec-h">Contato</h2>
-<div class="prose"><p>Para propor uma skill, relatar um problema ou pedir esclarecimento: <a href="mailto:{email}">{email}</a>. O repositório fica em <a href="{repo}" rel="noopener">github.com/LABHDUFBA/scholarskills</a>.</p></div>
+<div class="prose"><p>Para propor uma skill, relatar um problema ou pedir esclarecimento: <a href="mailto:{email}">{email}</a>. O repositório fica em <a href="{repo}" rel="noopener">github.com/LABHDUFBA/agentesacademicos</a>.</p></div>
 
 <h2 class="sec-h">Histórico e transparência</h2>
 <div class="prose">
@@ -471,7 +471,7 @@ ABOUT = {
 </div>
 
 <h2 class="sec-h">Contact</h2>
-<div class="prose"><p>To propose a skill, report a problem or ask for clarification: <a href="mailto:{email}">{email}</a>. The repository is at <a href="{repo}" rel="noopener">github.com/LABHDUFBA/scholarskills</a>.</p></div>
+<div class="prose"><p>To propose a skill, report a problem or ask for clarification: <a href="mailto:{email}">{email}</a>. The repository is at <a href="{repo}" rel="noopener">github.com/LABHDUFBA/agentesacademicos</a>.</p></div>
 
 <h2 class="sec-h">History and transparency</h2>
 <div class="prose">

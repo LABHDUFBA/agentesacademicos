@@ -454,7 +454,7 @@ ENTENDA_PAGES = ("entenda", "entenda_agentes", "entenda_funciona", "entenda_anat
 
 
 def site_root(hub: dict) -> str:
-    return (hub.get("site_url") or "https://labhdufba.github.io/scholarskills/").rstrip("/") + "/"
+    return (hub.get("site_url") or "https://labhdufba.github.io/agentesacademicos/").rstrip("/") + "/"
 
 
 def page_path(page: str, lang: str) -> str:
@@ -1532,7 +1532,7 @@ def site_header(rel: str, lang: str, hub: dict, page: str = "home",
 
 
 def site_footer(hub: dict, lang: str, rel: str) -> str:
-    repo = (hub.get("repo_url") or "https://github.com/LABHDUFBA/scholarskills").rstrip("/")
+    repo = (hub.get("repo_url") or "https://github.com/LABHDUFBA/agentesacademicos").rstrip("/")
     links = [
         f'<a href="{rel}{page_path("about", lang)}">{t(lang, "footer_about")}</a>',
         f'<a href="{repo}" rel="noopener">{t(lang, "footer_github")}</a>',
@@ -1770,7 +1770,7 @@ def render_index(reg: dict, lang: str) -> str:
         <li><a href="{rel}{page_path('evidence', lang)}"><b>{esc(t(lang, 'hero_panel_3'))}</b>
           <span>{esc(t(lang, 'hero_panel_3d'))}</span></a></li>
       </ol>
-      <a class="repo-link" href="{esc(hub.get('repo_url', 'https://github.com/LABHDUFBA/scholarskills'))}" rel="noopener">{esc(t(lang, 'hero_repo'))} &nearr;</a>
+      <a class="repo-link" href="{esc(hub.get('repo_url', 'https://github.com/LABHDUFBA/agentesacademicos'))}" rel="noopener">{esc(t(lang, 'hero_repo'))} &nearr;</a>
     </aside>
   </div>
   <div class="stats">
@@ -1863,7 +1863,7 @@ def render_index(reg: dict, lang: str) -> str:
 
 
 def _fill(text: str, lang: str, rel: str, hub: dict) -> str:
-    repo = (hub.get("repo_url") or "https://github.com/LABHDUFBA/scholarskills").rstrip("/")
+    repo = (hub.get("repo_url") or "https://github.com/LABHDUFBA/agentesacademicos").rstrip("/")
     values = {
         "{rel}": rel,
         "{catalogue}": rel + page_path("home", lang) + "#skills",
