@@ -1066,6 +1066,31 @@ O h1 continua sendo o único título da página.
 
 ---
 
+## Entry 037 — 2026-12-03 — Robô no cabeçalho, na posição da coroa do Ilê Axé Map
+
+**Status:** done (em produção)
+
+Leo corrigiu o desenho da Entry 036: o robô não pertence ao herói, pertence ao cabeçalho — na mesma
+posição que a coroa ocupa no Ilê Axé Map, isto é, logo à direita do título, fechando o conjunto
+selo + nome.
+
+**O que mudou.** O `h1` do herói voltou a ser texto simples. O robô entrou dentro do link da marca
+(`.brand`), depois do `.brand-name`: selo do LABHD (38 px) → nome e subtítulo → robô. Tamanhos:
+30 px no desktop (traço 3,1 para manter a leitura), 24 px abaixo de 560, 20 px abaixo de 430 e 18 px
+abaixo de 360.
+
+**Custo em espaço, resolvido por medição.** Com o robô, o cabeçalho de 390 px passava para duas linhas
+por 3 px. Abaixo de 430 px o selo do LABHD sai do cabeçalho (nome e robô ficam) e abaixo de 340 px os
+três controles diminuem. Resultado medido: 73 px no desktop e **61 px em 768, 430, 390, 360 e 320 px**,
+sem overflow em nenhuma largura.
+
+**Comparação com o Ilê Axé Map:** lá é `[selo] Ilê Axé Map [coroa] … ações`; aqui é
+`[selo] Agentes Acadêmicos [robô] … ações`. Mesma gramática: emblema institucional, nome, símbolo
+temático. A diferença é que a coroa encosta no lettering e o robô fica separado por 6 px, porque o
+nosso bloco de nome tem duas linhas (nome + LABHDUFBA · UFBA).
+
+---
+
 ## Next steps (ordered)
 
 1. ~~Operator authorises repository creation (private first)~~ — done, private repository exists.
