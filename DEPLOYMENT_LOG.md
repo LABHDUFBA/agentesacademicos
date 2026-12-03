@@ -1166,6 +1166,40 @@ página abre em "O caminho curto"; CI verde no commit `4d0e3a0`; 12 testes passa
 
 ---
 
+## Entry 040 — 2026-12-03 — Pele "caderno de método" na home
+
+**Status:** done (em produção, commits `1ec8b22` e `9849dd8`)
+
+A home passou a usar a paleta e a tipografia testadas no protótipo `prototipo/`. A troca foi de pele,
+não de conteúdo: títulos, textos, fichas, contagens e URLs continuam os mesmos; mudaram a superfície
+(papel `#f5f3ec`, tinta `#101b15`, filete `#d8d5c8`), a escala do `h1` e o tratamento do herói.
+
+**O painel direito deixou de ser onboarding e virou tese.** O antigo "Por onde começar" (três links
+para conceitos, instalação e evidências) foi substituído pelo **percurso numerado** — pergunta,
+método, ferramenta, evidência —, fechado por "Sem o passo 4, o passo 2 é opinião". O trilho de 2px é
+desenhado uma vez em CSS puro (1,4 s) e o segmento final esmaece; com `prefers-reduced-motion` tudo
+aparece já desenhado. Ele **não** lista as skills: com 16 entradas hoje e mais amanhã, uma lista ali
+vira ruído, e o catálogo logo abaixo já faz esse trabalho.
+
+**Tema escuro refeito.** Não é inversão automática: `--bg:#101b15`, `--surface:#152119`,
+`--muted:#a3b2a8`, com `color-scheme` por tema para que barra de rolagem, campos e seleção acompanhem.
+O trilho do percurso media 1,2:1 no escuro e sumia — passou a `color-mix(--link 42%)` a 2px.
+
+**O que quebrou e foi consertado no caminho.**
+
+1. **Duplicação no gerador.** Uma substituição casou duas vezes em `build_site.py` e duplicou um bloco
+   de ~3 mil linhas; o build parou com `SyntaxError`. Restaurado de `HEAD` (2.962 linhas) e reaplicado
+   só o ajuste pretendido. Nada se perdeu, mas o site ficou parado por alguns minutos.
+2. **Ordem no celular.** Eu havia feito o percurso subir antes do título, achando que daria peso à
+   tese. Leo viu e recusou: lia como cartão solto antes de o leitor saber que site era aquele. Voltou
+   para depois dos parágrafos e CTAs (`9849dd8`).
+3. **Cores herdadas do branco.** Cabeçalho e pílula do herói usavam `rgba(255,255,255,…)`, que
+   flutuava sobre o papel. Passaram a `color-mix(var(--bg))` e `var(--surface)`.
+
+**Verificado em produção:** home 200; `h1` a 56,16px em 1440; percurso com 4 estações; estatísticas em
+4 colunas iguais; zero overflow em 390 e 1440; tema escuro trocado pelo próprio botão (`#101b15`);
+ficha de skill e "Como usar" com a pele nova; 12 testes verdes; CI `success`.
+
 ## Next steps (ordered)
 
 1. ~~Operator authorises repository creation (private first)~~ — done, private repository exists.
