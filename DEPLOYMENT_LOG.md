@@ -994,6 +994,48 @@ solução, não um enfeite.
 
 ---
 
+## Entry 035 — 2026-12-03 — Correções da crítica: contraste, cabeçalho mobile e filtros
+
+**Status:** done (em produção)
+
+A crítica com a skill impeccable (28/40, "Bom") produziu cinco problemas prioritários e uma lista de
+observações menores. Esta entrada fecha os três P1 e o essencial dos P2.
+
+**1. Contraste, a raiz era o token de estágio.** Cada cartão carregava `--stage-ink` (tinta escura) no
+`style` embutido, e estilo embutido vence folha de estilo: no tema escuro, tinta escura sobre fundo
+escuro media **1,6:1 a 2,5:1**. O build passou a emitir `--stage-ink-src` e a variante clara `--stage-d`;
+a folha de estilo troca as duas no tema escuro. Mesmo tratamento para `--stage-soft`. Somam-se o skip
+link (branco sobre `#86efac`, 1,4:1), os links do corpo em `--brand` (3,3:1 no branco) e os
+micro-rótulos de 10,5–11,8 px. **Medido: 69 falhas → 0 no escuro; 11 → 0 no claro**, em cinco páginas.
+
+**2. Cabeçalho mobile: de 149 px (PT) e 201 px (EN) para 61 px.** Menu recolhível com `aria-expanded`,
+fechamento por Escape, ao clicar num link e ao alargar a tela; sem JS a navegação continua visível.
+Medido em 320, 360, 390, 560, 768 e 900 px — 61 px em todas; desktop segue em 73 px.
+
+**3. "Por onde começar" não desaparece mais.** Estava com `display:none` abaixo de 1000 px: o melhor
+elemento de onboarding sumia justamente no celular. Agora empilha depois do hero.
+
+**4. Sete controles antes do primeiro resultado.** No celular, os cinco selects ficam atrás de
+"Refinar resultados (5)"; no desktop nada muda. Busca e contagem continuam visíveis.
+
+**5. Hierarquia de títulos.** `<h4>` aberto com `</h3>` fechado nas 16 fichas (HTML desalinhado), e
+`h1 → h3` nas páginas de conceitos. Corrigidos.
+
+**Detector: 367 → 112 achados.** `low-contrast` 142 → 0; `skipped-heading` 34 → 0; `tiny-text` 31 → 6;
+`undersized-ui-text` 48 → 0. Os 112 restantes são estéticos e deliberados: `side-tab` 93 (borda de
+3 px à esquerda nos cartões, marca editorial do catálogo), `border-accent-on-rounded` 9, `em-dash` 6
+(convenção editorial em português), `cramped-padding` 2, `kicker` 2.
+
+**Verificação:** 12 testes verdes, `--check` estável, CI `validate` e `hub` verdes, produção 200 em `/`,
+`/entenda.html` e `/conceitos.html`; teclado testado (Enter abre, Escape fecha, foco no botão); zero
+overflow horizontal em todas as larguras; zero erro de console.
+
+**Pendente:** redesenho da home (composição mais autoral) — exige `PRODUCT.md` antes, porque é mudança de
+mundo visual, não de acabamento. Ficam também a repetição dos seis links do pacote na ficha, o peso
+visual idêntico entre "disponíveis" e "no roadmap" e o detalhe do selo do LABHD no tamanho pequeno.
+
+---
+
 ## Next steps (ordered)
 
 1. ~~Operator authorises repository creation (private first)~~ — done, private repository exists.
