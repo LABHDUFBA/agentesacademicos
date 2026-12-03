@@ -895,6 +895,41 @@ A Fase 1 era a fundação conceitual, e é o que esta entrada entrega.
 
 ---
 
+## Entry 032 — 2026-12-03 — Nome de exibição: "Agentes Acadêmicos"; identificador técnico intacto
+
+**Status:** done (marca em produção); virada de domínio pendente de DNS
+
+Decisão: o nome de exibição passa a ser **Agentes Acadêmicos**, igual em português e inglês — a marca
+não se traduz, a tagline se traduz. O identificador técnico **não** muda: repositório `scholarskills`,
+prefixo `SS-NNNN`, DOI depositados e as seis citações já publicadas, que continuam dizendo
+"ScholarSkills" porque são registro de depósito, não rascunho.
+
+**A mudança cobrou uma dívida.** O gerador tinha **12 pontos com o nome escrito à mão**, apesar da regra
+de que um único helper alimenta marca, `<title>` e metadados: `og:site_name`, a marca do cabeçalho, dois
+campos do JSON-LD, o `<h1>` do herói, o `isPartOf` das páginas de skill e quatro descrições de página.
+Todos passaram a ler `site_name(hub, lang)`; as descrições deixaram de repetir a marca (dizem "neste
+catálogo"). A prosa do `content.py` passou a usar o placeholder `{site}`.
+
+**Endereço.** Domínio definitivo: `https://agentes.metodosdigitais.org/`. Enquanto o CNAME não resolve,
+`site_url` permanece a URL de Pages — canônico apontando para domínio inexistente é pior que canônico
+desatualizado. O build passou a:
+
+- gerar `site/CNAME` quando `site_url` for domínio próprio;
+- **apagar CNAME órfão** quando não for — arquivo esquecido no diretório faz o GitHub servir no domínio
+  do arquivo e derruba a URL antiga;
+- emitir canônico e sitemap da home na raiz (`/` e `/en/`), não em `/index.html`.
+
+**Verificação.** 12 testes verdes; `--check` estável; CI `validate` e `hub` verdes; produção servindo
+"Agentes Acadêmicos" em `<h1>` e `og:site_name`; cabeçalho medido em 1440, 1024, 768, 390 e 320 px sem
+colisão entre marca e menu (a marca ocupa 166 px; altura do cabeçalho caiu de 149 para 109 px a 390 px,
+porque o nome mais longo não força a terceira linha do menu).
+
+**Pendente.** Criar o CNAME no DNS (`agentes` → `labhdufba.github.io`), trocar `site_url` no registry,
+reconstruir (o `CNAME` aparece), e então definir o domínio próprio em Pages → Settings, com HTTPS
+forçado. Só depois disso a marca nova e a URL nova coincidem.
+
+---
+
 ## Next steps (ordered)
 
 1. ~~Operator authorises repository creation (private first)~~ — done, private repository exists.
