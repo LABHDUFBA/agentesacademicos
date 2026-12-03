@@ -271,6 +271,7 @@ T_EXTRA = {
   "evidence_h": "Evidências", "evidence_intro": "O que este pacote registra publicamente, por dimensão. Registro não é o mesmo que qualidade científica.",
   "limits_h": "Limites", "install_h": "Instalação e ativação",
   "install_verify_h": "Verificar a ativação",
+  "install_s0": "Para usar sem instalar, copie o link acima e envie no seu agente.",
   "install_s1": "Copie o diretório do pacote para a pasta de skills do seu agente.",
   "install_s2": "Inicie uma sessão nova para que o agente releia as skills.",
   "install_s3": "Confirme que a skill aparece na lista do ambiente antes de usá-la.",
@@ -303,9 +304,13 @@ T_EXTRA = {
   "page_concepts_h": "Modelos, agentes, skills e ferramentas",
   "page_concepts_p": "O vocabulário mínimo para ler o catálogo sem confundir prompt, plugin, método e ferramenta.",
   "page_concepts_d": "Definições de LLM, agente, skill e ferramenta, o que é uma skill científica neste catálogo e o diagrama do ciclo de uso.",
+  "agent_link_h": "Sem instalar: mande o link para o agente",
+  "agent_link_p": "Copie o endereço abaixo e cole na conversa, com o pedido. Um agente com acesso à web lê o SKILL.md e passa a seguir as instruções naquela sessão. Instalar só é necessário para a skill estar disponível em toda sessão nova.",
+  "copy_agent_link": "Copiar link para o agente",
+  "copy_fail": "Texto selecionado — use Ctrl+C",
   "page_using_h": "Como utilizar uma skill",
-  "page_using_p": "Do clone à verificação de que o agente reconheceu a skill, sem confundir instalação com ativação.",
-  "page_using_d": "Guia para obter, instalar, ativar, verificar e citar uma skill científica em agentes compatíveis com Agent Skills.",
+  "page_using_p": "O caminho curto — mandar o link da skill para o agente — e, se você quiser a skill em toda sessão, a instalação permanente.",
+  "page_using_d": "Como usar uma skill científica passando o link do SKILL.md ao agente, e como instalar de vez em agentes compatíveis com Agent Skills.",
   "page_evidence_h": "Evidências e maturidade",
   "page_evidence_p": "Seis dimensões independentes, com o que cada uma exige e o que o catálogo registra hoje.",
   "page_evidence_d": "Dimensões de evidência do catálogo: conformidade estrutural, testes funcionais, avaliação metodológica, revisão por pares, reexecução e replicação.",
@@ -362,6 +367,7 @@ T_EXTRA = {
   "evidence_h": "Evidence", "evidence_intro": "What this package records publicly, dimension by dimension. A record is not the same as scientific quality.",
   "limits_h": "Limits", "install_h": "Installation and activation",
   "install_verify_h": "Check activation",
+  "install_s0": "To use it without installing, copy the link above and send it to your agent.",
   "install_s1": "Copy the package directory into your agent's skills folder.",
   "install_s2": "Start a new session so the agent re-reads its skills.",
   "install_s3": "Confirm the skill appears in the environment's list before using it.",
@@ -394,9 +400,13 @@ T_EXTRA = {
   "page_concepts_h": "Models, agents, skills and tools",
   "page_concepts_p": "The minimum vocabulary for reading the catalogue without confusing prompt, plugin, method and tool.",
   "page_concepts_d": "Definitions of LLM, agent, skill and tool, what a scientific skill is in this catalogue, and the use-cycle diagram.",
+  "agent_link_h": "Without installing: send the link to the agent",
+  "agent_link_p": "Copy the address below and paste it into the conversation with your request. An agent with web access reads SKILL.md and follows it in that session. Installing is only needed for the skill to be available in every new session.",
+  "copy_agent_link": "Copy link for the agent",
+  "copy_fail": "Text selected — press Ctrl+C",
   "page_using_h": "How to use a skill",
-  "page_using_p": "From clone to checking that the agent recognised the skill, without confusing installation with activation.",
-  "page_using_d": "A guide to obtaining, installing, activating, checking and citing a scientific skill in Agent Skills-compatible agents.",
+  "page_using_p": "The short path — sending the skill link to the agent — and, if you want it in every session, permanent installation.",
+  "page_using_d": "How to use a scientific skill by giving the agent the SKILL.md link, and how to install it permanently in Agent Skills-compatible agents.",
   "page_evidence_h": "Evidence and maturity",
   "page_evidence_p": "Six independent dimensions, what each requires and what the catalogue records today.",
   "page_evidence_d": "Evidence dimensions of the catalogue: structural conformance, functional tests, methodological assessment, peer review, re-execution and replication.",
@@ -664,6 +674,13 @@ html[data-theme=dark] .theme-toggle .i-moon{display:none}
   padding:5px 12px;margin-bottom:16px}
 /* Lockup da marca: selo e robô simétricos — mesmo diâmetro (38 px) e mesma distância
    até o nome (o gap de 11 px do .brand). Ambos centralizados no bloco. */
+.agent-link{margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;
+  background:var(--surface);max-width:760px}
+.agent-link p{margin:0 0 10px;font-size:0.875rem;line-height:1.5;color:var(--muted)}
+.agent-link p b{color:var(--ink)}
+.agent-link-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.agent-link code{flex:1 1 320px;min-width:0;padding:8px 10px;border-radius:8px;background:var(--surface-2, var(--surface));
+  border:1px solid var(--line);font-size:0.8125rem;overflow-wrap:anywhere}
 .brand-title{display:inline-block}
 .brand-bot{width:38px;height:38px;flex:0 0 auto;color:var(--brand-ink);display:block;
   align-self:center;
@@ -2486,6 +2503,8 @@ def render_skill(s: dict, hub: dict, stages: dict, lang: str, reg_disc: dict = N
     reqs_html = render_requirements(s, lang)
     repo = (s.get("repository") or "").rstrip("/")
     pkg = f"{repo}/tree/main/{s.get('slug')}"
+    raw_url = ((hub.get("repo_url") or repo).rstrip("/")
+               + f"/raw/main/{s.get('slug')}/SKILL.md")
     doi = s.get("doi_version")
     jsonld = {
         "@context": "https://schema.org",
@@ -2553,6 +2572,14 @@ def render_skill(s: dict, hub: dict, stages: dict, lang: str, reg_disc: dict = N
     <a class="btn" href="#cite">{esc(t(lang, 'skill_actions_cite'))}</a>
   </div>
   {f'<div class="stack" style="margin-top:14px">{icons}</div>' if icons else ''}
+  <div class="agent-link">
+    <p><b>{t(lang,'agent_link_h')}.</b> {t(lang,'agent_link_p')}</p>
+    <div class="agent-link-row">
+      <code id="agent-url">{esc(raw_url)}</code>
+      <button class="btn" data-copy="agent-url" data-label="{esc(t(lang,'copy_agent_link'))}"
+        data-done="{esc(t(lang,'copied'))}" data-fail="{esc(t(lang,'copy_fail'))}">{t(lang,'copy_agent_link')}</button>
+    </div>
+  </div>
 </div></section>
 
 <main id="main" class="wrap"><div class="cols">
@@ -2566,6 +2593,7 @@ def render_skill(s: dict, hub: dict, stages: dict, lang: str, reg_disc: dict = N
     <h2 class="sec" id="install">{t(lang,'install_h')}</h2>
     {install_block}
     <ol class="steps install-steps">
+      <li>{esc(t(lang,'install_s0'))}</li>
       <li>{esc(t(lang,'install_s1'))}</li>
       <li>{esc(t(lang,'install_s2'))}</li>
       <li>{esc(t(lang,'install_s3'))}</li>
@@ -2598,14 +2626,14 @@ def render_skill(s: dict, hub: dict, stages: dict, lang: str, reg_disc: dict = N
     <h2 class="sec" id="cite">{t(lang,'cite_h')}</h2>
     <blockquote id="cite-text">{esc(cite or title)}</blockquote>
     <button class="btn" data-copy="cite-text" data-label="{esc(t(lang,'copy_cite'))}"
-      data-done="{esc(t(lang,'copied'))}" style="margin-top:10px">{t(lang,'copy_cite')}</button>
+      data-done="{esc(t(lang,'copied'))}" data-fail="{esc(t(lang,'copy_fail'))}" style="margin-top:10px">{t(lang,'copy_cite')}</button>
     <p class="note">{('DOI: ' + esc(doi)) if doi else t(lang,'no_doi')}</p>
     <p class="note">{esc(t(lang, 'cite_note'))}</p>
     <details class="bibtex">
       <summary>{esc(t(lang, 'cite_bibtex'))}</summary>
       <pre><code id="bibtex-text">{esc(bibtex_of(s))}</code></pre>
       <button class="btn" data-copy="bibtex-text" data-label="{esc(t(lang,'copy_bibtex'))}"
-        data-done="{esc(t(lang,'copied'))}">{t(lang,'copy_bibtex')}</button>
+        data-done="{esc(t(lang,'copied'))}" data-fail="{esc(t(lang,'copy_fail'))}">{t(lang,'copy_bibtex')}</button>
     </details>
 
     <h2 class="sec">{t(lang,'package_links_h')}</h2>

@@ -202,7 +202,17 @@ CONCEPTS = {
 
 USING = {
 "pt": """
-<h2 class="sec-h">Antes de começar</h2>
+<h2 class="sec-h">O caminho curto</h2>
+<div class="prose">
+<p>Na maioria dos casos não é preciso instalar nada. Cada ficha de skill traz um endereço fixo do <code>SKILL.md</code>, no formato <code>{repo}/raw/main/&lt;skill&gt;/SKILL.md</code>. Copie esse endereço e cole na conversa com o seu agente, junto do pedido:</p>
+</div>
+<pre><code>Leia as instruções em &lt;endereço do SKILL.md&gt; e use essa skill para &lt;sua tarefa&gt;.</code></pre>
+<div class="prose">
+<p>Um agente com acesso à web abre o arquivo, segue o que está escrito e passa a trabalhar com o método naquela sessão. Vale para uma conversa: em uma sessão nova, o agente não guarda o que leu antes. Se você quer a skill disponível sempre, sem repetir o link, siga a instalação mais abaixo.</p>
+<p>Duas checagens que valem o pedido: peça que o agente resuma em três linhas o que a skill manda fazer antes de executar qualquer coisa, e desconfie se ele prometer o que a skill não promete.</p>
+</div>
+
+<h2 class="sec-h">Instalação permanente (opcional)</h2>
 <div class="prose">
 <p>Uma skill não é um programa que se instala e roda sozinho. Ela é um conjunto de instruções e, às vezes, de scripts que um agente lê para conduzir uma tarefa. Instalar uma skill significa colocá-la onde o agente procura por skills; usá-la significa pedir ao agente que a consulte e conferir o que ele fez.</p>
 <p>Você precisa de três coisas: <b>Python 3.10 ou superior</b> para os pacotes que trazem scripts, <b>Git</b> para obter o repositório e um <b>agente compatível com Agent Skills</b>. Algumas skills pedem rede ou credenciais próprias; a página de cada pacote lista o que é obrigatório e o que é condicional.</p>
@@ -218,7 +228,7 @@ USING = {
 <h2 class="sec-h">2. Obtenha o pacote</h2>
 <div class="prose"><p>O repositório reúne todas as skills. Para uma skill isolada, copie apenas o diretório dela.</p></div>
 <pre><code>git clone https://github.com/LABHDUFBA/agentesacademicos.git
-cd scholarskills</code></pre>
+cd agentesacademicos</code></pre>
 
 <h2 class="sec-h">3. Ative a skill no agente</h2>
 <div class="prose"><p><b>Hermes Agent:</b></p></div>
@@ -268,7 +278,17 @@ python3 -m pip install -r requirements.txt</code></pre>
 <p class="page-back"><a href="{catalogue}">Ver as skills disponíveis</a></p>
 """,
 "en": """
-<h2 class="sec-h">Before you start</h2>
+<h2 class="sec-h">The short path</h2>
+<div class="prose">
+<p>In most cases there is nothing to install. Every skill page carries a stable address for its <code>SKILL.md</code>, in the form <code>{repo}/raw/main/&lt;skill&gt;/SKILL.md</code>. Copy that address and paste it into the conversation with your agent, together with the request:</p>
+</div>
+<pre><code>Read the instructions at &lt;SKILL.md address&gt; and use this skill for &lt;your task&gt;.</code></pre>
+<div class="prose">
+<p>An agent with web access opens the file, follows what is written and works with the method in that session. This holds for one conversation: in a new session the agent does not keep what it read before. If you want the skill available every time without repeating the link, follow the installation below.</p>
+<p>Two checks worth asking for: have the agent summarise in three lines what the skill tells it to do before it executes anything, and be sceptical if it promises what the skill does not promise.</p>
+</div>
+
+<h2 class="sec-h">Permanent installation (optional)</h2>
 <div class="prose">
 <p>A skill is not a program that installs and runs by itself. It is a set of instructions, sometimes with scripts, that an agent reads to carry out a task. Installing a skill means placing it where the agent looks for skills; using it means asking the agent to consult it and checking what the agent did.</p>
 <p>You need three things: <b>Python 3.10 or newer</b> for packages with scripts, <b>Git</b> to obtain the repository and an <b>Agent Skills-compatible agent</b>. Some skills need network access or their own credentials; each package page lists what is required and what is conditional.</p>
@@ -284,7 +304,7 @@ python3 -m pip install -r requirements.txt</code></pre>
 <h2 class="sec-h">2. Get the package</h2>
 <div class="prose"><p>The repository holds every skill. For a single skill, copy only its directory.</p></div>
 <pre><code>git clone https://github.com/LABHDUFBA/agentesacademicos.git
-cd scholarskills</code></pre>
+cd agentesacademicos</code></pre>
 
 <h2 class="sec-h">3. Enable the skill in the agent</h2>
 <div class="prose"><p><b>Hermes Agent:</b></p></div>

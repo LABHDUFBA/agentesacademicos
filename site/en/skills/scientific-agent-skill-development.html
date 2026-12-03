@@ -21,10 +21,10 @@
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="../../assets/fonts/heebo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/signika.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/style.css?v=e617940c9c">
+<link rel="stylesheet" href="../../assets/style.css?v=0bc6cebcc9">
 <link rel="icon" href="../../assets/img/labhd.png">
 <script>try{var t=localStorage.getItem('smd-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Scientific Agent Skill Development and Validation Protocol","identifier":"SS-0000","version":"1.0.0","description":"Meta-skill that lets an agent create, document, test and prepare a scientific skill for deposit.","codeRepository":"https://github.com/LABHDUFBA/scholarskills","license":"MIT","author":[{"@type":"Person","name":"Leonardo Fernandes Nascimento","@id":"https://orcid.org/0000-0003-2929-1115"},{"@type":"Person","name":"Eric Brasil","@id":"https://orcid.org/0000-0001-5067-8475"},{"@type":"Person","name":"Ricardo Sodré","@id":"https://orcid.org/0000-0003-3107-3686"}],"datePublished":"2026-11-24","sameAs":"https://doi.org/10.5281/zenodo.24505398"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Scientific Agent Skill Development and Validation Protocol","identifier":"SS-0000","version":"1.0.0","description":"Meta-skill that lets an agent create, document, test and prepare a scientific skill for deposit.","codeRepository":"https://github.com/LABHDUFBA/agentesacademicos","license":"MIT","author":[{"@type":"Person","name":"Leonardo Fernandes Nascimento","@id":"https://orcid.org/0000-0003-2929-1115"},{"@type":"Person","name":"Eric Brasil","@id":"https://orcid.org/0000-0001-5067-8475"},{"@type":"Person","name":"Ricardo Sodré","@id":"https://orcid.org/0000-0003-3107-3686"}],"datePublished":"2026-11-24","sameAs":"https://doi.org/10.5281/zenodo.24505398"}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -70,12 +70,20 @@
     <span>MIT</span>
   </div>
   <div class="skill-actions">
-    <a class="btn" href="https://github.com/LABHDUFBA/scholarskills" rel="noopener">View repository &nearr;</a>
-    <a class="btn" href="https://github.com/LABHDUFBA/scholarskills/tree/main/scientific-agent-skill-development" rel="noopener">View package &nearr;</a>
+    <a class="btn" href="https://github.com/LABHDUFBA/agentesacademicos" rel="noopener">View repository &nearr;</a>
+    <a class="btn" href="https://github.com/LABHDUFBA/agentesacademicos/tree/main/scientific-agent-skill-development" rel="noopener">View package &nearr;</a>
     <a class="btn primary" href="#install">Install</a>
     <a class="btn" href="#cite">Cite</a>
   </div>
   <div class="stack" style="margin-top:14px"><span class="chip" ><img src="../../assets/img/python.png" alt="" width="18" height="18" loading="lazy" decoding="async"><b>Python</b></span><span class="chip" ><img src="../../assets/img/github.png" alt="" width="18" height="18" loading="lazy" decoding="async"><b>GitHub</b></span></div>
+  <div class="agent-link">
+    <p><b>Without installing: send the link to the agent.</b> Copy the address below and paste it into the conversation with your request. An agent with web access reads SKILL.md and follows it in that session. Installing is only needed for the skill to be available in every new session.</p>
+    <div class="agent-link-row">
+      <code id="agent-url">https://github.com/LABHDUFBA/agentesacademicos/raw/main/scientific-agent-skill-development/SKILL.md</code>
+      <button class="btn" data-copy="agent-url" data-label="Copy link for the agent"
+        data-done="Copied" data-fail="Text selected — press Ctrl+C">Copy link for the agent</button>
+    </div>
+  </div>
 </div></section>
 
 <main id="main" class="wrap"><div class="cols">
@@ -112,10 +120,11 @@
 </div>
 
     <h2 class="sec" id="install">Installation and activation</h2>
-    <pre><code>git clone https://github.com/LABHDUFBA/scholarskills.git
-cd scholarskills/scientific-agent-skill-development
+    <pre><code>git clone https://github.com/LABHDUFBA/agentesacademicos.git
+cd agentesacademicos/scientific-agent-skill-development
 python3 -m pip install pyyaml</code></pre>
     <ol class="steps install-steps">
+      <li>To use it without installing, copy the link above and send it to your agent.</li>
       <li>Copy the package directory into your agent&#x27;s skills folder.</li>
       <li>Start a new session so the agent re-reads its skills.</li>
       <li>Confirm the skill appears in the environment&#x27;s list before using it.</li>
@@ -132,7 +141,7 @@ python3 -m pip install pyyaml</code></pre>
     <p class="note">What this package records publicly, dimension by dimension. A record is not the same as scientific quality.</p>
     <ul class="dims-list"><li><div class="dim-line"><b>Structural conformance</b><span class="ev yes">Recorded</span></div><p>validate_skill.py: PASS, 0 avisos; local run on 2026-11-26.</p><p class="dim-req">Validator applied, specification version and result recorded.</p></li><li><div class="dim-line"><b>Functional tests</b><span class="ev yes">Recorded</span></div><p>21 protocol tests and 8 example tests, environment recorded on 2026-11-24.</p><p class="dim-req">Positive, negative and edge cases; environment, result and date recorded.</p></li><li><div class="dim-line"><b>Methodological assessment</b><span class="ev no">Not recorded</span></div><p>Not recorded.</p><p class="dim-req">Protocol, benchmark, adequate metrics and limitations.</p></li><li><div class="dim-line"><b>Peer review</b><span class="ev no">Not recorded</span></div><p>Not recorded.</p><p class="dim-req">Editorial policy, authorised reports, version and decision.</p></li><li><div class="dim-line"><b>Independent re-execution</b><span class="ev no">Not recorded</span></div><p>Not recorded.</p><p class="dim-req">Non-author executor, environment, version, results and divergences.</p></li><li><div class="dim-line"><b>Scientific replication</b><span class="ev no">Not recorded</span></div><p>Not recorded.</p><p class="dim-req">Where applicable, assessment on new data or a new study under a defined protocol.</p></li></ul>
     <p class="note">The environment, command and output are in tests/RESULTS.md.
-      <a href="https://github.com/LABHDUFBA/scholarskills/blob/main/scientific-agent-skill-development/tests/RESULTS.md" rel="noopener">tests/RESULTS.md &nearr;</a></p>
+      <a href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/scientific-agent-skill-development/tests/RESULTS.md" rel="noopener">tests/RESULTS.md &nearr;</a></p>
 
     <h2 class="sec">Limits</h2>
     <p>A passing validation does not validate the method: it proves structure, not truth. Peer review and replication are social processes with their own record. The ethics checklist is a floor, not a substitute for an ethics committee. Metadata schemas age; the script records the specification version it used.</p>
@@ -146,9 +155,9 @@ python3 -m pip install pyyaml</code></pre>
     <p class="note">Licence: <b>MIT</b></p>
 
     <h2 class="sec" id="cite">How to cite</h2>
-    <blockquote id="cite-text">Nascimento, L. F.; Brasil, E.; Sodré, R. (2026). Scientific Agent Skill Development and Validation Protocol (ScholarSkills SS-0000, version 1.0.0) [Software]. Digital Humanities Laboratory, Federal University of Bahia. https://github.com/LABHDUFBA/scholarskills. DOI: 10.5281/zenodo.24505398</blockquote>
+    <blockquote id="cite-text">Nascimento, L. F.; Brasil, E.; Sodré, R. (2026). Scientific Agent Skill Development and Validation Protocol (ScholarSkills SS-0000, version 1.0.0) [Software]. Digital Humanities Laboratory, Federal University of Bahia. https://github.com/LABHDUFBA/agentesacademicos. DOI: 10.5281/zenodo.24505398</blockquote>
     <button class="btn" data-copy="cite-text" data-label="Copy citation"
-      data-done="Copied" style="margin-top:10px">Copy citation</button>
+      data-done="Copied" data-fail="Text selected — press Ctrl+C" style="margin-top:10px">Copy citation</button>
     <p class="note">DOI: 10.5281/zenodo.24505398</p>
     <p class="note">The version DOI identifies the run; the concept DOI gathers the versions.</p>
     <details class="bibtex">
@@ -159,15 +168,15 @@ python3 -m pip install pyyaml</code></pre>
   year = {2026},
   version = {1.0.0},
   publisher = {Digital Humanities Laboratory, Federal University of Bahia},
-  url = {https://github.com/LABHDUFBA/scholarskills},
+  url = {https://github.com/LABHDUFBA/agentesacademicos},
   doi = {10.5281/zenodo.24505398}
 }</code></pre>
       <button class="btn" data-copy="bibtex-text" data-label="Copy BibTeX"
-        data-done="Copied">Copy BibTeX</button>
+        data-done="Copied" data-fail="Text selected — press Ctrl+C">Copy BibTeX</button>
     </details>
 
     <h2 class="sec">Package links</h2>
-    <div class="pkg-links"><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/blob/main/scientific-agent-skill-development/SKILL.md">SKILL.md (procedure)</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/blob/main/scientific-agent-skill-development/README.md">README (usage)</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/blob/main/scientific-agent-skill-development/tests/RESULTS.md">Test results</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/blob/main/scientific-agent-skill-development/LICENSE">Licence</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/blob/main/scientific-agent-skill-development/CITATION.cff">CITATION.cff</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/blob/main/scientific-agent-skill-development/CHANGELOG.md">Changelog</a></div>
+    <div class="pkg-links"><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/scientific-agent-skill-development/SKILL.md">SKILL.md (procedure)</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/scientific-agent-skill-development/README.md">README (usage)</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/scientific-agent-skill-development/tests/RESULTS.md">Test results</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/scientific-agent-skill-development/LICENSE">Licence</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/scientific-agent-skill-development/CITATION.cff">CITATION.cff</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/scientific-agent-skill-development/CHANGELOG.md">Changelog</a></div>
   </div>
 
   <aside class="side" aria-label="Factsheet">
@@ -188,7 +197,7 @@ python3 -m pip install pyyaml</code></pre>
       </dl>
     </div>
     <div class="panel"><h3>Links</h3>
-      <a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/blob/main/scientific-agent-skill-development/SKILL.md">SKILL.md (procedure)</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/blob/main/scientific-agent-skill-development/README.md">README (usage)</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/blob/main/scientific-agent-skill-development/tests/RESULTS.md">Test results</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/blob/main/scientific-agent-skill-development/LICENSE">Licence</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/blob/main/scientific-agent-skill-development/CITATION.cff">CITATION.cff</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/blob/main/scientific-agent-skill-development/CHANGELOG.md">Changelog</a></div>
+      <a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/scientific-agent-skill-development/SKILL.md">SKILL.md (procedure)</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/scientific-agent-skill-development/README.md">README (usage)</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/scientific-agent-skill-development/tests/RESULTS.md">Test results</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/scientific-agent-skill-development/LICENSE">Licence</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/scientific-agent-skill-development/CITATION.cff">CITATION.cff</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/scientific-agent-skill-development/CHANGELOG.md">Changelog</a></div>
     <div class="panel"><h3>Keywords</h3>
       <p class="note">agent skills, research methodology, validation, reproducibility, meta-skill</p></div>
   </aside>
@@ -199,5 +208,5 @@ python3 -m pip install pyyaml</code></pre>
   <span>Original code and documentation: MIT · no tracking, no cookies</span>
   <span>Icons: Zotero (trademark of the Corporation for Digital Scholarship) and Hermes Agent (Nous Research), used only to indicate integration.</span>
 </div></footer>
-<script src="../../assets/app.js?v=e617940c9c"></script>
+<script src="../../assets/app.js?v=0bc6cebcc9"></script>
 </body></html>

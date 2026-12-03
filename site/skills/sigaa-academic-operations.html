@@ -21,10 +21,10 @@
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="../assets/fonts/heebo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/signika.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=e617940c9c">
+<link rel="stylesheet" href="../assets/style.css?v=0bc6cebcc9">
 <link rel="icon" href="../assets/img/labhd.png">
 <script>try{var t=localStorage.getItem('smd-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Operações acadêmicas no SIGAA","identifier":"SS-0015","version":"0.1.0","description":"Preparar e executar com segurança operações de ensino e pesquisa em portais acadêmicos da família SIGAA, com aprovação explícita, divulgação de efeitos colaterais e verificação posterior.","codeRepository":"https://github.com/LABHDUFBA/scholarskills/tree/main/sigaa-academic-operations","license":"MIT","author":[{"@type":"Person","name":"Eric Brasil","@id":"https://orcid.org/0000-0001-5067-8475"},{"@type":"Person","name":"Leonardo Fernandes Nascimento","@id":"https://orcid.org/0000-0003-2929-1115"}],"datePublished":"2026-11-26"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Operações acadêmicas no SIGAA","identifier":"SS-0015","version":"0.1.0","description":"Preparar e executar com segurança operações de ensino e pesquisa em portais acadêmicos da família SIGAA, com aprovação explícita, divulgação de efeitos colaterais e verificação posterior.","codeRepository":"https://github.com/LABHDUFBA/agentesacademicos/tree/main/sigaa-academic-operations","license":"MIT","author":[{"@type":"Person","name":"Eric Brasil","@id":"https://orcid.org/0000-0001-5067-8475"},{"@type":"Person","name":"Leonardo Fernandes Nascimento","@id":"https://orcid.org/0000-0003-2929-1115"}],"datePublished":"2026-11-26"}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Pular para o conteúdo</a>
@@ -70,12 +70,20 @@
     <span>MIT</span>
   </div>
   <div class="skill-actions">
-    <a class="btn" href="https://github.com/LABHDUFBA/scholarskills/tree/main/sigaa-academic-operations" rel="noopener">Ver repositório &nearr;</a>
-    <a class="btn" href="https://github.com/LABHDUFBA/scholarskills/tree/main/sigaa-academic-operations/tree/main/sigaa-academic-operations" rel="noopener">Ver pacote &nearr;</a>
+    <a class="btn" href="https://github.com/LABHDUFBA/agentesacademicos/tree/main/sigaa-academic-operations" rel="noopener">Ver repositório &nearr;</a>
+    <a class="btn" href="https://github.com/LABHDUFBA/agentesacademicos/tree/main/sigaa-academic-operations/tree/main/sigaa-academic-operations" rel="noopener">Ver pacote &nearr;</a>
     <a class="btn primary" href="#install">Instalar</a>
     <a class="btn" href="#cite">Citar</a>
   </div>
   <div class="stack" style="margin-top:14px"><span class="chip" ><img src="../assets/img/python.png" alt="" width="18" height="18" loading="lazy" decoding="async"><b>Python</b></span></div>
+  <div class="agent-link">
+    <p><b>Sem instalar: mande o link para o agente.</b> Copie o endereço abaixo e cole na conversa, com o pedido. Um agente com acesso à web lê o SKILL.md e passa a seguir as instruções naquela sessão. Instalar só é necessário para a skill estar disponível em toda sessão nova.</p>
+    <div class="agent-link-row">
+      <code id="agent-url">https://github.com/LABHDUFBA/agentesacademicos/raw/main/sigaa-academic-operations/SKILL.md</code>
+      <button class="btn" data-copy="agent-url" data-label="Copiar link para o agente"
+        data-done="Copiado" data-fail="Texto selecionado — use Ctrl+C">Copiar link para o agente</button>
+    </div>
+  </div>
 </div></section>
 
 <main id="main" class="wrap"><div class="cols">
@@ -112,10 +120,11 @@
 </div>
 
     <h2 class="sec" id="install">Instalação e ativação</h2>
-    <pre><code>git clone https://github.com/LABHDUFBA/scholarskills.git
-cd scholarskills/sigaa-academic-operations
+    <pre><code>git clone https://github.com/LABHDUFBA/agentesacademicos.git
+cd agentesacademicos/sigaa-academic-operations
 python3 -m unittest discover -s tests -v</code></pre>
     <ol class="steps install-steps">
+      <li>Para usar sem instalar, copie o link acima e envie no seu agente.</li>
       <li>Copie o diretório do pacote para a pasta de skills do seu agente.</li>
       <li>Inicie uma sessão nova para que o agente releia as skills.</li>
       <li>Confirme que a skill aparece na lista do ambiente antes de usá-la.</li>
@@ -132,7 +141,7 @@ python3 -m unittest discover -s tests -v</code></pre>
     <p class="note">O que este pacote registra publicamente, por dimensão. Registro não é o mesmo que qualidade científica.</p>
     <ul class="dims-list"><li><div class="dim-line"><b>Conformidade estrutural</b><span class="ev no">Não registrado</span></div><p></p><p class="dim-req">Validador aplicado, versão da especificação e resultado registrados.</p></li><li><div class="dim-line"><b>Testes funcionais</b><span class="ev no">Não registrado</span></div><p></p><p class="dim-req">Casos positivos, negativos e de borda; ambiente, resultado e data registrados.</p></li><li><div class="dim-line"><b>Avaliação metodológica</b><span class="ev no">Não registrado</span></div><p></p><p class="dim-req">Protocolo, comparação de referência, métricas adequadas e limitações.</p></li><li><div class="dim-line"><b>Revisão por pares</b><span class="ev no">Não registrado</span></div><p></p><p class="dim-req">Política editorial, pareceres autorizados, versão e decisão.</p></li><li><div class="dim-line"><b>Reexecução independente</b><span class="ev no">Não registrado</span></div><p></p><p class="dim-req">Executor não autor, ambiente, versão, resultados e divergências.</p></li><li><div class="dim-line"><b>Replicação científica</b><span class="ev no">Não registrado</span></div><p></p><p class="dim-req">Quando aplicável, avaliação em novos dados ou novo estudo, segundo protocolo definido.</p></li></ul>
     <p class="note">O ambiente, o comando e a saída estão em tests/RESULTS.md.
-      <a href="https://github.com/LABHDUFBA/scholarskills/tree/main/sigaa-academic-operations/blob/main/sigaa-academic-operations/tests/RESULTS.md" rel="noopener">tests/RESULTS.md &nearr;</a></p>
+      <a href="https://github.com/LABHDUFBA/agentesacademicos/tree/main/sigaa-academic-operations/blob/main/sigaa-academic-operations/tests/RESULTS.md" rel="noopener">tests/RESULTS.md &nearr;</a></p>
 
     <h2 class="sec">Limites</h2>
     <p>As evidências ao vivo cobrem apenas a instalação da UNILAB; não foram testados submissão formal PIBIC/PIBITI, upload de arquivos nem alteração ao vivo de notas ou frequência.</p>
@@ -148,7 +157,7 @@ python3 -m unittest discover -s tests -v</code></pre>
     <h2 class="sec" id="cite">Como citar</h2>
     <blockquote id="cite-text">BRASIL, Eric; NASCIMENTO, Leonardo Fernandes. SIGAA Academic Operations (SS-0015), v0.1.0, 2026. LABHDUFBA/UNILAB.</blockquote>
     <button class="btn" data-copy="cite-text" data-label="Copiar citação"
-      data-done="Copiado" style="margin-top:10px">Copiar citação</button>
+      data-done="Copiado" data-fail="Texto selecionado — use Ctrl+C" style="margin-top:10px">Copiar citação</button>
     <p class="note">Sem DOI registrado. O campo fica vazio em vez de carregar um marcador.</p>
     <p class="note">O DOI de versão identifica a execução; o DOI de conceito reúne as versões.</p>
     <details class="bibtex">
@@ -159,14 +168,14 @@ python3 -m unittest discover -s tests -v</code></pre>
   year = {2026},
   version = {0.1.0},
   publisher = {Digital Humanities Laboratory, Federal University of Bahia},
-  url = {https://github.com/LABHDUFBA/scholarskills/tree/main/sigaa-academic-operations}
+  url = {https://github.com/LABHDUFBA/agentesacademicos/tree/main/sigaa-academic-operations}
 }</code></pre>
       <button class="btn" data-copy="bibtex-text" data-label="Copiar BibTeX"
-        data-done="Copiado">Copiar BibTeX</button>
+        data-done="Copiado" data-fail="Texto selecionado — use Ctrl+C">Copiar BibTeX</button>
     </details>
 
     <h2 class="sec">Links do pacote</h2>
-    <div class="pkg-links"><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/tree/main/sigaa-academic-operations/blob/main/sigaa-academic-operations/SKILL.md">SKILL.md (procedimento)</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/tree/main/sigaa-academic-operations/blob/main/sigaa-academic-operations/README.md">README (uso)</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/tree/main/sigaa-academic-operations/blob/main/sigaa-academic-operations/tests/RESULTS.md">Resultados dos testes</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/tree/main/sigaa-academic-operations/blob/main/sigaa-academic-operations/LICENSE">Licença</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/tree/main/sigaa-academic-operations/blob/main/sigaa-academic-operations/CITATION.cff">CITATION.cff</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/tree/main/sigaa-academic-operations/blob/main/sigaa-academic-operations/CHANGELOG.md">Histórico de versões</a></div>
+    <div class="pkg-links"><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/agentesacademicos/tree/main/sigaa-academic-operations/blob/main/sigaa-academic-operations/SKILL.md">SKILL.md (procedimento)</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/agentesacademicos/tree/main/sigaa-academic-operations/blob/main/sigaa-academic-operations/README.md">README (uso)</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/agentesacademicos/tree/main/sigaa-academic-operations/blob/main/sigaa-academic-operations/tests/RESULTS.md">Resultados dos testes</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/agentesacademicos/tree/main/sigaa-academic-operations/blob/main/sigaa-academic-operations/LICENSE">Licença</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/agentesacademicos/tree/main/sigaa-academic-operations/blob/main/sigaa-academic-operations/CITATION.cff">CITATION.cff</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/agentesacademicos/tree/main/sigaa-academic-operations/blob/main/sigaa-academic-operations/CHANGELOG.md">Histórico de versões</a></div>
   </div>
 
   <aside class="side" aria-label="Ficha">
@@ -187,7 +196,7 @@ python3 -m unittest discover -s tests -v</code></pre>
       </dl>
     </div>
     <div class="panel"><h3>Links</h3>
-      <a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/tree/main/sigaa-academic-operations/blob/main/sigaa-academic-operations/SKILL.md">SKILL.md (procedimento)</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/tree/main/sigaa-academic-operations/blob/main/sigaa-academic-operations/README.md">README (uso)</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/tree/main/sigaa-academic-operations/blob/main/sigaa-academic-operations/tests/RESULTS.md">Resultados dos testes</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/tree/main/sigaa-academic-operations/blob/main/sigaa-academic-operations/LICENSE">Licença</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/tree/main/sigaa-academic-operations/blob/main/sigaa-academic-operations/CITATION.cff">CITATION.cff</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/tree/main/sigaa-academic-operations/blob/main/sigaa-academic-operations/CHANGELOG.md">Histórico de versões</a></div>
+      <a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/agentesacademicos/tree/main/sigaa-academic-operations/blob/main/sigaa-academic-operations/SKILL.md">SKILL.md (procedimento)</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/agentesacademicos/tree/main/sigaa-academic-operations/blob/main/sigaa-academic-operations/README.md">README (uso)</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/agentesacademicos/tree/main/sigaa-academic-operations/blob/main/sigaa-academic-operations/tests/RESULTS.md">Resultados dos testes</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/agentesacademicos/tree/main/sigaa-academic-operations/blob/main/sigaa-academic-operations/LICENSE">Licença</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/agentesacademicos/tree/main/sigaa-academic-operations/blob/main/sigaa-academic-operations/CITATION.cff">CITATION.cff</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/agentesacademicos/tree/main/sigaa-academic-operations/blob/main/sigaa-academic-operations/CHANGELOG.md">Histórico de versões</a></div>
     <div class="panel"><h3>Palavras-chave</h3>
       <p class="note">SIGAA, academic portal, teaching operations, research administration, PIBIC, PIBITI</p></div>
   </aside>
@@ -198,5 +207,5 @@ python3 -m unittest discover -s tests -v</code></pre>
   <span>Código e documentação originais: MIT · sem rastreamento, sem cookies</span>
   <span>Ícones: Zotero (marca da Corporation for Digital Scholarship) e Hermes Agent (Nous Research), usados apenas para indicar integração.</span>
 </div></footer>
-<script src="../assets/app.js?v=e617940c9c"></script>
+<script src="../assets/app.js?v=0bc6cebcc9"></script>
 </body></html>

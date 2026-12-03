@@ -17,7 +17,7 @@
       "version": "1.0.0",
       "status": "available",
       "maturity": "tested",
-      "repository": "https://github.com/LABHDUFBA/scholarskills",
+      "repository": "https://github.com/LABHDUFBA/agentesacademicos",
       "doi_version": "10.5281/zenodo.24505398",
       "doi_concept": "10.5281/zenodo.24505397",
       "license": "MIT",
@@ -64,11 +64,11 @@
         "Audit ethics and rights: personal data, consent, copyright, dual use, attribution.",
         "Validate structure, then prepare — never perform — the deposit."
       ],
-      "install": "git clone https://github.com/LABHDUFBA/scholarskills.git\ncd scholarskills/scientific-agent-skill-development\npython3 -m pip install pyyaml",
-      "cite": "Nascimento, L. F.; Brasil, E.; Sodré, R. (2026). Scientific Agent Skill Development and Validation Protocol (ScholarSkills SS-0000, version 1.0.0) [Software]. Digital Humanities Laboratory, Federal University of Bahia. https://github.com/LABHDUFBA/scholarskills. DOI: 10.5281/zenodo.24505398",
+      "install": "git clone https://github.com/LABHDUFBA/agentesacademicos.git\ncd agentesacademicos/scientific-agent-skill-development\npython3 -m pip install pyyaml",
+      "cite": "Nascimento, L. F.; Brasil, E.; Sodré, R. (2026). Scientific Agent Skill Development and Validation Protocol (ScholarSkills SS-0000, version 1.0.0) [Software]. Digital Humanities Laboratory, Federal University of Bahia. https://github.com/LABHDUFBA/agentesacademicos. DOI: 10.5281/zenodo.24505398",
       "links": {
-        "repository": "https://github.com/LABHDUFBA/scholarskills",
-        "path": "https://github.com/LABHDUFBA/scholarskills/tree/main/scientific-agent-skill-development"
+        "repository": "https://github.com/LABHDUFBA/agentesacademicos",
+        "path": "https://github.com/LABHDUFBA/agentesacademicos/tree/main/scientific-agent-skill-development"
       },
       "highlight": true,
       "stage": "writing",
@@ -175,7 +175,7 @@
           "note": "Not recorded."
         }
       },
-      "install_pt": "git clone https://github.com/LABHDUFBA/scholarskills.git\ncd scholarskills/scientific-agent-skill-development\npython3 -m pip install pyyaml"
+      "install_pt": "git clone https://github.com/LABHDUFBA/agentesacademicos.git\ncd agentesacademicos/scientific-agent-skill-development\npython3 -m pip install pyyaml"
     },
     {
       "id": "SS-0001",
@@ -185,7 +185,7 @@
       "version": "1.0.0",
       "status": "available",
       "maturity": "tested",
-      "repository": "https://github.com/LABHDUFBA/scholarskills",
+      "repository": "https://github.com/LABHDUFBA/agentesacademicos",
       "doi_version": "10.5281/zenodo.24505402",
       "doi_concept": "10.5281/zenodo.24505400",
       "license": "MIT",
@@ -217,7 +217,7 @@
       ],
       "skill_spec_version": "agentskills.io specification (accessed 2026-11-24)",
       "compatibility": "Requires Python 3.10+ and network access to api.zotero.org",
-      "evidence": "https://github.com/LABHDUFBA/scholarskills/blob/main/zotero-reference-management/tests/RESULTS.md",
+      "evidence": "https://github.com/LABHDUFBA/agentesacademicos/blob/main/zotero-reference-management/tests/RESULTS.md",
       "deprecated_reason": null,
       "superseded_by": null,
       "added": "2026-11-24",
@@ -230,11 +230,11 @@
         "Write with POST of a JSON array, and only when the key's scope allows it.",
         "Refuse politely: a 403 is reported as a scope limit, never worked around."
       ],
-      "install": "git clone https://github.com/LABHDUFBA/scholarskills.git\ncd scholarskills/zotero-reference-management\npython3 -m pip install -r requirements.txt\nexport ZOTERO_API_KEY=\"...\"\nexport ZOTERO_LIBRARY_ID=\"123456\"\nexport ZOTERO_LIBRARY_TYPE=\"user\"",
+      "install": "git clone https://github.com/LABHDUFBA/agentesacademicos.git\ncd agentesacademicos/zotero-reference-management\npython3 -m pip install -r requirements.txt\nexport ZOTERO_API_KEY=\"...\"\nexport ZOTERO_LIBRARY_ID=\"123456\"\nexport ZOTERO_LIBRARY_TYPE=\"user\"",
       "cite": "Nascimento, L. F.; Brasil, E.; Sodré, R. (2026). Zotero Reference Management (ScholarSkills SS-0001, version 1.0.0) [Software]. Digital Humanities Laboratory, Federal University of Bahia. https://github.com/LABHDUFBA/zotero-reference-management. DOI: 10.5281/zenodo.24505402",
       "links": {
-        "repository": "https://github.com/LABHDUFBA/scholarskills",
-        "path": "https://github.com/LABHDUFBA/scholarskills/tree/main/zotero-reference-management"
+        "repository": "https://github.com/LABHDUFBA/agentesacademicos",
+        "path": "https://github.com/LABHDUFBA/agentesacademicos/tree/main/zotero-reference-management"
       },
       "highlight": true,
       "stage": "foundation",
@@ -265,7 +265,7 @@
         "Recusar com clareza: um 403 é reportado como limite de escopo, jamais contornado."
       ],
       "evidence_pt": "zotero-reference-management/tests/RESULTS.md — 20 testes automatizados, todos verdes, sem acesso à rede.",
-      "install_pt": "git clone https://github.com/LABHDUFBA/scholarskills.git\ncd scholarskills/zotero-reference-management\npython3 -m pip install -r requirements.txt\nexport ZOTERO_API_KEY=\"...\"\nexport ZOTERO_LIBRARY_ID=\"123456\"\nexport ZOTERO_LIBRARY_TYPE=\"user\"",
+      "install_pt": "git clone https://github.com/LABHDUFBA/agentesacademicos.git\ncd agentesacademicos/zotero-reference-management\npython3 -m pip install -r requirements.txt\nexport ZOTERO_API_KEY=\"...\"\nexport ZOTERO_LIBRARY_ID=\"123456\"\nexport ZOTERO_LIBRARY_TYPE=\"user\"",
       "links_pt": {
         "repository": "Repositório",
         "path": "Diretório"
@@ -762,18 +762,18 @@
         }
       ],
       "links": {
-        "repository": "https://github.com/LABHDUFBA/scholarskills",
-        "path": "https://github.com/LABHDUFBA/scholarskills/tree/main/dou-federal-gazette"
+        "repository": "https://github.com/LABHDUFBA/agentesacademicos",
+        "path": "https://github.com/LABHDUFBA/agentesacademicos/tree/main/dou-federal-gazette"
       },
       "links_pt": {
         "repository": "Repositório",
         "path": "Diretório"
       },
-      "install_pt": "git clone https://github.com/LABHDUFBA/scholarskills.git\ncd scholarskills/dou-federal-gazette\npython3 -m pip install -r requirements.txt\nexport PORTAL_TRANSPARENCIA_KEY=\"...\"",
+      "install_pt": "git clone https://github.com/LABHDUFBA/agentesacademicos.git\ncd agentesacademicos/dou-federal-gazette\npython3 -m pip install -r requirements.txt\nexport PORTAL_TRANSPARENCIA_KEY=\"...\"",
       "cite": "NASCIMENTO, Leonardo Fernandes; BRASIL, Eric; SODRÉ, Ricardo. DOU and Federal Covenants for Research Pipelines (SS-0010), v1.0.0, 2026. LABHDUFBA/UFBA. DOI: 10.5281/zenodo.24507969",
       "objective": "Collect DOU publications and federal covenants through official open-data routes, without circumventing access controls and without confusing silence from the source with absence of publication.",
       "paths": [],
-      "repository": "https://github.com/LABHDUFBA/scholarskills/tree/main/dou-federal-gazette",
+      "repository": "https://github.com/LABHDUFBA/agentesacademicos/tree/main/dou-federal-gazette",
       "doi_version": "10.5281/zenodo.24507969",
       "doi_concept": "10.5281/zenodo.24504881",
       "doi_record": "https://zenodo.org/records/24507969",
@@ -812,7 +812,7 @@
           "note": "Not recorded."
         }
       },
-      "install": "git clone https://github.com/LABHDUFBA/scholarskills.git\ncd scholarskills/dou-federal-gazette\npython3 -m pip install -r requirements.txt\nexport PORTAL_TRANSPARENCIA_KEY=\"...\""
+      "install": "git clone https://github.com/LABHDUFBA/agentesacademicos.git\ncd agentesacademicos/dou-federal-gazette\npython3 -m pip install -r requirements.txt\nexport PORTAL_TRANSPARENCIA_KEY=\"...\""
     },
     {
       "id": "SS-0011",
@@ -899,18 +899,18 @@
         }
       ],
       "links": {
-        "repository": "https://github.com/LABHDUFBA/scholarskills",
-        "path": "https://github.com/LABHDUFBA/scholarskills/tree/main/brazilian-fiscal-data"
+        "repository": "https://github.com/LABHDUFBA/agentesacademicos",
+        "path": "https://github.com/LABHDUFBA/agentesacademicos/tree/main/brazilian-fiscal-data"
       },
       "links_pt": {
         "repository": "Repositório",
         "path": "Diretório"
       },
-      "install_pt": "git clone https://github.com/LABHDUFBA/scholarskills.git\ncd scholarskills/brazilian-fiscal-data\npython3 -m pip install -r requirements.txt",
+      "install_pt": "git clone https://github.com/LABHDUFBA/agentesacademicos.git\ncd agentesacademicos/brazilian-fiscal-data\npython3 -m pip install -r requirements.txt",
       "cite": "NASCIMENTO, Leonardo Fernandes; BRASIL, Eric; SODRÉ, Ricardo. Brazilian Fiscal Data (SS-0011), v1.0.0, 2026. LABHDUFBA/UFBA. DOI: 10.5281/zenodo.24505404",
       "objective": "Retrieve fiscal accounts declared by Brazilian states and municipalities in a form whose arithmetic can be audited by a reader.",
       "paths": [],
-      "repository": "https://github.com/LABHDUFBA/scholarskills/tree/main/brazilian-fiscal-data",
+      "repository": "https://github.com/LABHDUFBA/agentesacademicos/tree/main/brazilian-fiscal-data",
       "doi_version": "10.5281/zenodo.24505404",
       "doi_concept": "10.5281/zenodo.24505403",
       "doi_record": "https://zenodo.org/records/24505404",
@@ -949,7 +949,7 @@
           "note": "Not recorded."
         }
       },
-      "install": "git clone https://github.com/LABHDUFBA/scholarskills.git\ncd scholarskills/brazilian-fiscal-data\npython3 -m pip install -r requirements.txt"
+      "install": "git clone https://github.com/LABHDUFBA/agentesacademicos.git\ncd agentesacademicos/brazilian-fiscal-data\npython3 -m pip install -r requirements.txt"
     },
     {
       "id": "SS-0012",
@@ -1016,7 +1016,7 @@
         "digital-humanities",
         "methodology"
       ],
-      "repository": "https://github.com/LABHDUFBA/scholarskills/tree/main/hugo-site-maintenance",
+      "repository": "https://github.com/LABHDUFBA/agentesacademicos/tree/main/hugo-site-maintenance",
       "highlight": true,
       "added": "2026-11-24",
       "requirements": [
@@ -1052,14 +1052,14 @@
         }
       ],
       "links": {
-        "repository": "https://github.com/LABHDUFBA/scholarskills/tree/main/hugo-site-maintenance",
-        "path": "https://github.com/LABHDUFBA/scholarskills/tree/main/hugo-site-maintenance"
+        "repository": "https://github.com/LABHDUFBA/agentesacademicos/tree/main/hugo-site-maintenance",
+        "path": "https://github.com/LABHDUFBA/agentesacademicos/tree/main/hugo-site-maintenance"
       },
       "links_pt": {
         "repository": "Repositório",
         "path": "Diretório"
       },
-      "install_pt": "git clone https://github.com/LABHDUFBA/scholarskills.git\ncd scholarskills/hugo-site-maintenance\npython3 scripts/hugo_audit.py content --public",
+      "install_pt": "git clone https://github.com/LABHDUFBA/agentesacademicos.git\ncd agentesacademicos/hugo-site-maintenance\npython3 scripts/hugo_audit.py content --public",
       "cite": "NASCIMENTO, Leonardo Fernandes; BRASIL, Eric; SODRÉ, Ricardo. Hugo Site Maintenance (SS-0012), v1.0.0, 2026. LABHDUFBA/UFBA. DOI: 10.5281/zenodo.24505406",
       "objective": "Keep a Hugo site correct while it is being edited: inspect before creating, compare published with the clone, and read the deploy run before touching the build.",
       "paths": [
@@ -1103,7 +1103,7 @@
           "note": "Not recorded."
         }
       },
-      "install": "git clone https://github.com/LABHDUFBA/scholarskills.git\ncd scholarskills/hugo-site-maintenance\npython3 scripts/hugo_audit.py content --public"
+      "install": "git clone https://github.com/LABHDUFBA/agentesacademicos.git\ncd agentesacademicos/hugo-site-maintenance\npython3 scripts/hugo_audit.py content --public"
     },
     {
       "id": "SS-0013",
@@ -1170,7 +1170,7 @@
         "education",
         "digital-humanities"
       ],
-      "repository": "https://github.com/LABHDUFBA/scholarskills/tree/main/lattes-cv-editing",
+      "repository": "https://github.com/LABHDUFBA/agentesacademicos/tree/main/lattes-cv-editing",
       "highlight": true,
       "added": "2026-11-24",
       "requirements": [
@@ -1206,14 +1206,14 @@
         }
       ],
       "links": {
-        "repository": "https://github.com/LABHDUFBA/scholarskills/tree/main/lattes-cv-editing",
-        "path": "https://github.com/LABHDUFBA/scholarskills/tree/main/lattes-cv-editing"
+        "repository": "https://github.com/LABHDUFBA/agentesacademicos/tree/main/lattes-cv-editing",
+        "path": "https://github.com/LABHDUFBA/agentesacademicos/tree/main/lattes-cv-editing"
       },
       "links_pt": {
         "repository": "Repositório",
         "path": "Diretório"
       },
-      "install_pt": "git clone https://github.com/LABHDUFBA/scholarskills.git\ncd scholarskills/lattes-cv-editing\npython3 -c \"from lattes_item import Item, validate; print(validate(Item('evento', {'titulo':'X','ano':'2026'})))\"",
+      "install_pt": "git clone https://github.com/LABHDUFBA/agentesacademicos.git\ncd agentesacademicos/lattes-cv-editing\npython3 -c \"from lattes_item import Item, validate; print(validate(Item('evento', {'titulo':'X','ano':'2026'})))\"",
       "cite": "NASCIMENTO, Leonardo Fernandes; BRASIL, Eric; SODRÉ, Ricardo. Lattes CV Editing (SS-0013), v1.0.0, 2026. LABHDUFBA/UFBA. DOI: 10.5281/zenodo.24505408",
       "objective": "Prepare and check items before typing them into a Lattes CV, where no validator will catch a wrong year or a duplicated record.",
       "paths": [
@@ -1257,7 +1257,7 @@
           "note": "Not recorded."
         }
       },
-      "install": "git clone https://github.com/LABHDUFBA/scholarskills.git\ncd scholarskills/lattes-cv-editing\npython3 -c \"from lattes_item import Item, validate; print(validate(Item('evento', {'titulo':'X','ano':'2026'})))\""
+      "install": "git clone https://github.com/LABHDUFBA/agentesacademicos.git\ncd agentesacademicos/lattes-cv-editing\npython3 -c \"from lattes_item import Item, validate; print(validate(Item('evento', {'titulo':'X','ano':'2026'})))\""
     },
     {
       "id": "SS-0014",
@@ -1321,7 +1321,7 @@
       "disciplines": [
         "methodology"
       ],
-      "repository": "https://github.com/LABHDUFBA/scholarskills/tree/main/research-project-repository-organization",
+      "repository": "https://github.com/LABHDUFBA/agentesacademicos/tree/main/research-project-repository-organization",
       "highlight": false,
       "added": "2026-11-25",
       "compatibility": "Python 3.10+ for the optional scaffold script; Git is needed only to inspect version-controlled projects. No network access.",
@@ -1344,15 +1344,15 @@
         }
       ],
       "links": {
-        "repository": "https://github.com/LABHDUFBA/scholarskills",
-        "path": "https://github.com/LABHDUFBA/scholarskills/tree/main/research-project-repository-organization"
+        "repository": "https://github.com/LABHDUFBA/agentesacademicos",
+        "path": "https://github.com/LABHDUFBA/agentesacademicos/tree/main/research-project-repository-organization"
       },
       "links_pt": {
         "repository": "Repositório",
         "path": "Diretório"
       },
-      "install": "git clone https://github.com/LABHDUFBA/scholarskills.git\ncd scholarskills/research-project-repository-organization\npython3 scripts/scaffold_project.py <project-directory> --title \"Project title\"",
-      "install_pt": "git clone https://github.com/LABHDUFBA/scholarskills.git\ncd scholarskills/research-project-repository-organization\npython3 scripts/scaffold_project.py <diretorio-do-projeto> --title \"Título do projeto\"",
+      "install": "git clone https://github.com/LABHDUFBA/agentesacademicos.git\ncd agentesacademicos/research-project-repository-organization\npython3 scripts/scaffold_project.py <project-directory> --title \"Project title\"",
+      "install_pt": "git clone https://github.com/LABHDUFBA/agentesacademicos.git\ncd agentesacademicos/research-project-repository-organization\npython3 scripts/scaffold_project.py <diretorio-do-projeto> --title \"Título do projeto\"",
       "cite": "BRASIL, Eric. Research Repository Setup (ScholarSkills SS-0014), version 0.1.0 [Software]. 2026.",
       "paths": [],
       "doi_version": null,
@@ -1466,7 +1466,7 @@
         "methodology",
         "digital-humanities"
       ],
-      "repository": "https://github.com/LABHDUFBA/scholarskills/tree/main/sigaa-academic-operations",
+      "repository": "https://github.com/LABHDUFBA/agentesacademicos/tree/main/sigaa-academic-operations",
       "highlight": false,
       "added": "2026-11-26",
       "compatibility": "Python 3.10+ for offline checks; a browser session and the account holder's own institutional authentication for live operations. No credentials are stored.",
@@ -1505,14 +1505,14 @@
         }
       ],
       "links": {
-        "repository": "https://github.com/LABHDUFBA/scholarskills/tree/main/sigaa-academic-operations",
-        "path": "https://github.com/LABHDUFBA/scholarskills/tree/main/sigaa-academic-operations"
+        "repository": "https://github.com/LABHDUFBA/agentesacademicos/tree/main/sigaa-academic-operations",
+        "path": "https://github.com/LABHDUFBA/agentesacademicos/tree/main/sigaa-academic-operations"
       },
       "links_pt": {
         "repository": "Repositório",
         "path": "Diretório"
       },
-      "install_pt": "git clone https://github.com/LABHDUFBA/scholarskills.git\ncd scholarskills/sigaa-academic-operations\npython3 -m unittest discover -s tests -v",
+      "install_pt": "git clone https://github.com/LABHDUFBA/agentesacademicos.git\ncd agentesacademicos/sigaa-academic-operations\npython3 -m unittest discover -s tests -v",
       "cite": "BRASIL, Eric; NASCIMENTO, Leonardo Fernandes. SIGAA Academic Operations (SS-0015), v0.1.0, 2026. LABHDUFBA/UNILAB.",
       "paths": [],
       "doi_version": null,
@@ -1528,7 +1528,7 @@
     "description": "An open academic repository of research protocols, procedures and resources organised for use by AI agents. Published packages state their requirements, procedure, evidence, limits, authorship and conditions of reuse.",
     "site_url": "https://agentes.metodosdigitais.org/",
     "repo_url": "https://github.com/LABHDUFBA/agentesacademicos",
-    "submission_url": "https://github.com/LABHDUFBA/scholarskills/blob/main/CONTRIBUTING.md",
+    "submission_url": "https://github.com/LABHDUFBA/agentesacademicos/blob/main/CONTRIBUTING.md",
     "doi_policy": "Um DOI de conceito e um de versão por skill, mais um do catálogo. Cada skill evolui no próprio ciclo: nova versão de uma não altera o DOI das outras.",
     "doi_concept": "10.5281/zenodo.24505393",
     "doi_version": "10.5281/zenodo.24507970",

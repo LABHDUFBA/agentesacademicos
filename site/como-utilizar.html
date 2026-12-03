@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Como utilizar uma skill</title>
-<meta name="description" content="Guia para obter, instalar, ativar, verificar e citar uma skill científica em agentes compatíveis com Agent Skills.">
+<meta name="description" content="Como usar uma skill científica passando o link do SKILL.md ao agente, e como instalar de vez em agentes compatíveis com Agent Skills.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://agentes.metodosdigitais.org/como-utilizar.html">
 <link rel="alternate" hreflang="pt-BR" href="https://agentes.metodosdigitais.org/como-utilizar.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://agentes.metodosdigitais.org/como-utilizar.html">
 <meta property="og:site_name" content="Agentes Acadêmicos">
 <meta property="og:title" content="Como utilizar uma skill">
-<meta property="og:description" content="Guia para obter, instalar, ativar, verificar e citar uma skill científica em agentes compatíveis com Agent Skills.">
+<meta property="og:description" content="Como usar uma skill científica passando o link do SKILL.md ao agente, e como instalar de vez em agentes compatíveis com Agent Skills.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agentes.metodosdigitais.org/como-utilizar.html">
 <meta property="og:locale" content="pt_BR">
@@ -21,10 +21,10 @@
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="assets/fonts/heebo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/signika.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=e617940c9c">
+<link rel="stylesheet" href="assets/style.css?v=0bc6cebcc9">
 <link rel="icon" href="assets/img/labhd.png">
 <script>try{var t=localStorage.getItem('smd-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Como utilizar uma skill","description":"Guia para obter, instalar, ativar, verificar e citar uma skill científica em agentes compatíveis com Agent Skills.","url":"https://agentes.metodosdigitais.org/como-utilizar.html","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Agentes Acadêmicos","url":"https://agentes.metodosdigitais.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Como utilizar uma skill","description":"Como usar uma skill científica passando o link do SKILL.md ao agente, e como instalar de vez em agentes compatíveis com Agent Skills.","url":"https://agentes.metodosdigitais.org/como-utilizar.html","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Agentes Acadêmicos","url":"https://agentes.metodosdigitais.org/"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Pular para o conteúdo</a>
@@ -57,10 +57,20 @@
 </div></header><main id="main" class="wrap page">
   <header class="page-head">
     <h1>Como utilizar uma skill</h1>
-    <p class="lede">Do clone à verificação de que o agente reconheceu a skill, sem confundir instalação com ativação.</p>
+    <p class="lede">O caminho curto — mandar o link da skill para o agente — e, se você quiser a skill em toda sessão, a instalação permanente.</p>
   </header>
 
-<h2 class="sec-h">Antes de começar</h2>
+<h2 class="sec-h">O caminho curto</h2>
+<div class="prose">
+<p>Na maioria dos casos não é preciso instalar nada. Cada ficha de skill traz um endereço fixo do <code>SKILL.md</code>, no formato <code>https://github.com/LABHDUFBA/agentesacademicos/raw/main/&lt;skill&gt;/SKILL.md</code>. Copie esse endereço e cole na conversa com o seu agente, junto do pedido:</p>
+</div>
+<pre><code>Leia as instruções em &lt;endereço do SKILL.md&gt; e use essa skill para &lt;sua tarefa&gt;.</code></pre>
+<div class="prose">
+<p>Um agente com acesso à web abre o arquivo, segue o que está escrito e passa a trabalhar com o método naquela sessão. Vale para uma conversa: em uma sessão nova, o agente não guarda o que leu antes. Se você quer a skill disponível sempre, sem repetir o link, siga a instalação mais abaixo.</p>
+<p>Duas checagens que valem o pedido: peça que o agente resuma em três linhas o que a skill manda fazer antes de executar qualquer coisa, e desconfie se ele prometer o que a skill não promete.</p>
+</div>
+
+<h2 class="sec-h">Instalação permanente (opcional)</h2>
 <div class="prose">
 <p>Uma skill não é um programa que se instala e roda sozinho. Ela é um conjunto de instruções e, às vezes, de scripts que um agente lê para conduzir uma tarefa. Instalar uma skill significa colocá-la onde o agente procura por skills; usá-la significa pedir ao agente que a consulte e conferir o que ele fez.</p>
 <p>Você precisa de três coisas: <b>Python 3.10 ou superior</b> para os pacotes que trazem scripts, <b>Git</b> para obter o repositório e um <b>agente compatível com Agent Skills</b>. Algumas skills pedem rede ou credenciais próprias; a página de cada pacote lista o que é obrigatório e o que é condicional.</p>
@@ -76,7 +86,7 @@
 <h2 class="sec-h">2. Obtenha o pacote</h2>
 <div class="prose"><p>O repositório reúne todas as skills. Para uma skill isolada, copie apenas o diretório dela.</p></div>
 <pre><code>git clone https://github.com/LABHDUFBA/agentesacademicos.git
-cd scholarskills</code></pre>
+cd agentesacademicos</code></pre>
 
 <h2 class="sec-h">3. Ative a skill no agente</h2>
 <div class="prose"><p><b>Hermes Agent:</b></p></div>
@@ -132,5 +142,5 @@ python3 -m pip install -r requirements.txt</code></pre>
   <span>Código e documentação originais: MIT · sem rastreamento, sem cookies</span>
   <span>Ícones: Zotero (marca da Corporation for Digital Scholarship) e Hermes Agent (Nous Research), usados apenas para indicar integração.</span>
 </div></footer>
-<script src="assets/app.js?v=e617940c9c"></script>
+<script src="assets/app.js?v=0bc6cebcc9"></script>
 </body></html>
