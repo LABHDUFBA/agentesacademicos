@@ -662,20 +662,18 @@ html[data-theme=dark] .theme-toggle .i-moon{display:none}
   letter-spacing:.09em;text-transform:uppercase;color:var(--brand-ink);font-weight:700;
   background:#fff;border:1px solid var(--brand-line);border-radius:999px;
   padding:5px 12px;margin-bottom:16px}
-.hero-lockup{display:flex;align-items:center;gap:14px}
-.hero-seal{width:48px;height:48px;border-radius:50%;flex:0 0 auto;display:block}
-/* 0 1 auto: o lockup abraça o título, e o robô fica ao lado dele em vez de flutuar na borda */
-.hero-lockup h1{flex:0 1 auto;min-width:0;margin:0}
-/* medalhão claro espelhando o selo escuro: dá peso ao robô e faz o visor verde aparecer */
-/* mesmo diâmetro do selo (48 px): o par fecha como bookend, e o desenho ocupa mais do círculo */
-.hero-bot{width:48px;height:48px;flex:0 0 auto;color:var(--brand-ink);display:block;padding:4px;
-  background:var(--surface);border:1.5px solid var(--brand-ink);border-radius:50%;box-sizing:border-box}
+/* robô do cabeçalho: fecha a marca à direita do nome, no tamanho de ícone de barra */
+.brand-bot{width:30px;height:30px;flex:0 0 auto;color:var(--brand-ink);margin-left:6px;
+  display:block;align-self:center}
 @media(max-width:560px){
-  .hero-lockup{flex-wrap:wrap;gap:10px}
-  .hero-lockup h1{order:3;flex:1 1 100%}
-  .hero-seal{width:38px;height:38px}
-  .hero-bot{width:38px;height:38px;margin-left:auto;padding:3px;border-width:1.25px}
+  .brand-bot{width:24px;height:24px;margin-left:3px}
 }
+@media(max-width:430px){
+  /* com o robô no lockup, o cabeçalho precisa de 3 px a menos para caber em uma linha */
+  header.site .wrap{gap:6px}
+  .brand-bot{width:20px;height:20px;margin-left:2px}
+}
+@media(max-width:360px){ header.site .wrap{gap:4px} .brand-bot{width:18px;height:18px;margin-left:1px} }
 .hero h1{margin:0 0 12px;font-family:var(--font-head);font-weight:700;
   font-size:clamp(30px,4vw,44px);line-height:1.12;letter-spacing:-.015em;color:#040404;
   text-wrap:balance}
@@ -1390,6 +1388,14 @@ html[data-theme=dark] .ev.no,html:not([data-theme=light]) .ev.no{background:#1a2
   *{animation-duration:.001ms!important;animation-iteration-count:1!important;
     transition-duration:.001ms!important}
 }
+/* Lockup da marca com robô: o cabeçalho tem de continuar em uma linha só.
+   Em 390 px o selo do LABHD sai (o nome e o robô seguem), poupando 38 px. */
+@media(max-width:430px){.brand .mark{display:none}}
+/* Em 320 px nem isso basta: os três controles diminuem. */
+@media(max-width:340px){
+  .menu-toggle,.theme-toggle{width:34px;height:34px}
+  .lang{padding:3px 5px;font-size:0.625rem}
+}
 """
 
 
@@ -1651,7 +1657,7 @@ def site_header(rel: str, lang: str, hub: dict, page: str = "home",
     return f"""<header class="site"><div class="wrap">
   <a class="brand" href="{rel}{page_path('home', lang)}">
     <span class="mark"><img src="{rel}assets/img/labhd.webp" alt="LABHDUFBA"></span>
-    <span class="brand-name">{esc(site_name(hub, lang))}<small>{brand_small}</small></span></a>
+    <span class="brand-name">{esc(site_name(hub, lang))}<small>{brand_small}</small></span>{robot_svg("brand-bot", 3.1)}</a>
   <button class="theme-toggle" id="theme-toggle" type="button"
     aria-label="{esc(t(lang, 'theme_toggle'))}" title="{esc(t(lang, 'theme_toggle'))}">
     <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -1808,14 +1814,14 @@ def render_paths(reg: dict, lang: str, rel: str) -> str:
     return "\n".join(out)
 
 
-def robot_svg(cls: str = "hero-bot") -> str:
+def robot_svg(cls: str = "brand-bot", weight: float = 2.2) -> str:
     """Robô em traço (2,2 px), herdando currentColor, com o visor no verde claro da marca.
 
     Sem arquivo externo e sem licença de terceiro: o desenho é do próprio projeto. O visor
     preenchido com --brand-soft dá o "toque de vida" sem introduzir cor nova na paleta.
     """
     return ('<svg class="' + cls + '" viewBox="0 0 48 48" fill="none" stroke="currentColor" '
-            'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" '
+            'stroke-width="' + str(weight) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" '
             'focusable="false">'
             '<circle cx="24" cy="5" r="2.4" fill="currentColor" stroke="none"/>'
             '<path d="M24 8v3"/>'
@@ -1912,11 +1918,7 @@ def render_index(reg: dict, lang: str) -> str:
   <div class="hero-grid">
     <div class="hero-copy">
       <p class="initiative">{esc(t(lang, 'hero_initiative'))}</p>
-      <div class="hero-lockup">
-        <img class="hero-seal" src="{rel}assets/img/labhd.png" alt="LABHDUFBA" width="48" height="48">
-        <h1>{esc(site_name(hub, lang))}</h1>
-        {robot_svg()}
-      </div>
+      <h1>{esc(site_name(hub, lang))}</h1>
       <p class="hero-sub">{esc(hub.get('tagline_pt' if lang == 'pt' else 'tagline', ''))}</p>
       <p class="lede">{esc(hub.get('description_pt' if lang == 'pt' else 'description', ''))}</p>
       <p class="desc">{esc(t(lang, 'hero_note'))}</p>
