@@ -237,9 +237,9 @@ T_EXTRA = {
  "pt": {
   "skip": "Pular para o conteúdo",
   "hub": "Início",
-  "theme_toggle": "Alternar tema claro e escuro", "menu_open": "Abrir menu", "nav_entenda": "Entenda", "nav_catalogue": "Catálogo", "nav_using": "Como usar", "nav_evidence": "Evidências",
+  "theme_toggle": "Alternar tema claro e escuro", "menu_open": "Abrir menu", "refine_open": "Refinar resultados", "nav_entenda": "Entenda", "nav_catalogue": "Catálogo", "nav_using": "Como usar", "nav_evidence": "Evidências",
   "nav_about": "Sobre", "nav_skills": "Catálogo",
-  "hero_cta_explore": "Explorar skills", "hero_cta_using": "Como utilizar",
+  "hero_cta_explore": "Explorar skills", "hero_cta_using": "Como usar",
   "hero_cta_contribute": "Contribuir com uma skill", "hero_repo": "Repositório no GitHub",
   "hero_initiative": "Iniciativa Métodos Digitais",
   "hero_note": "A iniciativa busca ampliar a transparência e a reutilização de procedimentos de pesquisa assistida por IA, preservando a responsabilidade científica humana. Nem toda skill é validada, replicada ou possui DOI: cada registro declara o que tem.",
@@ -328,7 +328,7 @@ T_EXTRA = {
  "en": {
   "skip": "Skip to content",
   "hub": "Home",
-  "theme_toggle": "Toggle light and dark theme", "menu_open": "Open menu", "nav_entenda": "Understand", "nav_catalogue": "Catalogue", "nav_using": "Using", "nav_evidence": "Evidence",
+  "theme_toggle": "Toggle light and dark theme", "menu_open": "Open menu", "refine_open": "Refine results", "nav_entenda": "Understand", "nav_catalogue": "Catalogue", "nav_using": "Using", "nav_evidence": "Evidence",
   "nav_about": "About", "nav_skills": "Catalogue",
   "hero_cta_explore": "Browse skills", "hero_cta_using": "How to use",
   "hero_cta_contribute": "Contribute a skill", "hero_repo": "Repository on GitHub",
@@ -677,6 +677,17 @@ html[data-theme=dark] .theme-toggle .i-moon{display:none}
 .toolbar input,.toolbar select{font:inherit;font-size:0.875rem;padding:9px 12px;border:1px solid var(--line);
   border-radius:10px;background:var(--surface);color:var(--ink);min-width:170px}
 .toolbar input{flex:1 1 300px;max-width:420px}
+.refine{display:none;font:inherit;font-size:0.8125rem;font-weight:600;padding:9px 12px;cursor:pointer;
+  background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--ink);min-height:44px}
+.refine-n{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;
+  background:var(--brand-soft);color:var(--brand-ink);font-size:0.75rem}
+.filters{display:contents}
+@media(max-width:900px){
+  .refine{display:inline-flex;align-items:center}
+  .filters{display:none;width:100%}
+  .filters.open{display:flex;flex-wrap:wrap;gap:8px}
+  .filters.open select{flex:1 1 calc(50% - 4px);max-width:none}
+}
 .toolbar input:focus,.toolbar select:focus{outline:2px solid var(--brand-soft);border-color:var(--brand)}
 .count{margin-left:auto;font-size:0.8125rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;
@@ -1397,6 +1408,17 @@ def js() -> str:
   paint();
 })();
 
+// Filtros do catálogo no celular: sete controles antes do primeiro resultado viram dois.
+(function(){
+  var b=document.getElementById('refine'), f=document.getElementById('filters');
+  if(!b||!f) return;
+  b.addEventListener('click', function(){
+    var open = !f.classList.contains('open');
+    if(open) f.classList.add('open'); else f.classList.remove('open');
+    b.setAttribute('aria-expanded', open?'true':'false');
+  });
+})();
+
 // Menu do celular: botão com aria-expanded, fecha com Escape, ao clicar num link e ao alargar a tela.
 // Sem JS nada disso roda, e o CSS mantém a navegação visível — o site não depende do menu.
 (function(){
@@ -1898,6 +1920,9 @@ def render_index(reg: dict, lang: str) -> str:
   <div class="toolbar" role="search">
     <label class="sr-only" for="q">{esc(t(lang,'search'))}</label>
     <input id="q" type="search" placeholder="{esc(t(lang,'search'))}" autocomplete="off">
+    <button class="refine" id="refine" type="button" aria-expanded="false" aria-controls="filters">
+      {esc(t(lang,'refine_open'))} <span class="refine-n">5</span></button>
+    <div class="filters" id="filters">
     <label class="sr-only" for="f-type">{esc(t(lang,'all_types'))}</label>
     <select id="f-type">
       <option value="">{t(lang,'all_types')}</option>
@@ -1925,6 +1950,7 @@ def render_index(reg: dict, lang: str) -> str:
       <option value="">{t(lang,'all_disc')}</option>
       {''.join(f'<option value="{esc(k)}">{esc(v[lang])}</option>' for k, v in (reg.get("disciplines") or {}).items())}
     </select>
+    </div>
     <button type="button" class="btn clear" id="clear-filters">{esc(t(lang,'filters_clear'))}</button>
     <span class="count" role="status" aria-live="polite"><span id="count">{len(skills)}</span> {esc(t(lang,'results'))}</span>
   </div>

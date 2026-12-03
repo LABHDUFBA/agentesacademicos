@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="assets/fonts/heebo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/signika.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=a76d78cccf">
+<link rel="stylesheet" href="assets/style.css?v=cd809655c5">
 <link rel="icon" href="assets/img/labhd.png">
 <script>try{var t=localStorage.getItem('smd-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentes Acadêmicos","alternateName":"Métodos Digitais","url":"https://agentes.metodosdigitais.org/","description":"Repositório acadêmico aberto de protocolos, procedimentos e recursos de pesquisa organizados para uso por agentes de IA. Os pacotes publicados explicitam seus requisitos, procedimentos, evidências, limites, autoria e condições de reutilização.","inLanguage":["pt-BR","en"],"publisher":{"@type":"Organization","name":"LABHDUFBA","url":"https://labhd.ufba.br"}}</script>
@@ -64,7 +64,7 @@
       <p class="desc">A iniciativa busca ampliar a transparência e a reutilização de procedimentos de pesquisa assistida por IA, preservando a responsabilidade científica humana. Nem toda skill é validada, replicada ou possui DOI: cada registro declara o que tem.</p>
       <div class="hero-actions">
         <a class="btn primary" href="#skills">Explorar skills</a>
-        <a class="btn" href="como-utilizar.html">Como utilizar</a>
+        <a class="btn" href="como-utilizar.html">Como usar</a>
         <a class="btn" href="contribuir.html">Contribuir com uma skill</a>
       </div>
     </div>
@@ -142,6 +142,9 @@
   <div class="toolbar" role="search">
     <label class="sr-only" for="q">Buscar skill, palavra-chave, autor…</label>
     <input id="q" type="search" placeholder="Buscar skill, palavra-chave, autor…" autocomplete="off">
+    <button class="refine" id="refine" type="button" aria-expanded="false" aria-controls="filters">
+      Refinar resultados <span class="refine-n">5</span></button>
+    <div class="filters" id="filters">
     <label class="sr-only" for="f-type">Todos os tipos</label>
     <select id="f-type">
       <option value="">Todos os tipos</option>
@@ -169,6 +172,7 @@
       <option value="">Todas as disciplinas</option>
       <option value="sociology">Sociologia</option><option value="digital-humanities">Humanidades digitais</option><option value="public-health">Saúde coletiva</option><option value="education">Educação</option><option value="public-finance">Finanças públicas</option><option value="methodology">Metodologia</option>
     </select>
+    </div>
     <button type="button" class="btn clear" id="clear-filters">Limpar filtros</button>
     <span class="count" role="status" aria-live="polite"><span id="count">16</span> resultados</span>
   </div>
@@ -733,5 +737,5 @@
   <span>Código e documentação originais: MIT · sem rastreamento, sem cookies</span>
   <span>Ícones: Zotero (marca da Corporation for Digital Scholarship) e Hermes Agent (Nous Research), usados apenas para indicar integração.</span>
 </div></footer>
-<script src="assets/app.js?v=a76d78cccf"></script>
+<script src="assets/app.js?v=cd809655c5"></script>
 </body></html>

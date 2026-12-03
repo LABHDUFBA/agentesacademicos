@@ -26,6 +26,17 @@
   paint();
 })();
 
+// Filtros do catálogo no celular: sete controles antes do primeiro resultado viram dois.
+(function(){
+  var b=document.getElementById('refine'), f=document.getElementById('filters');
+  if(!b||!f) return;
+  b.addEventListener('click', function(){
+    var open = !f.classList.contains('open');
+    if(open) f.classList.add('open'); else f.classList.remove('open');
+    b.setAttribute('aria-expanded', open?'true':'false');
+  });
+})();
+
 // Menu do celular: botão com aria-expanded, fecha com Escape, ao clicar num link e ao alargar a tela.
 // Sem JS nada disso roda, e o CSS mantém a navegação visível — o site não depende do menu.
 (function(){
