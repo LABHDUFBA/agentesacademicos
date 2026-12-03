@@ -1178,6 +1178,7 @@ summary:focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
 .dg-box rect{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
 .dg-box.dg-skill rect{fill:var(--brand-soft);stroke:var(--brand);stroke-width:2}
 .dg-box.dg-agent rect{fill:var(--bg-soft);stroke:var(--brand-line)}
+.dg-box.dg-out rect{fill:var(--brand-soft);stroke:var(--brand);stroke-width:1.5}
 .dg-h{font:600 16px var(--font-head);fill:var(--ink)}
 .dg-t{font:13px var(--font-body);fill:var(--muted)}
 .dg-small{font-size:11px}

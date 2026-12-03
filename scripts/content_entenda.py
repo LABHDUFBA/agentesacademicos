@@ -97,7 +97,8 @@ quem nunca viu um agente funcionar não tem onde encaixar a informação.</p>
     <path d="M360 208 V244 H150 V270" marker-end="url(#map-a)"/>
     <path d="M360 208 V270" marker-end="url(#map-a)"/>
     <path d="M360 208 V244 H570 V270" marker-end="url(#map-a)"/>
-    <path d="M360 352 V392" marker-end="url(#map-a)"/>
+    <path d="M130 352 V372"/><path d="M360 352 V372"/><path d="M590 352 V372"/>
+    <path d="M130 372 H590"/><path d="M360 372 V392" marker-end="url(#map-a)"/>
     <path d="M360 466 V500" marker-end="url(#map-a)"/></g>
   <g class="dg-box"><rect x="230" y="34" width="260" height="62" rx="10"/>
     <text x="360" y="60" text-anchor="middle" class="dg-h">Pessoa</text>
@@ -118,10 +119,12 @@ quem nunca viu um agente funcionar não tem onde encaixar a informação.</p>
   <g class="dg-box"><rect x="230" y="392" width="260" height="74" rx="10"/>
     <text x="360" y="418" text-anchor="middle" class="dg-h">Ferramentas</text>
     <text x="360" y="438" text-anchor="middle" class="dg-t">APIs · programas · bases · web</text></g>
-  <g class="dg-box"><rect x="255" y="500" width="210" height="50" rx="10"/>
-    <text x="360" y="531" text-anchor="middle" class="dg-h">Resultado → verificação humana</text></g>
+  <g class="dg-box dg-out"><rect x="215" y="500" width="290" height="52" rx="10"/>
+    <text x="360" y="524" text-anchor="middle" class="dg-h">Resultado</text>
+    <text x="360" y="542" text-anchor="middle" class="dg-t">verificação humana</text></g>
 </svg>
-<figcaption>O agente não é o modelo, e a skill não é o agente. Cada seta é uma dependência que pode falhar.</figcaption>
+<figcaption>O agente não é o modelo, e a skill não é o agente. O agente aciona as ferramentas; modelo, skill e
+memória condicionam o que ele pode fazer. Cada seta é uma dependência que pode falhar.</figcaption>
 </figure>
 
 <h2 class="sec-h">O percurso</h2>
@@ -176,7 +179,8 @@ agents, but a reader who has never seen an agent at work has nowhere to put the 
     <path d="M360 208 V244 H150 V270" marker-end="url(#map-ae)"/>
     <path d="M360 208 V270" marker-end="url(#map-ae)"/>
     <path d="M360 208 V244 H570 V270" marker-end="url(#map-ae)"/>
-    <path d="M360 352 V392" marker-end="url(#map-ae)"/>
+    <path d="M130 352 V372"/><path d="M360 352 V372"/><path d="M590 352 V372"/>
+    <path d="M130 372 H590"/><path d="M360 372 V392" marker-end="url(#map-ae)"/>
     <path d="M360 466 V500" marker-end="url(#map-ae)"/></g>
   <g class="dg-box"><rect x="230" y="34" width="260" height="62" rx="10"/>
     <text x="360" y="60" text-anchor="middle" class="dg-h">Person</text>
@@ -197,10 +201,12 @@ agents, but a reader who has never seen an agent at work has nowhere to put the 
   <g class="dg-box"><rect x="230" y="392" width="260" height="74" rx="10"/>
     <text x="360" y="418" text-anchor="middle" class="dg-h">Tools</text>
     <text x="360" y="438" text-anchor="middle" class="dg-t">APIs · programs · databases · web</text></g>
-  <g class="dg-box"><rect x="255" y="500" width="210" height="50" rx="10"/>
-    <text x="360" y="531" text-anchor="middle" class="dg-h">Result → human verification</text></g>
+  <g class="dg-box dg-out"><rect x="215" y="500" width="290" height="52" rx="10"/>
+    <text x="360" y="524" text-anchor="middle" class="dg-h">Result</text>
+    <text x="360" y="542" text-anchor="middle" class="dg-t">human verification</text></g>
 </svg>
-<figcaption>The agent is not the model, and the skill is not the agent. Every arrow is a dependency that can fail.</figcaption>
+<figcaption>The agent is not the model, and the skill is not the agent. The agent calls the tools; model, skill
+and memory condition what it may do. Every arrow is a dependency that can fail.</figcaption>
 </figure>
 
 <h2 class="sec-h">The path</h2>
