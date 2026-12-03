@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="../assets/fonts/heebo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/signika.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=c06e885f94">
+<link rel="stylesheet" href="../assets/style.css?v=b9041ac3be">
 <link rel="icon" href="../assets/img/labhd.png">
 <script>try{var t=localStorage.getItem('smd-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentes Acadêmicos","alternateName":"Métodos Digitais","url":"https://agentes.metodosdigitais.org/","description":"An open academic repository of research protocols, procedures and resources organised for use by AI agents. Published packages state their requirements, procedure, evidence, limits, authorship and conditions of reuse.","inLanguage":["pt-BR","en"],"publisher":{"@type":"Organization","name":"LABHDUFBA","url":"https://labhd.ufba.br"}}</script>
@@ -69,16 +69,21 @@
       </div>
     </div>
     <aside class="hero-panel" aria-labelledby="start-h">
-      <h2 id="start-h">Where to start</h2>
-      <ol>
-        <li><a href="../en/concepts.html"><b>Understand the vocabulary</b>
-          <span>Model, agent, skill and tool, and what makes a skill scientific.</span></a></li>
-        <li><a href="../en/using.html"><b>Install and check</b>
-          <span>From clone to confirming that the agent recognised the skill.</span></a></li>
-        <li><a href="../en/evidence.html"><b>Read the evidence</b>
-          <span>Six independent dimensions, with what each package records.</span></a></li>
+      <h2 id="start-h">The path every skill documents</h2>
+      <!-- Percurso: o método antes da ferramenta. É conteúdo estático, não ornamento:
+           cada estação é um compromisso verificável, e a última palavra é a evidência. -->
+      <ol class="percurso">
+        <li><b><i aria-hidden="true">01</i>Question</b>
+          <span>What is to be known, within which scope and under which limits.</span></li>
+        <li><b><i aria-hidden="true">02</i>Method</b>
+          <span>A written procedure, with declared scope and a verification criterion.</span></li>
+        <li><b><i aria-hidden="true">03</i>Tool</b>
+          <span>API, collection, model or code — declared, not hidden inside a prompt.</span></li>
+        <li><b><i aria-hidden="true">04</i>Evidence</b>
+          <span>A dated output, with version and a route to redo the path.</span></li>
       </ol>
-      <a class="repo-link" href="https://github.com/LABHDUFBA/agentesacademicos" rel="noopener">Repository on GitHub &nearr;</a>
+      <p class="percurso-pe">Without step 4, step 2 is opinion.</p>
+      <a class="repo-link" href="../en/using.html">Install and check &nearr;</a>
     </aside>
   </div>
   <div class="stats">
@@ -737,5 +742,5 @@
   <span>Original code and documentation: MIT · no tracking, no cookies</span>
   <span>Icons: Zotero (trademark of the Corporation for Digital Scholarship) and Hermes Agent (Nous Research), used only to indicate integration.</span>
 </div></footer>
-<script src="../assets/app.js?v=c06e885f94"></script>
+<script src="../assets/app.js?v=b9041ac3be"></script>
 </body></html>

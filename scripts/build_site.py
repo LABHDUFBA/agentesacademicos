@@ -243,7 +243,12 @@ T_EXTRA = {
   "hero_cta_contribute": "Contribuir com uma skill", "hero_repo": "Repositório no GitHub",
   "hero_initiative": "Iniciativa Métodos Digitais",
   "hero_note": "A iniciativa busca ampliar a transparência e a reutilização de procedimentos de pesquisa assistida por IA, preservando a responsabilidade científica humana. Nem toda skill é validada, replicada ou possui DOI: cada registro declara o que tem.",
-  "hero_panel_h": "Por onde começar",
+  "hero_panel_h": "O percurso que cada skill documenta",
+  "percurso_1": "Pergunta", "percurso_1d": "O que se quer saber, com que recorte e sob quais limites.",
+  "percurso_2": "Método", "percurso_2d": "Procedimento escrito, com escopo declarado e critério de verificação.",
+  "percurso_3": "Ferramenta", "percurso_3d": "API, acervo, modelo ou código, sempre declarados \u2014 nunca escondidos no prompt.",
+  "percurso_4": "Evidência", "percurso_4d": "Saída datada, com versão e caminho para refazer o percurso.",
+  "percurso_pe": "Sem o passo 4, o passo 2 é opinião.",
   "hero_panel_1": "Entenda o vocabulário",
   "hero_panel_1d": "Modelo, agente, skill e ferramenta, e o que torna uma skill científica.",
   "hero_panel_2": "Instale e verifique",
@@ -343,7 +348,12 @@ T_EXTRA = {
   "hero_cta_contribute": "Contribute a skill", "hero_repo": "Repository on GitHub",
   "hero_initiative": "Métodos Digitais initiative",
   "hero_note": "The initiative seeks to broaden the transparency and reuse of AI-assisted research procedures while preserving human scientific responsibility. Not every skill is validated, replicated or has a DOI: each record states what it has.",
-  "hero_panel_h": "Where to start",
+  "hero_panel_h": "The path every skill documents",
+  "percurso_1": "Question", "percurso_1d": "What is to be known, within which scope and under which limits.",
+  "percurso_2": "Method", "percurso_2d": "A written procedure, with declared scope and a verification criterion.",
+  "percurso_3": "Tool", "percurso_3d": "API, collection, model or code — declared, not hidden inside a prompt.",
+  "percurso_4": "Evidence", "percurso_4d": "A dated output, with version and a route to redo the path.",
+  "percurso_pe": "Without step 4, step 2 is opinion.",
   "hero_panel_1": "Understand the vocabulary",
   "hero_panel_1d": "Model, agent, skill and tool, and what makes a skill scientific.",
   "hero_panel_2": "Install and check",
@@ -588,10 +598,11 @@ def css() -> str:
    until it reaches >=4.5:1 contrast on its own soft background (WCAG AA for body text). */
 :root{
   /* LABHD design tokens — sampled from labhdufba.github.io: green-600 #16a34a, green-400 #4ade80,
-     green-100 #bbf7d0, green-50 #f0fdf4; neutrals gray-900 #111827, gray-500 #6b7280,
-     gray-200 #e5e7eb; deep badge green #0a1f0c. */
-  --bg:#ffffff; --bg-soft:#f8faf9; --surface:#fff; --ink:#111827; --muted:#6b7280;
-  --line:#e5e7eb;
+     green-100 #bbf7d0, green-50 #f0fdf4; deep badge green #0a1f0c.
+     A superfície é papel (#f5f3ec), não branco de tela: o documento é o objeto, e as
+     superfícies de cartão sobem 1 tom para se destacar dele. */
+  --bg:#f5f3ec; --bg-soft:#efede4; --surface:#fffdf8; --ink:#101b15; --muted:#5c6a62;
+  --line:#d8d5c8;
   --brand:#16a34a; --brand-ink:#15803d; --brand-soft:#f0fdf4; --brand-line:#bbf7d0;
   /* --brand em texto sobre branco mede 3,3:1: link usa tom mais escuro. */
   --link:#0f7a37; --link-strong:#12693a; --muted-strong:#4b5563;
@@ -605,7 +616,9 @@ def css() -> str:
   --mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
-html{font-size:112.5%}
+html{font-size:112.5%;color-scheme:light}
+html[data-theme=dark]{color-scheme:dark}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]){color-scheme:dark}}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);
   font:1rem/1.65 var(--font-body);
@@ -613,7 +626,8 @@ body{margin:0;background:var(--bg);color:var(--ink);
 a{color:var(--link,var(--brand));text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);
+header.site{position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--bg) 92%,transparent);
   backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 header.site .wrap{display:flex;align-items:center;gap:16px;height:72px;flex-wrap:nowrap}
 .brand{order:0;display:flex;align-items:center;gap:11px;font-family:var(--font-head);min-height:44px;
@@ -661,6 +675,45 @@ header.site nav.site{order:2;margin-left:auto}
   .pathpill-chain{display:none}
 }
 
+/* ---------- percurso no herói ----------
+   Quatro estações numeradas com trilho de 1px, desenhado uma vez (1,4 s) e depois imóvel.
+   O filete final esmaece porque a evidência é o fim, não um quinto passo. */
+.hero-panel h2{font-size:0.75rem;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--link);font-weight:700;margin:0 0 16px;font-family:var(--mono)}
+.percurso{list-style:none;margin:0;padding:0}
+.percurso li{position:relative;padding:0 0 18px 26px}
+.percurso li::before{content:"";position:absolute;left:-.5px;top:5px;bottom:0;width:2px;
+  background:color-mix(in srgb,var(--link) 42%,transparent);transform:scaleY(0);transform-origin:top;
+  animation:trilho 600ms cubic-bezier(.22,.61,.36,1) forwards}
+.percurso li:nth-child(1)::before{animation-delay:.05s}
+.percurso li:nth-child(2)::before{animation-delay:.35s}
+.percurso li:nth-child(3)::before{animation-delay:.65s}
+.percurso li:last-child::before{
+  background:linear-gradient(180deg,color-mix(in srgb,var(--link) 42%,transparent),transparent 82%);
+  animation-delay:.95s}
+.percurso li::after{content:"";position:absolute;left:-4px;top:4px;width:9px;height:9px;
+  border-radius:50%;background:var(--brand);box-shadow:0 0 0 3px var(--surface);opacity:0;
+  animation:ponto 320ms ease forwards}
+.percurso li:nth-child(1)::after{animation-delay:.2s}
+.percurso li:nth-child(2)::after{animation-delay:.5s}
+.percurso li:nth-child(3)::after{animation-delay:.8s}
+.percurso li:nth-child(4)::after{animation-delay:1.1s}
+.percurso b{display:block;font-family:var(--font-head);font-size:0.9375rem;color:var(--ink);
+  letter-spacing:-.01em;margin-bottom:2px}
+.percurso b i{font-style:normal;font-family:var(--mono);font-size:0.625rem;font-weight:600;
+  color:var(--link);letter-spacing:.08em;margin-right:7px;vertical-align:1px}
+.percurso span{display:block;font-size:0.8438rem;line-height:1.45;color:var(--muted)}
+html[data-theme=dark] .percurso span{color:#b4c2b8}
+.percurso-pe{margin:2px 0 0;padding-top:12px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:0.6875rem;letter-spacing:.03em;color:var(--muted)}
+.hero-panel .repo-link{display:inline-block;margin-top:12px}
+@keyframes trilho{to{transform:scaleY(1)}}
+@keyframes ponto{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  .percurso li::before{animation:none;transform:scaleY(1)}
+  .percurso li::after{animation:none;opacity:1}
+}
+
 /* ---------- theme toggle ---------- */
 .theme-toggle{display:inline-grid;place-items:center;width:44px;height:44px;
   border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);
@@ -674,11 +727,12 @@ html[data-theme=dark] .theme-toggle .i-moon{display:none}
   html:not([data-theme=light]) .theme-toggle .i-sun{display:block}
   html:not([data-theme=light]) .theme-toggle .i-moon{display:none}
 }
-.hero{padding:58px 0 36px;border-bottom:1px solid var(--line);
-  background:linear-gradient(180deg,#ecfdf3 0%,#f7fdf9 55%,#fff 100%)}
+.hero{padding:54px 0 30px;border-bottom:1px solid var(--line);
+  background:radial-gradient(90% 70% at 88% -10%,color-mix(in srgb,var(--brand-line) 55%,transparent),transparent 58%),
+    var(--bg)}
 .hero .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:0.75rem;
   letter-spacing:.09em;text-transform:uppercase;color:var(--brand-ink);font-weight:700;
-  background:#fff;border:1px solid var(--brand-line);border-radius:999px;
+  background:var(--surface);border:1px solid var(--brand-line);border-radius:999px;
   padding:5px 12px;margin-bottom:16px}
 /* Lockup da marca: selo e robô simétricos — mesmo diâmetro (38 px) e mesma distância
    até o nome (o gap de 11 px do .brand). Ambos centralizados no bloco. */
@@ -694,13 +748,13 @@ html[data-theme=dark] .theme-toggle .i-moon{display:none}
 .agent-link code{flex:1 1 200px;min-width:0;padding:8px 10px;border-radius:8px;background:var(--surface-2, var(--surface));
   border:1px solid var(--line);font-size:0.8125rem;overflow-wrap:anywhere}
 .brand-title{display:inline-block}
-.brand-bot{width:38px;height:38px;flex:0 0 auto;color:var(--brand-ink);display:block;
+.brand-bot{width:38px;height:38px;flex:0 0 auto;color:var(--link);display:block;
   align-self:center;
   /* o desenho ocupa 35 de 48 unidades do viewBox: ~5 px de respiro invisível a 38 px.
      Descontado, o vão até o nome fica igual ao do selo. */
   margin-left:-3px}
-.hero h1{margin:0 0 12px;font-family:var(--font-head);font-weight:700;
-  font-size:clamp(30px,4vw,44px);line-height:1.12;letter-spacing:-.015em;color:#040404;
+.hero h1{margin:0 0 14px;font-family:var(--font-head);font-weight:700;
+  font-size:clamp(2rem,3.9vw,3.25rem);line-height:1.05;letter-spacing:-.028em;color:var(--ink);
   text-wrap:balance}
 .hero .lede{margin:0;max-width:60ch;color:var(--muted);font-size:1.125rem;line-height:1.55;
   text-wrap:pretty}
@@ -1141,15 +1195,15 @@ html:not([data-theme=light]) .req-btn{background:color-mix(in srgb, var(--brand)
   color:var(--brand-ink);border-color:var(--brand-line)}
 html:not([data-theme=light]) .card:hover{box-shadow:0 10px 24px rgba(0,0,0,.45)}
 }
-html[data-theme=dark]{--bg:#0b0f0c;--bg-soft:#0e1310;--surface:#141a15;--ink:#e9efe9;--muted:#9aa79c;
-  --line:#26302a;--brand:#4ade80;--brand-ink:#86efac;--brand-soft:#12261a;
+html[data-theme=dark]{--bg:#101b15;--bg-soft:#0c1510;--surface:#152119;--ink:#eef2ec;--muted:#a3b2a8;
+  --line:#2a3630;--brand:#4ade80;--brand-ink:#86efac;--brand-soft:#12261a;
   --brand-line:#1f3b2a;--deep:#0a1f0c;--ok:#86efac;--ok-soft:#12261a;
   --link:var(--brand-ink);--link-strong:var(--brand-ink);--muted-strong:#b6c2b9;
   --warn:#e2c07a;--warn-soft:#2a2113;--bad:#e89292;--bad-soft:#2a1616}
 html[data-theme=dark] .code{background:#1a211c;color:#c9d3cc}
 html[data-theme=dark] .badge.muted{background:#1f2822;color:#c9d3cc;border-color:var(--line)}
 html[data-theme=dark] header.site{background:rgba(11,15,12,.92)}
-html[data-theme=dark] .hero{background:linear-gradient(180deg,#0f1a12 0%,var(--bg) 80%)}
+html[data-theme=dark] .hero{background:radial-gradient(90% 70% at 88% -10%,rgba(184,224,95,.10),transparent 58%),var(--bg)}
 html[data-theme=dark] .hero .eyebrow,html[data-theme=dark] .hero h1,html[data-theme=dark] .skill-head h1{color:var(--ink)}
 html[data-theme=dark] .hero .eyebrow{background:#121a14}
 html[data-theme=dark] blockquote{color:#cfe0d4}
@@ -1222,12 +1276,13 @@ summary:focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
   text-transform:uppercase;color:var(--brand-ink)}
 .hero-sub{margin:0 0 14px;font-family:var(--font-head);font-size:clamp(18px,2.1vw,24px);
   font-weight:600;color:var(--ink);line-height:1.3;max-width:60ch}
+.brand-bot,.percurso span{text-wrap:pretty}
 .hero .desc{max-width:72ch;margin-top:12px}
 .hero-actions{align-items:center}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:44px;
   align-items:start}
 .hero-panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;
-  padding:20px 22px;box-shadow:0 8px 24px rgba(10,31,12,.05)}
+  padding:20px 22px;box-shadow:0 1px 0 rgba(16,27,21,.04),0 18px 40px -30px rgba(16,27,21,.45)}
 .hero-panel h2{margin:0 0 12px;font-family:var(--font-head);font-size:1rem;color:var(--ink)}
 .hero-panel ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .hero-panel li a{display:block;padding:9px 0;border-top:1px solid var(--line);color:var(--ink)}
@@ -1236,8 +1291,9 @@ summary:focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
 .hero-panel li span{display:block;font-size:0.8125rem;color:var(--muted);line-height:1.45;margin-top:2px}
 .hero-panel .repo-link{margin-top:12px;font-size:0.75rem}
 @media(max-width:1000px){.hero-grid{grid-template-columns:1fr;gap:24px}
-  /* o painel é o melhor onboarding do site: empilha, não desaparece */
-  .hero-panel{order:2;margin-top:4px}}
+  /* o percurso é a tese da página: no celular ele vem antes dos parágrafos */
+  .hero-panel{order:1;margin-top:4px}
+  .hero-copy{order:2}}
 .repo-link{font-size:0.8125rem;color:var(--brand-ink);font-weight:600;display:inline-flex;
   align-items:center;min-height:44px}
 .stats-note{margin:12px 0 0;font-size:0.75rem;color:var(--muted);max-width:82ch}
@@ -2018,15 +2074,20 @@ def render_index(reg: dict, lang: str) -> str:
     </div>
     <aside class="hero-panel" aria-labelledby="start-h">
       <h2 id="start-h">{esc(t(lang, 'hero_panel_h'))}</h2>
-      <ol>
-        <li><a href="{rel}{page_path('concepts', lang)}"><b>{esc(t(lang, 'hero_panel_1'))}</b>
-          <span>{esc(t(lang, 'hero_panel_1d'))}</span></a></li>
-        <li><a href="{rel}{page_path('using', lang)}"><b>{esc(t(lang, 'hero_panel_2'))}</b>
-          <span>{esc(t(lang, 'hero_panel_2d'))}</span></a></li>
-        <li><a href="{rel}{page_path('evidence', lang)}"><b>{esc(t(lang, 'hero_panel_3'))}</b>
-          <span>{esc(t(lang, 'hero_panel_3d'))}</span></a></li>
+      <!-- Percurso: o método antes da ferramenta. É conteúdo estático, não ornamento:
+           cada estação é um compromisso verificável, e a última palavra é a evidência. -->
+      <ol class="percurso">
+        <li><b><i aria-hidden="true">01</i>{esc(t(lang, 'percurso_1'))}</b>
+          <span>{esc(t(lang, 'percurso_1d'))}</span></li>
+        <li><b><i aria-hidden="true">02</i>{esc(t(lang, 'percurso_2'))}</b>
+          <span>{esc(t(lang, 'percurso_2d'))}</span></li>
+        <li><b><i aria-hidden="true">03</i>{esc(t(lang, 'percurso_3'))}</b>
+          <span>{esc(t(lang, 'percurso_3d'))}</span></li>
+        <li><b><i aria-hidden="true">04</i>{esc(t(lang, 'percurso_4'))}</b>
+          <span>{esc(t(lang, 'percurso_4d'))}</span></li>
       </ol>
-      <a class="repo-link" href="{esc(hub.get('repo_url', 'https://github.com/LABHDUFBA/agentesacademicos'))}" rel="noopener">{esc(t(lang, 'hero_repo'))} &nearr;</a>
+      <p class="percurso-pe">{esc(t(lang, 'percurso_pe'))}</p>
+      <a class="repo-link" href="{rel}{page_path('using', lang)}">{esc(t(lang, 'hero_panel_2'))} &nearr;</a>
     </aside>
   </div>
   <div class="stats">
