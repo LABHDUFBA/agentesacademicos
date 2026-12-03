@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anatomy of an agent</title>
+<meta name="description" content="Eight components present in any serious agent, from the model to the accountable person.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://labhdufba.github.io/scholarskills/en/anatomy.html">
+<link rel="alternate" hreflang="pt-BR" href="https://labhdufba.github.io/scholarskills/entenda-anatomia.html">
+<link rel="alternate" hreflang="en" href="https://labhdufba.github.io/scholarskills/en/anatomy.html">
+<link rel="alternate" hreflang="x-default" href="https://labhdufba.github.io/scholarskills/entenda-anatomia.html">
+<meta property="og:site_name" content="ScholarSkills">
+<meta property="og:title" content="Anatomy of an agent">
+<meta property="og:description" content="Eight components present in any serious agent, from the model to the accountable person.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://labhdufba.github.io/scholarskills/en/anatomy.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:image" content="https://labhdufba.github.io/scholarskills/assets/img/labhd.png">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="../assets/fonts/heebo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/signika.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=9e78d93d57">
+<link rel="icon" href="../assets/img/labhd.png">
+<script>try{var t=localStorage.getItem('smd-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Anatomy of an agent","description":"Eight components present in any serious agent, from the model to the accountable person.","url":"https://labhdufba.github.io/scholarskills/en/anatomy.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"ScholarSkills","url":"https://labhdufba.github.io/scholarskills/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<p id="copy-status" class="sr-only" role="status" aria-live="polite"></p><header class="site"><div class="wrap">
+  <a class="brand" href="../en/index.html">
+    <span class="mark"><img src="../assets/img/labhd.webp" alt="LABHDUFBA"></span>
+    <span class="brand-name">ScholarSkills<small>LABHDUFBA · UFBA</small></span></a>
+  <button class="theme-toggle" id="theme-toggle" type="button"
+    aria-label="Alternar tema claro e escuro" title="Tema claro / escuro">
+    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+  <a class="lang" href="../entenda-anatomia.html" hreflang="pt-BR"
+     aria-label="Switch to Portuguese"><span class="full">Português</span><span class="short">PT</span></a>
+  <nav class="site" aria-label="Main navigation">
+    <a href="../en/index.html">Home</a>
+    <a class="on" href="../en/start.html" aria-current="page">Understand</a>
+    <a href="../en/index.html#skills">Catalogue</a>
+    <a href="../en/using.html">Using</a>
+    <a href="../en/evidence.html">Evidence</a>
+    <a class="cta" href="../en/contribuir.html">Contribute</a>
+  </nav>
+</div></header><main id="main" class="wrap page">
+  <header class="page-head">
+    <h1>Anatomy of an agent</h1>
+    <p class="lede">Eight components present in any serious agent, from the model to the accountable person.</p>
+  </header>
+  <nav class="entenda-nav" aria-label="Section path"><a href="../en/start.html">Overview</a><a href="../en/what-are-agents.html">What an agent is</a><a href="../en/how-agents-work.html">How it works</a><a href="../en/anatomy.html" class="on" aria-current="page">Anatomy</a><a href="../en/agent-types.html">Types</a><a href="../en/choose-agent.html">Choosing an agent</a><a href="../en/limits.html">Limits and risk</a><a href="../en/glossary.html">Glossary</a></nav>
+<p class="lede-strong">Eight components appear, under different names, in any agent doing serious work.
+Recognising them is what lets you compare tools instead of comparing labels.</p>
+
+<h2 class="sec-h">The eight components</h2>
+<div class="cgrid">
+  <article class="ccard"><h3>Model</h3><p>Interprets language and produces answers. Sets the ceiling of
+  reasoning and the cost per use; it does not decide on its own what the system may do.</p></article>
+  <article class="ccard"><h3>Instructions</h3><p>Define role, rules and limits: what the agent should do, in
+  what order, and what it must never do. It is text, and therefore auditable.</p></article>
+  <article class="ccard"><h3>Harness</h3><p>The infrastructure around the model that turns it into part of an
+  operating system: it manages instructions, tools, state, permissions, execution loops and checks.</p></article>
+  <article class="ccard"><h3>Skill</h3><p>A reusable procedure for a bounded task: when to use it, how to do
+  it, how to stop, how to validate. Replaceable without swapping the agent.</p></article>
+  <article class="ccard"><h3>Tools</h3><p>Perform operations outside the model — APIs, programs, databases,
+  browsers. They turn decision into action, and that is why they concentrate the risk.</p></article>
+  <article class="ccard"><h3>Memory or state</h3><p>Keeps what already happened: files, history, decisions
+  taken. Without state the agent repeats steps and loses the thread.</p></article>
+  <article class="ccard"><h3>Verification</h3><p>Assesses whether the action worked: test, count, comparison
+  with expectation, human reading. It is the difference between executing and succeeding.</p></article>
+  <article class="ccard"><h3>Accountable person</h3><p>Sets goals, authorises sensitive actions, interprets
+  results and answers for the use. None of the seven above replaces this one.</p></article>
+</div>
+
+<h2 class="sec-h">Harness, defined</h2>
+<p>The term stays in English because no translation has stabilised. The closest description is
+<strong>the agent's execution infrastructure</strong>: what exists between the model and the world. A model
+alone only produces text; the harness gives it a loop, tools, memory, permissions and stopping points.</p>
+<p>That is why “which is the best agent?” has no answer: two agents with the same model can behave completely
+differently because of their harness. One may ask for confirmation before deleting a file; the other may not.</p>
+
+<h2 class="sec-h">Model, agent, skill and tool</h2>
+<div class="compare">
+  <div class="compare-col"><h3>Model</h3><p>Capacity: interprets and generates. E.g. a language model behind
+  an API.</p></div>
+  <div class="compare-col"><h3>Agent</h3><p>Loop: decides, acts, observes and verifies, with defined
+  permissions.</p></div>
+</div>
+<div class="compare">
+  <div class="compare-col"><h3>Skill</h3><p>Method: the written procedure the agent loads for a bounded
+  task.</p></div>
+  <div class="compare-col"><h3>Tool</h3><p>Means: what performs the action — the API, the program, the
+  browser.</p></div>
+</div>
+
+<div class="callout">
+  <p><strong>The most common confusion in the catalogue.</strong> “Installing a skill” installs neither a
+  model nor an agent: it copies a procedure into a folder the agent reads. Without an agent there is nothing
+  to install it into.</p>
+</div>
+
+<p>The combinations among these four vary widely in practice — the next page organises them into
+<a href="../../en/agent-types.html">axes</a>.</p>
+<nav class="entenda-pager"><a class="pg-prev" href="../en/how-agents-work.html"><span>Previous</span><strong>How it works</strong></a><a class="pg-next" href="../en/agent-types.html"><span>Next</span><strong>Types</strong></a></nav>
+</main>
+<footer class="site"><div class="wrap">
+  <span><img src="../assets/img/labhd.webp" alt="" style="width:20px;height:20px;border-radius:50%;vertical-align:-5px;margin-right:7px;background:#0a1f0c">Laboratório de Humanidades Digitais — Universidade Federal da Bahia (LABHDUFBA)</span>
+  <nav class="footer-nav" aria-label="About"><a href="../en/about.html">About</a> · <a href="https://github.com/LABHDUFBA/scholarskills" rel="noopener">GitHub</a> · <a href="../api/registry.json">JSON catalogue</a> · <a href="https://github.com/LABHDUFBA/scholarskills/blob/main/registry/EDITORIAL_POLICY.md">Editorial policy</a> · <a href="https://github.com/LABHDUFBA/scholarskills/blob/main/LICENSE">Licence</a></nav>
+  <span>Original code and documentation: MIT · no tracking, no cookies</span>
+  <span>Icons: Zotero (trademark of the Corporation for Digital Scholarship) and Hermes Agent (Nous Research), used only to indicate integration.</span>
+</div></footer>
+<script src="../assets/app.js?v=9e78d93d57"></script>
+</body></html>

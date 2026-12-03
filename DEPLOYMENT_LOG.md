@@ -846,6 +846,55 @@ para agentes de IA"; EN index "Métodos Digitais — research skills for AI agen
 translated, the tagline is); skill pages end with "— Métodos Digitais" in both trees. H1 wraps in
 1 line at 1440 px, 2 at 1024/768/390 and 3 at 360/320, with `scrollWidth == innerWidth` at every width.
 
+## Entry 031 — 2026-12-02 — Seção "Entenda os agentes": oito páginas antes do catálogo
+
+**Status:** done (build verificado localmente; CI e Pages a confirmar após o push)
+
+A seção `conceitos.html` explicava o vocabulário em quatro cartões, mas partia do princípio de que o
+leitor já sabia o que é um agente. Quem nunca usou um agente lia "skill" como plugin e saía sem saber
+com o que aquilo roda. Esta entrada acrescenta o percurso que faltava.
+
+**O que existe agora**
+
+| item | onde |
+|---|---|
+| Oito páginas PT e oito EN | `entenda.html`, `entenda-agentes.html`, `entenda-funcionamento.html`, `entenda-anatomia.html`, `entenda-tipos.html`, `entenda-escolha.html`, `entenda-limites.html`, `glossario.html` (+ `en/start.html`, `what-are-agents.html`, `how-agents-work.html`, `anatomy.html`, `agent-types.html`, `choose-agent.html`, `limits.html`, `glossary.html`) |
+| Copy | `scripts/content_entenda.py` (prosa separada do gerador) |
+| Renderizador | `render_entenda_page`, `render_glossario`, `entenda_subnav`, `_entenda_vizinhos` |
+| Navegação da seção | pílulas do percurso + anterior/próximo em cada página |
+| Menu principal | item **Entenda** substitui o âncora `#paths`; o número de itens continua seis |
+| Home | faixa "Novo em agentes?" imediatamente antes do catálogo |
+| Glossário | 27 verbetes em PT (26 em EN) com definição, exemplo, "não confundir com" e link para o conceito |
+
+**Decisões de projeto**
+
+- O menu principal não recebeu oito itens: o percurso vive numa subnavegação da seção. A regra que já
+  valia para trilhas — faceta do catálogo, não seção própria — vale igualmente aqui.
+- A página "Escolha um agente" publica os **critérios** e o campo "estado desta página", porque a matriz
+  comparativa exige verificação datada na documentação oficial. Nenhum número de custo, licença ou
+  recurso foi escrito sem essa verificação.
+- Os diagramas são SVG com `title`/`desc`, `viewBox` e uma ideia por figura: mapa mental (pessoa →
+  agente → modelo/skill/memória → ferramentas → resultado) e ciclo de execução com as três saídas.
+
+**Verificação**
+
+- `scripts/build_site.py` → 79 arquivos gerados, hash de conteúdo `5cd201e95008d654`.
+- Navegador real: `scrollWidth == innerWidth` em 1400, 390 e 320 px nas oito páginas; menu do cabeçalho
+  com a mesma altura do site publicado (149 px a 390 px), sem corte no último item.
+- Contraste medido no artefato: `.lede-strong` 17,7:1 (claro) e 16,5:1 (escuro); pílula ativa 4,8:1 e
+  11,4:1; texto do glossário 4,8:1 e 7,7:1; faixa da home 4,6–5,0:1 e 7,5–12,6:1.
+- Hierarquia de títulos sem salto (h1 → h2 → h3) em todas as páginas — o primeiro build acusou
+  `h1 → h3` na anatomia e o `h2` "Os oito componentes" foi acrescentado.
+- Tema escuro e claro conferidos nas páginas novas.
+
+**O que ficou de fora, deliberadamente**
+
+Fases 2 a 4 do plano original: diagramas vetoriais definitivos por conceito, fichas comparativas de
+agentes com data de verificação, tutoriais por agente e política editorial de atualização do glossário.
+A Fase 1 era a fundação conceitual, e é o que esta entrada entrega.
+
+---
+
 ## Next steps (ordered)
 
 1. ~~Operator authorises repository creation (private first)~~ — done, private repository exists.

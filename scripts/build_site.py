@@ -21,6 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import content  # noqa: E402  (editorial copy lives next to this generator)
+import content_entenda as ce  # noqa: E402  (seção "Entenda os agentes")
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "registry" / "registry.json"
@@ -236,7 +237,7 @@ T_EXTRA = {
  "pt": {
   "skip": "Pular para o conteúdo",
   "hub": "Início",
-  "nav_catalogue": "Catálogo", "nav_using": "Como usar", "nav_evidence": "Evidências",
+  "nav_entenda": "Entenda", "nav_catalogue": "Catálogo", "nav_using": "Como usar", "nav_evidence": "Evidências",
   "nav_about": "Sobre", "nav_skills": "Catálogo",
   "hero_cta_explore": "Explorar skills", "hero_cta_using": "Como utilizar",
   "hero_cta_contribute": "Contribuir com uma skill", "hero_repo": "Repositório no GitHub",
@@ -289,6 +290,7 @@ T_EXTRA = {
   "roadmap_paths": "Trilhas previstas", "roadmap_deps": "Dependências previstas",
   "roadmap_deps_none": "Não documentadas publicamente.",
   "concepts_more": "Entenda modelo, agente, skill e ferramenta",
+  "concepts_entenda": "Comece pelo percurso sobre agentes",
   "concepts_short_h": "Quatro palavras que o catálogo pressupõe",
   "concepts_short_p": "Modelo, agente, skill e ferramenta não são sinônimos. A diferença é o que dá sentido ao que está publicado aqui.",
   "conc_m_s": "O motor que interpreta e gera linguagem. Sozinho, não guarda o trabalho nem executa ações.",
@@ -326,7 +328,7 @@ T_EXTRA = {
  "en": {
   "skip": "Skip to content",
   "hub": "Home",
-  "nav_catalogue": "Catalogue", "nav_using": "Using", "nav_evidence": "Evidence",
+  "nav_entenda": "Understand", "nav_catalogue": "Catalogue", "nav_using": "Using", "nav_evidence": "Evidence",
   "nav_about": "About", "nav_skills": "Catalogue",
   "hero_cta_explore": "Browse skills", "hero_cta_using": "How to use",
   "hero_cta_contribute": "Contribute a skill", "hero_repo": "Repository on GitHub",
@@ -379,6 +381,7 @@ T_EXTRA = {
   "roadmap_paths": "Planned paths", "roadmap_deps": "Planned dependencies",
   "roadmap_deps_none": "Not publicly documented.",
   "concepts_more": "Understand model, agent, skill and tool",
+  "concepts_entenda": "Start with the agents path",
   "concepts_short_h": "Four words the catalogue assumes",
   "concepts_short_p": "Model, agent, skill and tool are not synonyms. The difference is what gives meaning to what is published here.",
   "conc_m_s": "The engine that interprets and generates language. On its own it keeps no record and performs no action.",
@@ -435,7 +438,19 @@ PAGES = {
     "evidence": ("evidencias.html", "evidence.html"),
     "contribute": ("contribuir.html", "contribuir.html"),
     "about": ("sobre.html", "about.html"),
+    # Seção "Entenda os agentes": porta de entrada pedagógica antes do catálogo.
+    "entenda": ("entenda.html", "start.html"),
+    "entenda_agentes": ("entenda-agentes.html", "what-are-agents.html"),
+    "entenda_funciona": ("entenda-funcionamento.html", "how-agents-work.html"),
+    "entenda_anatomia": ("entenda-anatomia.html", "anatomy.html"),
+    "entenda_tipos": ("entenda-tipos.html", "agent-types.html"),
+    "entenda_escolha": ("entenda-escolha.html", "choose-agent.html"),
+    "entenda_limites": ("entenda-limites.html", "limits.html"),
+    "glossario": ("glossario.html", "glossary.html"),
 }
+
+ENTENDA_PAGES = ("entenda", "entenda_agentes", "entenda_funciona", "entenda_anatomia",
+                 "entenda_tipos", "entenda_escolha", "entenda_limites", "glossario")
 
 
 def site_root(hub: dict) -> str:
@@ -1105,6 +1120,56 @@ summary:focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
 .example-box p{margin:0 0 8px}
 .page-back{margin:30px 0 0}
 .page-back a{font-weight:600}
+/* --- Seção "Entenda os agentes" ------------------------------------------------ */
+.lede-strong{font-size:1.0938rem;line-height:1.62;color:var(--ink);max-width:74ch;margin:0 0 20px;
+  border-left:3px solid var(--brand);padding-left:16px}
+.entenda-nav{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 26px}
+.entenda-nav a{display:inline-flex;align-items:center;min-height:36px;padding:5px 12px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:0.8125rem;
+  text-decoration:none;line-height:1.2}
+.entenda-nav a:hover{border-color:var(--brand);color:var(--ink)}
+.entenda-nav a.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-ink);font-weight:600}
+.path-steps{margin:12px 0 22px;padding:0 0 0 22px;max-width:78ch}
+.path-steps li{margin:0 0 12px;line-height:1.6}
+.path-steps li::marker{color:var(--brand);font-weight:700}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 22px;max-width:86ch}
+.compare-col{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg-soft)}
+.compare-col h3{margin:0 0 6px;font-size:0.9375rem;color:var(--ink)}
+.compare-col p{margin:0;font-size:0.9375rem;line-height:1.55;color:var(--muted)}
+.entenda-pager{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:34px 0 0;
+  padding-top:18px;border-top:1px solid var(--line)}
+.entenda-pager a{display:flex;flex-direction:column;gap:2px;min-height:44px;text-decoration:none;
+  font-size:0.875rem;color:var(--muted);max-width:48%}
+.entenda-pager a strong{color:var(--brand-ink);font-size:0.9375rem}
+.entenda-pager .pg-next{margin-left:auto;text-align:right}
+.gloss-index{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 10px}
+.gloss-index a{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:34px;
+  border:1px solid var(--line);border-radius:8px;font-size:0.8125rem;text-decoration:none;color:var(--muted)}
+.gloss-index a:hover{border-color:var(--brand);color:var(--ink)}
+.gloss{margin:0 0 26px;max-width:80ch}
+.gloss dt{font-weight:700;font-size:1rem;margin:16px 0 4px;color:var(--ink);scroll-margin-top:80px}
+.gloss dd{margin:0 0 0 0;padding:0 0 0 0;color:var(--muted);font-size:0.9375rem;line-height:1.55}
+.gloss dd p{margin:0 0 4px}
+.gloss .gloss-ex strong,.gloss .gloss-not strong{color:var(--ink)}
+.gloss .gloss-not{font-size:0.875rem}
+.gloss-l{margin-top:26px}
+.newcomer{margin:26px 0 8px;border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+  background:var(--bg-soft);box-sizing:border-box}
+.newcomer h2{margin:0 0 4px;font-size:1.0625rem}
+.newcomer p{margin:0 0 12px;color:var(--muted);font-size:0.9375rem;line-height:1.5;max-width:70ch}
+.newcomer-links{display:flex;flex-wrap:wrap;gap:8px}
+.newcomer-links a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);color:var(--brand-ink);font-size:0.875rem;
+  text-decoration:none}
+.newcomer-links a:hover{border-color:var(--brand)}
+@media(max-width:640px){
+  .entenda-nav a{min-height:40px;padding:7px 13px}
+  .gloss-index a{min-width:38px;min-height:38px}
+  .compare{grid-template-columns:1fr}
+  .entenda-pager a{max-width:100%}
+  .entenda-pager .pg-next{margin-left:0}
+  .lede-strong{font-size:1.031rem;padding-left:12px}
+}
 .diagram-figure{margin:26px 0 30px;padding:16px;background:var(--surface);border:1px solid var(--line);
   border-radius:14px}
 .diagram-figure figcaption{margin-top:10px;font-size:0.8125rem;color:var(--muted);max-width:82ch}
@@ -1432,9 +1497,9 @@ def site_header(rel: str, lang: str, hub: dict, page: str = "home",
 
     nav_html = "\n    ".join([
         item("home", f"{rel}{page_path('home', lang)}", t(lang, "nav_home")),
+        item("entenda", f"{rel}{page_path('entenda', lang)}", t(lang, "nav_entenda")),
         item("catalogue", f"{rel}{page_path('home', lang)}#skills", t(lang, "nav_catalogue")),
         item("using", f"{rel}{page_path('using', lang)}", t(lang, "nav_using")),
-        item("paths", f"{rel}{page_path('home', lang)}#paths", t(lang, "nav_paths")),
         item("evidence", f"{rel}{page_path('evidence', lang)}", t(lang, "nav_evidence")),
         item("contribute", f"{rel}{page_path('contribute', lang)}", t(lang, "nav_contribute"), "cta"),
     ])
@@ -1605,6 +1670,27 @@ def site_name(hub: dict, lang: str) -> str:
     return hub.get(key) or hub.get("short_name") or ("Métodos Digitais" if lang == "pt" else "Digital Methods")
 
 
+def render_newcomer(lang: str, rel: str) -> str:
+    """Entrada orientada para quem nunca usou um agente, sem empurrar o catálogo para baixo:
+    quatro pílulas, uma linha de texto, nada de bloco alto."""
+    txt = {
+        "pt": ("Novo em agentes?",
+               "Modelo, agente, skill e ferramenta são quatro coisas diferentes. Se essa distinção "
+               "ainda não está clara, comece por aqui — são oito páginas curtas, nesta ordem.",
+               [("entenda", "O que é um agente"), ("entenda_funciona", "Como funciona"),
+                ("entenda_escolha", "Escolha um agente"), ("glossario", "Glossário")]),
+        "en": ("New to agents?",
+               "Model, agent, skill and tool are four different things. If that distinction is not yet "
+               "clear, start here — eight short pages, in this order.",
+               [("entenda", "What an agent is"), ("entenda_funciona", "How it works"),
+                ("entenda_escolha", "Choosing an agent"), ("glossario", "Glossary")]),
+    }[lang]
+    titulo, texto, links = txt
+    itens = "".join(f'<a href="{rel}{page_path(pg, lang)}">{esc(rot)}</a>' for pg, rot in links)
+    return (f'<section class="newcomer"><h2>{esc(titulo)}</h2><p>{esc(texto)}</p>'
+            f'<div class="newcomer-links">{itens}</div></section>')
+
+
 def render_concepts(hub: dict, lang: str, rel: str) -> str:
     """Four short cards on the home page; the long definitions live on their own page."""
     cards = [("conc_m", "conc_m_s"), ("conc_a", "conc_a_s"),
@@ -1618,7 +1704,9 @@ def render_concepts(hub: dict, lang: str, rel: str) -> str:
                    f'<p>{esc(t(lang, body))}</p></article>')
     out.append('</div>')
     out.append(f'<p class="concepts-link"><a class="btn" href="{rel}{page_path("concepts", lang)}">'
-               f'{esc(t(lang, "concepts_more"))} &rarr;</a></p>')
+               f'{esc(t(lang, "concepts_more"))} &rarr;</a>'
+               f'<a class="btn" href="{rel}{page_path("entenda", lang)}">'
+               f'{esc(t(lang, "concepts_entenda"))} &rarr;</a></p>')
     out.append('</section>')
     return "\n".join(out)
 
@@ -1691,6 +1779,7 @@ def render_index(reg: dict, lang: str) -> str:
     out += f"""
 <main id="main" class="wrap">
   <section id="skills" aria-labelledby="skills-h">
+    {render_newcomer(lang, rel)}
     <h2 class="sec-h" id="skills-h">{t(lang,"nav_catalogue")}</h2>
     <p class="sec-p">{esc(t(lang, 'skills_intro'))}</p>
     {render_paths(reg, lang, rel)}
@@ -1776,6 +1865,14 @@ def _fill(text: str, lang: str, rel: str, hub: dict) -> str:
         "{contribute}": rel + page_path("contribute", lang),
         "{about}": rel + page_path("about", lang),
         "{concepts}": rel + page_path("concepts", lang),
+        "{entenda}": rel + page_path("entenda", lang),
+        "{entenda_agentes}": rel + page_path("entenda_agentes", lang),
+        "{entenda_funciona}": rel + page_path("entenda_funciona", lang),
+        "{entenda_anatomia}": rel + page_path("entenda_anatomia", lang),
+        "{entenda_tipos}": rel + page_path("entenda_tipos", lang),
+        "{entenda_escolha}": rel + page_path("entenda_escolha", lang),
+        "{entenda_limites}": rel + page_path("entenda_limites", lang),
+        "{glossario}": rel + page_path("glossario", lang),
         "{policy}": repo + "/blob/main/registry/EDITORIAL_POLICY.md",
         "{repo}": repo,
         "{registry}": rel + "api/registry.json",
@@ -1852,6 +1949,77 @@ def render_concepts_page(hub: dict, lang: str) -> str:
     return render_static_page(
         hub, lang, "concepts", t(lang, "page_concepts_h"), t(lang, "page_concepts_p"),
         t(lang, "page_concepts_d"), body, active="concepts")
+
+
+def entenda_subnav(lang: str, rel: str, active: str) -> str:
+    """Percurso da seção: a navegação interna existe porque o menu principal não tem lugar
+    para oito itens, e a ordem é parte do argumento pedagógico."""
+    itens = []
+    for page, label in ce.TRILHA[lang]:
+        cls = ' class="on"' if page == active else ""
+        cur = ' aria-current="page"' if page == active else ""
+        itens.append(f'<a href="{rel}{page_path(page, lang)}"{cls}{cur}>{esc(label)}</a>')
+    return ('<nav class="entenda-nav" aria-label="' + esc("Percurso da seção" if lang == "pt"
+            else "Section path") + '">' + "".join(itens) + "</nav>")
+
+
+def _entenda_vizinhos(lang: str, rel: str, page: str) -> str:
+    ordem = [p for p, _ in ce.TRILHA[lang]]
+    rotulos = dict(ce.TRILHA[lang])
+    i = ordem.index(page)
+    out = ['<nav class="entenda-pager">']
+    if i > 0:
+        prev = ordem[i - 1]
+        out.append(f'<a class="pg-prev" href="{rel}{page_path(prev, lang)}">'
+                   f'<span>{esc("Anterior" if lang == "pt" else "Previous")}</span>'
+                   f'<strong>{esc(rotulos[prev])}</strong></a>')
+    if i < len(ordem) - 1:
+        nxt = ordem[i + 1]
+        out.append(f'<a class="pg-next" href="{rel}{page_path(nxt, lang)}">'
+                   f'<span>{esc("Próximo" if lang == "pt" else "Next")}</span>'
+                   f'<strong>{esc(rotulos[nxt])}</strong></a>')
+    out.append("</nav>")
+    return "".join(out)
+
+
+def render_entenda_page(hub: dict, lang: str, page: str) -> str:
+    rel = "" if lang == "pt" else "../"
+    title, lede = ce.H[page][lang]
+    body = _fill(ce.BODY[page][lang], lang, rel, hub)
+    corpo = entenda_subnav(lang, rel, page) + body + _entenda_vizinhos(lang, rel, page)
+    return render_static_page(hub, lang, page, title, lede, lede, corpo, active="entenda")
+
+
+def render_glossario(hub: dict, lang: str) -> str:
+    """Glossário navegável: definição de uma frase, exemplo, "não confundir" e link para o
+    conceito. Ordenado alfabeticamente, porque quem consulta já sabe o termo que procura."""
+    rel = "" if lang == "pt" else "../"
+    title, lede = ce.H["glossario"][lang]
+    verbetes = sorted(ce.VERBETES[lang], key=lambda v: unicodedata.normalize("NFKD", v[0]).lower())
+    letras = sorted({unicodedata.normalize("NFKD", v[0])[0].upper() for v in verbetes})
+    indice = "".join(f'<a href="#l-{l}">{esc(l)}</a>' for l in letras)
+    blocos, letra_atual = [], None
+    rot = {"pt": ("Exemplo", "Não confundir com", "Ver conceito"),
+           "en": ("Example", "Not to be confused with", "See concept")}[lang]
+    for termo, definicao, exemplo, nao, alvo in verbetes:
+        letra = unicodedata.normalize("NFKD", termo)[0].upper()
+        if letra != letra_atual:
+            if letra_atual:
+                blocos.append("</dl>")
+            blocos.append(f'<h2 class="sec-h gloss-l" id="l-{letra}">{esc(letra)}</h2><dl class="gloss">')
+            letra_atual = letra
+        blocos.append(
+            f'<dt id="t-{norm(termo)}">{esc(termo)}</dt><dd>'
+            f'<p>{esc(definicao)}</p>'
+            f'<p class="gloss-ex"><strong>{esc(rot[0])}:</strong> {esc(exemplo)}</p>'
+            f'<p class="gloss-not"><strong>{esc(rot[1])}:</strong> {esc(nao)} · '
+            f'<a href="{rel}{page_path(alvo, lang)}">{esc(rot[2])} &rarr;</a></p></dd>')
+    if letra_atual:
+        blocos.append("</dl>")
+    corpo = (entenda_subnav(lang, rel, "glossario")
+             + f'<p class="gloss-index">{indice}</p>' + "".join(blocos)
+             + _entenda_vizinhos(lang, rel, "glossario"))
+    return render_static_page(hub, lang, "glossario", title, lede, lede, corpo, active="entenda")
 
 
 def render_using_page(hub: dict, lang: str) -> str:
@@ -2320,7 +2488,8 @@ def doi_cell(value: str) -> str:
 def sitemap(reg: dict, hub: dict) -> str:
     urls = []
     for lang in LANGS:
-        for page in ("home", "concepts", "using", "evidence", "contribute", "about"):
+        for page in ("home", "concepts", "using", "evidence", "contribute", "about",
+                     *ENTENDA_PAGES):
             urls.append((canonical(page, lang, hub), "1.0" if page == "home" else "0.7"))
         for s in reg["skills"]:
             prio = "0.8" if s.get("status") == "available" else "0.4"
@@ -2356,6 +2525,10 @@ def build(out: Path) -> dict:
         _write_html(base / "contribuir.html", render_contribute(hub, lang))
         _write_html(base / ("sobre.html" if lang == "pt" else "about.html"),
                     render_about_page(hub, lang))
+        for page in ENTENDA_PAGES:
+            render = render_glossario if page == "glossario" else None
+            html_page = render(hub, lang) if render else render_entenda_page(hub, lang, page)
+            _write_html(base / page_path(page, lang).split("/")[-1], html_page)
         for s in reg["skills"]:
             _write_html(base / "skills" / f"{s['slug']}.html",
                         render_skill(s, hub, stages, lang, reg.get("disciplines") or {}, dims))

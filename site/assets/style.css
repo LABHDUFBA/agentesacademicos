@@ -585,6 +585,56 @@ summary:focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
 .example-box p{margin:0 0 8px}
 .page-back{margin:30px 0 0}
 .page-back a{font-weight:600}
+/* --- Seção "Entenda os agentes" ------------------------------------------------ */
+.lede-strong{font-size:1.0938rem;line-height:1.62;color:var(--ink);max-width:74ch;margin:0 0 20px;
+  border-left:3px solid var(--brand);padding-left:16px}
+.entenda-nav{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 26px}
+.entenda-nav a{display:inline-flex;align-items:center;min-height:36px;padding:5px 12px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:0.8125rem;
+  text-decoration:none;line-height:1.2}
+.entenda-nav a:hover{border-color:var(--brand);color:var(--ink)}
+.entenda-nav a.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-ink);font-weight:600}
+.path-steps{margin:12px 0 22px;padding:0 0 0 22px;max-width:78ch}
+.path-steps li{margin:0 0 12px;line-height:1.6}
+.path-steps li::marker{color:var(--brand);font-weight:700}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 22px;max-width:86ch}
+.compare-col{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg-soft)}
+.compare-col h3{margin:0 0 6px;font-size:0.9375rem;color:var(--ink)}
+.compare-col p{margin:0;font-size:0.9375rem;line-height:1.55;color:var(--muted)}
+.entenda-pager{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:34px 0 0;
+  padding-top:18px;border-top:1px solid var(--line)}
+.entenda-pager a{display:flex;flex-direction:column;gap:2px;min-height:44px;text-decoration:none;
+  font-size:0.875rem;color:var(--muted);max-width:48%}
+.entenda-pager a strong{color:var(--brand-ink);font-size:0.9375rem}
+.entenda-pager .pg-next{margin-left:auto;text-align:right}
+.gloss-index{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 10px}
+.gloss-index a{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:34px;
+  border:1px solid var(--line);border-radius:8px;font-size:0.8125rem;text-decoration:none;color:var(--muted)}
+.gloss-index a:hover{border-color:var(--brand);color:var(--ink)}
+.gloss{margin:0 0 26px;max-width:80ch}
+.gloss dt{font-weight:700;font-size:1rem;margin:16px 0 4px;color:var(--ink);scroll-margin-top:80px}
+.gloss dd{margin:0 0 0 0;padding:0 0 0 0;color:var(--muted);font-size:0.9375rem;line-height:1.55}
+.gloss dd p{margin:0 0 4px}
+.gloss .gloss-ex strong,.gloss .gloss-not strong{color:var(--ink)}
+.gloss .gloss-not{font-size:0.875rem}
+.gloss-l{margin-top:26px}
+.newcomer{margin:26px 0 8px;border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+  background:var(--bg-soft);box-sizing:border-box}
+.newcomer h2{margin:0 0 4px;font-size:1.0625rem}
+.newcomer p{margin:0 0 12px;color:var(--muted);font-size:0.9375rem;line-height:1.5;max-width:70ch}
+.newcomer-links{display:flex;flex-wrap:wrap;gap:8px}
+.newcomer-links a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);color:var(--brand-ink);font-size:0.875rem;
+  text-decoration:none}
+.newcomer-links a:hover{border-color:var(--brand)}
+@media(max-width:640px){
+  .entenda-nav a{min-height:40px;padding:7px 13px}
+  .gloss-index a{min-width:38px;min-height:38px}
+  .compare{grid-template-columns:1fr}
+  .entenda-pager a{max-width:100%}
+  .entenda-pager .pg-next{margin-left:0}
+  .lede-strong{font-size:1.031rem;padding-left:12px}
+}
 .diagram-figure{margin:26px 0 30px;padding:16px;background:var(--surface);border:1px solid var(--line);
   border-radius:14px}
 .diagram-figure figcaption{margin-top:10px;font-size:0.8125rem;color:var(--muted);max-width:82ch}

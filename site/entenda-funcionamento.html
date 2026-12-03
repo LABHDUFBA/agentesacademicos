@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como um agente realiza uma tarefa</title>
+<meta name="description" content="O ciclo de objetivo, plano, ação, observação e verificação — com os pontos em que o trabalho pode e deve parar.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://labhdufba.github.io/scholarskills/entenda-funcionamento.html">
+<link rel="alternate" hreflang="pt-BR" href="https://labhdufba.github.io/scholarskills/entenda-funcionamento.html">
+<link rel="alternate" hreflang="en" href="https://labhdufba.github.io/scholarskills/en/how-agents-work.html">
+<link rel="alternate" hreflang="x-default" href="https://labhdufba.github.io/scholarskills/entenda-funcionamento.html">
+<meta property="og:site_name" content="ScholarSkills">
+<meta property="og:title" content="Como um agente realiza uma tarefa">
+<meta property="og:description" content="O ciclo de objetivo, plano, ação, observação e verificação — com os pontos em que o trabalho pode e deve parar.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://labhdufba.github.io/scholarskills/entenda-funcionamento.html">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://labhdufba.github.io/scholarskills/assets/img/labhd.png">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="assets/fonts/heebo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/signika.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=9e78d93d57">
+<link rel="icon" href="assets/img/labhd.png">
+<script>try{var t=localStorage.getItem('smd-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Como um agente realiza uma tarefa","description":"O ciclo de objetivo, plano, ação, observação e verificação — com os pontos em que o trabalho pode e deve parar.","url":"https://labhdufba.github.io/scholarskills/entenda-funcionamento.html","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"ScholarSkills","url":"https://labhdufba.github.io/scholarskills/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Pular para o conteúdo</a>
+<p id="copy-status" class="sr-only" role="status" aria-live="polite"></p><header class="site"><div class="wrap">
+  <a class="brand" href="index.html">
+    <span class="mark"><img src="assets/img/labhd.webp" alt="LABHDUFBA"></span>
+    <span class="brand-name">ScholarSkills<small>LABHDUFBA · UFBA</small></span></a>
+  <button class="theme-toggle" id="theme-toggle" type="button"
+    aria-label="Alternar tema claro e escuro" title="Tema claro / escuro">
+    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+  <a class="lang" href="en/how-agents-work.html" hreflang="en"
+     aria-label="Mudar para inglês"><span class="full">English</span><span class="short">EN</span></a>
+  <nav class="site" aria-label="Navegação principal">
+    <a href="index.html">Início</a>
+    <a class="on" href="entenda.html" aria-current="page">Entenda</a>
+    <a href="index.html#skills">Catálogo</a>
+    <a href="como-utilizar.html">Como usar</a>
+    <a href="evidencias.html">Evidências</a>
+    <a class="cta" href="contribuir.html">Contribuir</a>
+  </nav>
+</div></header><main id="main" class="wrap page">
+  <header class="page-head">
+    <h1>Como um agente realiza uma tarefa</h1>
+    <p class="lede">O ciclo de objetivo, plano, ação, observação e verificação — com os pontos em que o trabalho pode e deve parar.</p>
+  </header>
+  <nav class="entenda-nav" aria-label="Percurso da seção"><a href="entenda.html">Visão geral</a><a href="entenda-agentes.html">O que é um agente</a><a href="entenda-funcionamento.html" class="on" aria-current="page">Como funciona</a><a href="entenda-anatomia.html">Anatomia</a><a href="entenda-tipos.html">Tipos</a><a href="entenda-escolha.html">Escolha um agente</a><a href="entenda-limites.html">Limites e risco</a><a href="glossario.html">Glossário</a></nav>
+<p class="lede-strong">Um agente trabalha em ciclo: interpreta o objetivo, planeja, usa uma ferramenta,
+observa o resultado, verifica e então continua, corrige ou para.</p>
+
+<figure class="diagram-figure">
+<svg class="dg" viewBox="0 0 640 520" role="img" aria-labelledby="cyc-t cyc-d">
+  <title id="cyc-t">Ciclo de execução de um agente</title>
+  <desc id="cyc-d">Seis etapas em sequência: objetivo, interpretar, planejar, usar ferramenta, observar
+  resultado e verificar. Da verificação saem três caminhos: continuar, corrigir ou parar. O ciclo retorna ao
+  planejamento enquanto o objetivo não estiver cumprido e o limite não tiver sido atingido.</desc>
+  <defs><marker id="cyc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+  <g class="dg-line">
+    <path d="M150 70 V96" marker-end="url(#cyc-a)"/><path d="M210 120 H320" marker-end="url(#cyc-a)"/>
+    <path d="M400 150 V176" marker-end="url(#cyc-a)"/><path d="M370 210 H240" marker-end="url(#cyc-a)"/>
+    <path d="M180 240 V266" marker-end="url(#cyc-a)"/><path d="M215 305 H320" marker-end="url(#cyc-a)"/>
+    <path d="M400 335 V361" marker-end="url(#cyc-a)"/>
+    <path d="M430 395 H540 V120 H455" marker-end="url(#cyc-a)"/>
+    <path d="M215 420 H96 V150 H150" marker-end="url(#cyc-a)"/>
+  </g>
+  <g class="dg-box"><rect x="60" y="24" width="180" height="46" rx="9"/><text x="150" y="52" text-anchor="middle" class="dg-h">Objetivo</text></g>
+  <g class="dg-box"><rect x="210" y="96" width="190" height="54" rx="9"/><text x="305" y="118" text-anchor="middle" class="dg-h">Interpretar</text><text x="305" y="136" text-anchor="middle" class="dg-t">o que foi pedido</text></g>
+  <g class="dg-box dg-agent"><rect x="320" y="176" width="180" height="54" rx="9"/><text x="410" y="198" text-anchor="middle" class="dg-h">Planejar</text><text x="410" y="216" text-anchor="middle" class="dg-t">próximo passo</text></g>
+  <g class="dg-box"><rect x="150" y="210" width="190" height="54" rx="9"/><text x="245" y="232" text-anchor="middle" class="dg-h">Usar ferramenta</text><text x="245" y="250" text-anchor="middle" class="dg-t">agir fora do modelo</text></g>
+  <g class="dg-box"><rect x="150" y="266" width="180" height="54" rx="9"/><text x="240" y="288" text-anchor="middle" class="dg-h">Observar</text><text x="240" y="306" text-anchor="middle" class="dg-t">o que voltou</text></g>
+  <g class="dg-box dg-skill"><rect x="320" y="305" width="180" height="54" rx="9"/><text x="410" y="327" text-anchor="middle" class="dg-h">Verificar</text><text x="410" y="345" text-anchor="middle" class="dg-t">funcionou?</text></g>
+  <g class="dg-box"><rect x="320" y="361" width="220" height="58" rx="9"/><text x="430" y="383" text-anchor="middle" class="dg-h">Continuar · corrigir · parar</text><text x="430" y="402" text-anchor="middle" class="dg-t">três saídas legítimas</text></g>
+  <g class="dg-box"><rect x="40" y="420" width="210" height="58" rx="9"/><text x="145" y="442" text-anchor="middle" class="dg-h">Limites</text><text x="145" y="461" text-anchor="middle" class="dg-t">passos, tempo, custo, permissão</text></g>
+</svg>
+<figcaption>O ciclo não é infinito: ele termina por objetivo cumprido, por limite atingido ou por decisão humana.</figcaption>
+</figure>
+
+<h2 class="sec-h">Cada etapa deixa rastro — ou não deveria contar</h2>
+<ol class="path-steps">
+  <li><strong>Interpretar</strong> — transforma o pedido em critério de sucesso. Se o critério não pode ser
+  escrito, a tarefa ainda não está pronta para ser delegada.</li>
+  <li><strong>Planejar</strong> — escolhe a ordem das ações e as ferramentas necessárias. Um plano explícito
+  é o que permite a uma pessoa discordar antes do dano.</li>
+  <li><strong>Agir</strong> — chama a ferramenta. Aqui o sistema sai do texto e toca o mundo: escreve
+  arquivo, consulta API, envia mensagem.</li>
+  <li><strong>Observar</strong> — lê o que voltou, inclusive o erro. Metade das falhas de agente é observar
+  mal: aceitar uma página de bloqueio como se fosse resultado.</li>
+  <li><strong>Verificar</strong> — compara o observado com o critério. Sem esta etapa, o agente confunde
+  “executei” com “deu certo”.</li>
+  <li><strong>Decidir</strong> — continuar, corrigir ou parar. Parar é resultado legítimo, e um agente que
+  nunca para é um agente que não sabe que falhou.</li>
+</ol>
+
+<h2 class="sec-h">Onde o ciclo quebra</h2>
+<div class="compare">
+  <div class="compare-col">
+    <h3>Falhas de observação</h3>
+    <p>O agente lê a resposta de erro como conteúdo, ou recebe página vazia e conclui “não há resultados”.
+    Correção: validar o formato e o tamanho do que voltou antes de interpretar.</p>
+  </div>
+  <div class="compare-col">
+    <h3>Falhas de verificação</h3>
+    <p>O agente declara sucesso porque a chamada não levantou exceção. Correção: exigir um artefato
+    verificável — arquivo, contagem, hash, trecho citado.</p>
+  </div>
+</div>
+<div class="compare">
+  <div class="compare-col">
+    <h3>Falhas de limite</h3>
+    <p>O ciclo continua consumindo tempo e dinheiro sem convergir. Correção: teto de passos, de custo e de
+    tempo, definidos antes.</p>
+  </div>
+  <div class="compare-col">
+    <h3>Falhas de permissão</h3>
+    <p>O agente tem acesso a mais do que a tarefa exige; um passo errado apaga ou publica. Correção:
+    permissão mínima, e confirmação humana para o irreversível.</p>
+  </div>
+</div>
+
+<p>O que entra em cada etapa é o assunto da <a href="entenda-anatomia.html">anatomia</a>.</p>
+<nav class="entenda-pager"><a class="pg-prev" href="entenda-agentes.html"><span>Anterior</span><strong>O que é um agente</strong></a><a class="pg-next" href="entenda-anatomia.html"><span>Próximo</span><strong>Anatomia</strong></a></nav>
+</main>
+<footer class="site"><div class="wrap">
+  <span><img src="assets/img/labhd.webp" alt="" style="width:20px;height:20px;border-radius:50%;vertical-align:-5px;margin-right:7px;background:#0a1f0c">Laboratório de Humanidades Digitais — Universidade Federal da Bahia (LABHDUFBA)</span>
+  <nav class="footer-nav" aria-label="Sobre"><a href="sobre.html">Sobre</a> · <a href="https://github.com/LABHDUFBA/scholarskills" rel="noopener">GitHub</a> · <a href="api/registry.json">Catálogo JSON</a> · <a href="https://github.com/LABHDUFBA/scholarskills/blob/main/registry/EDITORIAL_POLICY.md">Política editorial</a> · <a href="https://github.com/LABHDUFBA/scholarskills/blob/main/LICENSE">Licença</a></nav>
+  <span>Código e documentação originais: MIT · sem rastreamento, sem cookies</span>
+  <span>Ícones: Zotero (marca da Corporation for Digital Scholarship) e Hermes Agent (Nous Research), usados apenas para indicar integração.</span>
+</div></footer>
+<script src="assets/app.js?v=9e78d93d57"></script>
+</body></html>
