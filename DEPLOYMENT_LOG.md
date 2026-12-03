@@ -958,6 +958,42 @@ sitemap apontando para `labhdufba.github.io/agentesacademicos/`; nenhuma ocorrê
 
 ---
 
+## Entry 034 — 2026-12-03 — Virada para agentes.metodosdigitais.org
+
+**Status:** done
+
+O site passa a ser servido em **https://agentes.metodosdigitais.org/**, com HTTPS forçado. O DNS
+(CNAME `agentes` → `labhdufba.github.io`, criado pelo Leo na zona `metodosdigitais.org`, no GoDaddy)
+resolveu em poucos minutos; a virada foi feita depois da propagação, nunca antes.
+
+**Ordem executada** — e a ordem é o conteúdo desta entrada:
+
+1. `dig +short CNAME` confirmando o alvo (subdomínio é CNAME, não A record);
+2. `site_url` no registry → rebuild → `site/CNAME` gerado pelo próprio build;
+3. 12 testes verdes e `--check` estável, com canônico e sitemap já no domínio novo;
+4. push e deploy verdes;
+5. só então o domínio próprio em Pages → Settings (`cname`), e `https_enforced=true` depois de o
+   certificado sair de `authorized` para `approved`.
+
+**Verificação**
+
+- `/`, `/entenda.html`, `/glossario.html`, `/en/glossary.html` e uma página de skill: **200** no domínio
+  novo.
+- `labhdufba.github.io/agentesacademicos/` → **301** para o domínio próprio; `http://` → **301** para
+  `https://`; certificado **approved**; `https_enforced: true`.
+- Canônico, `og:url` e sitemap em `https://agentes.metodosdigitais.org/`.
+- Zero requisição em `http://` no artefato servido (nenhum conteúdo misto); `assets/img/labhd.png`,
+  `sitemap.xml` e `robots.txt` respondem 200.
+- Cabeçalho em 390 px: marca, menu (5 itens em uma linha) e CTA empilhados em três faixas, sem corte nem
+  colisão — o comportamento é o mesmo de antes da troca de marca.
+
+**Efeito colateral positivo:** com a URL desacoplada do nome do repositório, a próxima renomeação de repo
+deixa de custar link público. As URLs antigas de Pages (`/scholarskills/`, `/agentes-academicos/`)
+seguem 404 — não há como redirecionar caminho em `github.io`, e é por isso que o domínio próprio era a
+solução, não um enfeite.
+
+---
+
 ## Next steps (ordered)
 
 1. ~~Operator authorises repository creation (private first)~~ — done, private repository exists.
