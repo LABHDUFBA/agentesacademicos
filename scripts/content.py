@@ -204,15 +204,17 @@ USING = {
 "pt": """
 <h2 class="sec-h">O caminho curto</h2>
 <div class="prose">
-<p>Na maioria dos casos não é preciso instalar nada. Cada ficha de skill traz um endereço fixo do <code>SKILL.md</code>, no formato <code>{repo}/raw/main/&lt;skill&gt;/SKILL.md</code>. Copie esse endereço e cole na conversa com o seu agente, junto do pedido:</p>
+<p>Na prática, quase ninguém instala skill à mão: você manda o link, o agente baixa e instala. Cada ficha traz dois endereços prontos — o da pasta da skill no repositório e o do <code>SKILL.md</code>.</p>
 </div>
-<pre><code>Leia as instruções em &lt;endereço do SKILL.md&gt; e use essa skill para &lt;sua tarefa&gt;.</code></pre>
+<pre><code>Instale esta skill: {repo}/tree/main/&lt;skill&gt;</code></pre>
 <div class="prose">
-<p>Um agente com acesso à web abre o arquivo, segue o que está escrito e passa a trabalhar com o método naquela sessão. Vale para uma conversa: em uma sessão nova, o agente não guarda o que leu antes. Se você quer a skill disponível sempre, sem repetir o link, siga a instalação mais abaixo.</p>
-<p>Duas checagens que valem o pedido: peça que o agente resuma em três linhas o que a skill manda fazer antes de executar qualquer coisa, e desconfie se ele prometer o que a skill não promete.</p>
+<p>Com o link da <b>pasta</b>, um agente que tem acesso à web e permissão de escrita baixa tudo: <code>SKILL.md</code>, <code>scripts/</code>, <code>references/</code>, <code>requirements.txt</code>. Ele grava na pasta de skills dele e a skill passa a valer em toda sessão. No Hermes Agent é <code>~/.hermes/skills/&lt;nome&gt;/</code>, conferido com <code>hermes skills list</code>; no Claude Code, <code>~/.claude/skills/&lt;nome&gt;/</code>.</p>
+<p>Com o link do <b>SKILL.md</b>, sozinho, o agente lê as instruções e consegue seguir o método — mas não leva os scripts, e as partes que dependem deles ficam de fora. É o suficiente para entender a skill e para tarefas que só usam a prosa.</p>
+<p>Se o agente não puder gravar arquivos — ambiente somente leitura ou sandbox sem disco persistente —, ele lê o arquivo e segue as instruções naquela conversa. Vale para a sessão, e o link precisa ser repetido na seguinte.</p>
+<p>Duas checagens que valem o pedido: peça que o agente diga onde gravou os arquivos e que resuma em três linhas o que a skill manda fazer. Instalação sem confirmação é indistinguível de leitura superficial.</p>
 </div>
 
-<h2 class="sec-h">Instalação permanente (opcional)</h2>
+<h2 class="sec-h">Instalação manual</h2>
 <div class="prose">
 <p>Uma skill não é um programa que se instala e roda sozinho. Ela é um conjunto de instruções e, às vezes, de scripts que um agente lê para conduzir uma tarefa. Instalar uma skill significa colocá-la onde o agente procura por skills; usá-la significa pedir ao agente que a consulte e conferir o que ele fez.</p>
 <p>Você precisa de três coisas: <b>Python 3.10 ou superior</b> para os pacotes que trazem scripts, <b>Git</b> para obter o repositório e um <b>agente compatível com Agent Skills</b>. Algumas skills pedem rede ou credenciais próprias; a página de cada pacote lista o que é obrigatório e o que é condicional.</p>
@@ -280,15 +282,17 @@ python3 -m pip install -r requirements.txt</code></pre>
 "en": """
 <h2 class="sec-h">The short path</h2>
 <div class="prose">
-<p>In most cases there is nothing to install. Every skill page carries a stable address for its <code>SKILL.md</code>, in the form <code>{repo}/raw/main/&lt;skill&gt;/SKILL.md</code>. Copy that address and paste it into the conversation with your agent, together with the request:</p>
+<p>In practice almost nobody installs a skill by hand: you send the link, the agent downloads and installs it. Every skill page carries two ready addresses — the skill folder in the repository and its <code>SKILL.md</code>.</p>
 </div>
-<pre><code>Read the instructions at &lt;SKILL.md address&gt; and use this skill for &lt;your task&gt;.</code></pre>
+<pre><code>Install this skill: {repo}/tree/main/&lt;skill&gt;</code></pre>
 <div class="prose">
-<p>An agent with web access opens the file, follows what is written and works with the method in that session. This holds for one conversation: in a new session the agent does not keep what it read before. If you want the skill available every time without repeating the link, follow the installation below.</p>
-<p>Two checks worth asking for: have the agent summarise in three lines what the skill tells it to do before it executes anything, and be sceptical if it promises what the skill does not promise.</p>
+<p>With the <b>folder</b> link, an agent with web access and write permission downloads everything: <code>SKILL.md</code>, <code>scripts/</code>, <code>references/</code>, <code>requirements.txt</code>. It writes them into its skills folder and the skill applies to every session. In Hermes Agent that is <code>~/.hermes/skills/&lt;name&gt;/</code>, checked with <code>hermes skills list</code>; in Claude Code, <code>~/.claude/skills/&lt;name&gt;/</code>.</p>
+<p>With the <code>SKILL.md</code> link alone, the agent reads the instructions and can follow the method — but it does not bring the scripts, and the parts that depend on them stay out. That is enough to understand the skill and for tasks that only use the prose.</p>
+<p>If the agent cannot write files — read-only environment or a sandbox with no persistent disk — it reads the file and follows the instructions in that conversation. That covers the session only, and the link has to be repeated next time.</p>
+<p>Two checks worth asking for: have the agent say where it wrote the files, and summarise in three lines what the skill tells it to do. An installation with no confirmation is indistinguishable from a superficial read.</p>
 </div>
 
-<h2 class="sec-h">Permanent installation (optional)</h2>
+<h2 class="sec-h">Manual installation</h2>
 <div class="prose">
 <p>A skill is not a program that installs and runs by itself. It is a set of instructions, sometimes with scripts, that an agent reads to carry out a task. Installing a skill means placing it where the agent looks for skills; using it means asking the agent to consult it and checking what the agent did.</p>
 <p>You need three things: <b>Python 3.10 or newer</b> for packages with scripts, <b>Git</b> to obtain the repository and an <b>Agent Skills-compatible agent</b>. Some skills need network access or their own credentials; each package page lists what is required and what is conditional.</p>

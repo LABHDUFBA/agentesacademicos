@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="../../assets/fonts/heebo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/signika.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/style.css?v=0bc6cebcc9">
+<link rel="stylesheet" href="../../assets/style.css?v=c06e885f94">
 <link rel="icon" href="../../assets/img/labhd.png">
 <script>try{var t=localStorage.getItem('smd-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Scientific Agent Skill Development and Validation Protocol","identifier":"SS-0000","version":"1.0.0","description":"Meta-skill that lets an agent create, document, test and prepare a scientific skill for deposit.","codeRepository":"https://github.com/LABHDUFBA/agentesacademicos","license":"MIT","author":[{"@type":"Person","name":"Leonardo Fernandes Nascimento","@id":"https://orcid.org/0000-0003-2929-1115"},{"@type":"Person","name":"Eric Brasil","@id":"https://orcid.org/0000-0001-5067-8475"},{"@type":"Person","name":"Ricardo Sodré","@id":"https://orcid.org/0000-0003-3107-3686"}],"datePublished":"2026-11-24","sameAs":"https://doi.org/10.5281/zenodo.24505398"}</script>
@@ -77,12 +77,24 @@
   </div>
   <div class="stack" style="margin-top:14px"><span class="chip" ><img src="../../assets/img/python.png" alt="" width="18" height="18" loading="lazy" decoding="async"><b>Python</b></span><span class="chip" ><img src="../../assets/img/github.png" alt="" width="18" height="18" loading="lazy" decoding="async"><b>GitHub</b></span></div>
   <div class="agent-link">
-    <p><b>Without installing: send the link to the agent.</b> Copy the address below and paste it into the conversation with your request. An agent with web access reads SKILL.md and follows it in that session. Installing is only needed for the skill to be available in every new session.</p>
-    <div class="agent-link-row">
-      <code id="agent-url">https://github.com/LABHDUFBA/agentesacademicos/raw/main/scientific-agent-skill-development/SKILL.md</code>
-      <button class="btn" data-copy="agent-url" data-label="Copy link for the agent"
-        data-done="Copied" data-fail="Text selected — press Ctrl+C">Copy link for the agent</button>
+    <p><b>Send the link: the agent installs it.</b> Paste one of the addresses below into the conversation asking for the installation. An agent with web access and write permission downloads the files into its skills folder, and the skill applies to every session. If the agent cannot write files, it reads and follows the instructions in that conversation only.</p>
+    <div class="agent-link-item">
+      <span class="al-tag">complete, with scripts</span>
+      <div class="agent-link-row">
+        <code id="agent-dir">https:/<wbr>/<wbr>github.com/<wbr>LABHDUFBA/<wbr>agentesacademicos/<wbr>tree/<wbr>main/<wbr>scientific-agent-skill-development</code>
+        <button class="btn" data-copy="agent-dir" data-copy-text="https://github.com/LABHDUFBA/agentesacademicos/tree/main/scientific-agent-skill-development" data-label="Copy folder"
+          data-done="Copied" data-fail="Text selected — press Ctrl+C">Copy folder</button>
+      </div>
     </div>
+    <div class="agent-link-item">
+      <span class="al-tag">instructions only</span>
+      <div class="agent-link-row">
+        <code id="agent-url">https:/<wbr>/<wbr>github.com/<wbr>LABHDUFBA/<wbr>agentesacademicos/<wbr>raw/<wbr>main/<wbr>scientific-agent-skill-development/<wbr>SKILL.md</code>
+        <button class="btn" data-copy="agent-url" data-copy-text="https://github.com/LABHDUFBA/agentesacademicos/raw/main/scientific-agent-skill-development/SKILL.md" data-label="Copy SKILL.md"
+          data-done="Copied" data-fail="Text selected — press Ctrl+C">Copy SKILL.md</button>
+      </div>
+    </div>
+    <p class="note" style="margin:10px 0 0">The folder carries SKILL.md and the supporting files (scripts, references, requirements). The SKILL.md link alone lets the agent read the instructions — but does not bring the scripts.</p>
   </div>
 </div></section>
 
@@ -124,7 +136,7 @@
 cd agentesacademicos/scientific-agent-skill-development
 python3 -m pip install pyyaml</code></pre>
     <ol class="steps install-steps">
-      <li>To use it without installing, copy the link above and send it to your agent.</li>
+      <li>Send the link above to your agent and ask it to install — it downloads the package into the skills folder.</li>
       <li>Copy the package directory into your agent&#x27;s skills folder.</li>
       <li>Start a new session so the agent re-reads its skills.</li>
       <li>Confirm the skill appears in the environment&#x27;s list before using it.</li>
@@ -208,5 +220,5 @@ python3 -m pip install pyyaml</code></pre>
   <span>Original code and documentation: MIT · no tracking, no cookies</span>
   <span>Icons: Zotero (trademark of the Corporation for Digital Scholarship) and Hermes Agent (Nous Research), used only to indicate integration.</span>
 </div></footer>
-<script src="../../assets/app.js?v=0bc6cebcc9"></script>
+<script src="../../assets/app.js?v=c06e885f94"></script>
 </body></html>

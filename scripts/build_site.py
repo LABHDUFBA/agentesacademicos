@@ -271,7 +271,7 @@ T_EXTRA = {
   "evidence_h": "Evidências", "evidence_intro": "O que este pacote registra publicamente, por dimensão. Registro não é o mesmo que qualidade científica.",
   "limits_h": "Limites", "install_h": "Instalação e ativação",
   "install_verify_h": "Verificar a ativação",
-  "install_s0": "Para usar sem instalar, copie o link acima e envie no seu agente.",
+  "install_s0": "Mande o link acima para o seu agente e peça para instalar — ele baixa o pacote na pasta de skills.",
   "install_s1": "Copie o diretório do pacote para a pasta de skills do seu agente.",
   "install_s2": "Inicie uma sessão nova para que o agente releia as skills.",
   "install_s3": "Confirme que a skill aparece na lista do ambiente antes de usá-la.",
@@ -304,12 +304,16 @@ T_EXTRA = {
   "page_concepts_h": "Modelos, agentes, skills e ferramentas",
   "page_concepts_p": "O vocabulário mínimo para ler o catálogo sem confundir prompt, plugin, método e ferramenta.",
   "page_concepts_d": "Definições de LLM, agente, skill e ferramenta, o que é uma skill científica neste catálogo e o diagrama do ciclo de uso.",
-  "agent_link_h": "Sem instalar: mande o link para o agente",
-  "agent_link_p": "Copie o endereço abaixo e cole na conversa, com o pedido. Um agente com acesso à web lê o SKILL.md e passa a seguir as instruções naquela sessão. Instalar só é necessário para a skill estar disponível em toda sessão nova.",
-  "copy_agent_link": "Copiar link para o agente",
+  "agent_link_h": "Mande o link: o agente instala",
+  "agent_link_p": "Cole um dos endereços abaixo na conversa pedindo a instalação. Um agente com acesso à web e permissão de escrita baixa os arquivos para a pasta de skills dele, e a skill passa a valer em toda sessão. Se o agente não puder gravar arquivos, ele lê e segue as instruções só naquela conversa.",
+  "al_full": "completo, com scripts",
+  "al_prose": "só as instruções",
+  "copy_dir": "Copiar pasta",
+  "copy_agent_link": "Copiar SKILL.md",
+  "agent_link_note": "A pasta traz o SKILL.md e os arquivos de apoio (scripts, references, requirements). O link do SKILL.md, sozinho, serve para o agente ler as instruções — mas não leva os scripts.",
   "copy_fail": "Texto selecionado — use Ctrl+C",
   "page_using_h": "Como utilizar uma skill",
-  "page_using_p": "O caminho curto — mandar o link da skill para o agente — e, se você quiser a skill em toda sessão, a instalação permanente.",
+  "page_using_p": "O caminho curto — mandar o link da skill e deixar o agente instalar — e a instalação manual, para quem prefere fazer à mão.",
   "page_using_d": "Como usar uma skill científica passando o link do SKILL.md ao agente, e como instalar de vez em agentes compatíveis com Agent Skills.",
   "page_evidence_h": "Evidências e maturidade",
   "page_evidence_p": "Seis dimensões independentes, com o que cada uma exige e o que o catálogo registra hoje.",
@@ -367,7 +371,7 @@ T_EXTRA = {
   "evidence_h": "Evidence", "evidence_intro": "What this package records publicly, dimension by dimension. A record is not the same as scientific quality.",
   "limits_h": "Limits", "install_h": "Installation and activation",
   "install_verify_h": "Check activation",
-  "install_s0": "To use it without installing, copy the link above and send it to your agent.",
+  "install_s0": "Send the link above to your agent and ask it to install — it downloads the package into the skills folder.",
   "install_s1": "Copy the package directory into your agent's skills folder.",
   "install_s2": "Start a new session so the agent re-reads its skills.",
   "install_s3": "Confirm the skill appears in the environment's list before using it.",
@@ -400,12 +404,16 @@ T_EXTRA = {
   "page_concepts_h": "Models, agents, skills and tools",
   "page_concepts_p": "The minimum vocabulary for reading the catalogue without confusing prompt, plugin, method and tool.",
   "page_concepts_d": "Definitions of LLM, agent, skill and tool, what a scientific skill is in this catalogue, and the use-cycle diagram.",
-  "agent_link_h": "Without installing: send the link to the agent",
-  "agent_link_p": "Copy the address below and paste it into the conversation with your request. An agent with web access reads SKILL.md and follows it in that session. Installing is only needed for the skill to be available in every new session.",
-  "copy_agent_link": "Copy link for the agent",
+  "agent_link_h": "Send the link: the agent installs it",
+  "agent_link_p": "Paste one of the addresses below into the conversation asking for the installation. An agent with web access and write permission downloads the files into its skills folder, and the skill applies to every session. If the agent cannot write files, it reads and follows the instructions in that conversation only.",
+  "al_full": "complete, with scripts",
+  "al_prose": "instructions only",
+  "copy_dir": "Copy folder",
+  "copy_agent_link": "Copy SKILL.md",
+  "agent_link_note": "The folder carries SKILL.md and the supporting files (scripts, references, requirements). The SKILL.md link alone lets the agent read the instructions — but does not bring the scripts.",
   "copy_fail": "Text selected — press Ctrl+C",
   "page_using_h": "How to use a skill",
-  "page_using_p": "The short path — sending the skill link to the agent — and, if you want it in every session, permanent installation.",
+  "page_using_p": "The short path — sending the skill link and letting the agent install it — and manual installation, for those who prefer to do it by hand.",
   "page_using_d": "How to use a scientific skill by giving the agent the SKILL.md link, and how to install it permanently in Agent Skills-compatible agents.",
   "page_evidence_h": "Evidence and maturity",
   "page_evidence_p": "Six independent dimensions, what each requires and what the catalogue records today.",
@@ -675,11 +683,15 @@ html[data-theme=dark] .theme-toggle .i-moon{display:none}
 /* Lockup da marca: selo e robô simétricos — mesmo diâmetro (38 px) e mesma distância
    até o nome (o gap de 11 px do .brand). Ambos centralizados no bloco. */
 .agent-link{margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;
-  background:var(--surface);max-width:760px}
+  background:var(--surface);max-width:820px}
 .agent-link p{margin:0 0 10px;font-size:0.875rem;line-height:1.5;color:var(--muted)}
 .agent-link p b{color:var(--ink)}
 .agent-link-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.agent-link code{flex:1 1 320px;min-width:0;padding:8px 10px;border-radius:8px;background:var(--surface-2, var(--surface));
+/* rótulo em cima, caixa e botão na mesma linha: a caixa cede, o botão não */
+.agent-link-item{margin-top:10px}
+.al-tag{display:block;font-size:0.75rem;color:var(--muted);letter-spacing:.01em;margin-bottom:4px}
+.agent-link code wbr{display:inline}
+.agent-link code{flex:1 1 200px;min-width:0;padding:8px 10px;border-radius:8px;background:var(--surface-2, var(--surface));
   border:1px solid var(--line);font-size:0.8125rem;overflow-wrap:anywhere}
 .brand-title{display:inline-block}
 .brand-bot{width:38px;height:38px;flex:0 0 auto;color:var(--brand-ink);display:block;
@@ -1625,7 +1637,7 @@ def js() -> str:
     btn.addEventListener('click',function(){
       var target=document.getElementById(btn.dataset.copy);
       if(!target) return;
-      var text=(target.innerText||target.textContent||'').trim();
+      var text=(btn.dataset.copyText||target.innerText||target.textContent||'').trim();
       var label=btn.dataset.label||btn.textContent;
       function done(ok){
         if(ok){
@@ -2110,6 +2122,11 @@ def render_index(reg: dict, lang: str) -> str:
     return out
 
 
+def url_break(url: str) -> str:
+    """Mostra a URL quebrando nas barras, para não partir no meio de um nome."""
+    return esc(url).replace("/", "/<wbr>")
+
+
 def _fill(text: str, lang: str, rel: str, hub: dict) -> str:
     repo = (hub.get("repo_url") or "https://github.com/LABHDUFBA/agentesacademicos").rstrip("/")
     values = {
@@ -2574,11 +2591,23 @@ def render_skill(s: dict, hub: dict, stages: dict, lang: str, reg_disc: dict = N
   {f'<div class="stack" style="margin-top:14px">{icons}</div>' if icons else ''}
   <div class="agent-link">
     <p><b>{t(lang,'agent_link_h')}.</b> {t(lang,'agent_link_p')}</p>
-    <div class="agent-link-row">
-      <code id="agent-url">{esc(raw_url)}</code>
-      <button class="btn" data-copy="agent-url" data-label="{esc(t(lang,'copy_agent_link'))}"
-        data-done="{esc(t(lang,'copied'))}" data-fail="{esc(t(lang,'copy_fail'))}">{t(lang,'copy_agent_link')}</button>
+    <div class="agent-link-item">
+      <span class="al-tag">{t(lang,'al_full')}</span>
+      <div class="agent-link-row">
+        <code id="agent-dir">{url_break(pkg)}</code>
+        <button class="btn" data-copy="agent-dir" data-copy-text="{esc(pkg)}" data-label="{esc(t(lang,'copy_dir'))}"
+          data-done="{esc(t(lang,'copied'))}" data-fail="{esc(t(lang,'copy_fail'))}">{t(lang,'copy_dir')}</button>
+      </div>
     </div>
+    <div class="agent-link-item">
+      <span class="al-tag">{t(lang,'al_prose')}</span>
+      <div class="agent-link-row">
+        <code id="agent-url">{url_break(raw_url)}</code>
+        <button class="btn" data-copy="agent-url" data-copy-text="{esc(raw_url)}" data-label="{esc(t(lang,'copy_agent_link'))}"
+          data-done="{esc(t(lang,'copied'))}" data-fail="{esc(t(lang,'copy_fail'))}">{t(lang,'copy_agent_link')}</button>
+      </div>
+    </div>
+    <p class="note" style="margin:10px 0 0">{t(lang,'agent_link_note')}</p>
   </div>
 </div></section>
 

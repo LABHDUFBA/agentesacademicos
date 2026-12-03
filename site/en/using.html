@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="../assets/fonts/heebo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/signika.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=0bc6cebcc9">
+<link rel="stylesheet" href="../assets/style.css?v=c06e885f94">
 <link rel="icon" href="../assets/img/labhd.png">
 <script>try{var t=localStorage.getItem('smd-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"How to use a skill","description":"How to use a scientific skill by giving the agent the SKILL.md link, and how to install it permanently in Agent Skills-compatible agents.","url":"https://agentes.metodosdigitais.org/en/using.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Agentes Acadêmicos","url":"https://agentes.metodosdigitais.org/"}}</script>
@@ -57,20 +57,22 @@
 </div></header><main id="main" class="wrap page">
   <header class="page-head">
     <h1>How to use a skill</h1>
-    <p class="lede">The short path — sending the skill link to the agent — and, if you want it in every session, permanent installation.</p>
+    <p class="lede">The short path — sending the skill link and letting the agent install it — and manual installation, for those who prefer to do it by hand.</p>
   </header>
 
 <h2 class="sec-h">The short path</h2>
 <div class="prose">
-<p>In most cases there is nothing to install. Every skill page carries a stable address for its <code>SKILL.md</code>, in the form <code>https://github.com/LABHDUFBA/agentesacademicos/raw/main/&lt;skill&gt;/SKILL.md</code>. Copy that address and paste it into the conversation with your agent, together with the request:</p>
+<p>In practice almost nobody installs a skill by hand: you send the link, the agent downloads and installs it. Every skill page carries two ready addresses — the skill folder in the repository and its <code>SKILL.md</code>.</p>
 </div>
-<pre><code>Read the instructions at &lt;SKILL.md address&gt; and use this skill for &lt;your task&gt;.</code></pre>
+<pre><code>Install this skill: https://github.com/LABHDUFBA/agentesacademicos/tree/main/&lt;skill&gt;</code></pre>
 <div class="prose">
-<p>An agent with web access opens the file, follows what is written and works with the method in that session. This holds for one conversation: in a new session the agent does not keep what it read before. If you want the skill available every time without repeating the link, follow the installation below.</p>
-<p>Two checks worth asking for: have the agent summarise in three lines what the skill tells it to do before it executes anything, and be sceptical if it promises what the skill does not promise.</p>
+<p>With the <b>folder</b> link, an agent with web access and write permission downloads everything: <code>SKILL.md</code>, <code>scripts/</code>, <code>references/</code>, <code>requirements.txt</code>. It writes them into its skills folder and the skill applies to every session. In Hermes Agent that is <code>~/.hermes/skills/&lt;name&gt;/</code>, checked with <code>hermes skills list</code>; in Claude Code, <code>~/.claude/skills/&lt;name&gt;/</code>.</p>
+<p>With the <code>SKILL.md</code> link alone, the agent reads the instructions and can follow the method — but it does not bring the scripts, and the parts that depend on them stay out. That is enough to understand the skill and for tasks that only use the prose.</p>
+<p>If the agent cannot write files — read-only environment or a sandbox with no persistent disk — it reads the file and follows the instructions in that conversation. That covers the session only, and the link has to be repeated next time.</p>
+<p>Two checks worth asking for: have the agent say where it wrote the files, and summarise in three lines what the skill tells it to do. An installation with no confirmation is indistinguishable from a superficial read.</p>
 </div>
 
-<h2 class="sec-h">Permanent installation (optional)</h2>
+<h2 class="sec-h">Manual installation</h2>
 <div class="prose">
 <p>A skill is not a program that installs and runs by itself. It is a set of instructions, sometimes with scripts, that an agent reads to carry out a task. Installing a skill means placing it where the agent looks for skills; using it means asking the agent to consult it and checking what the agent did.</p>
 <p>You need three things: <b>Python 3.10 or newer</b> for packages with scripts, <b>Git</b> to obtain the repository and an <b>Agent Skills-compatible agent</b>. Some skills need network access or their own credentials; each package page lists what is required and what is conditional.</p>
@@ -142,5 +144,5 @@ python3 -m pip install -r requirements.txt</code></pre>
   <span>Original code and documentation: MIT · no tracking, no cookies</span>
   <span>Icons: Zotero (trademark of the Corporation for Digital Scholarship) and Hermes Agent (Nous Research), used only to indicate integration.</span>
 </div></footer>
-<script src="../assets/app.js?v=0bc6cebcc9"></script>
+<script src="../assets/app.js?v=c06e885f94"></script>
 </body></html>

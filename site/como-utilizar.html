@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="assets/fonts/heebo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/signika.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=0bc6cebcc9">
+<link rel="stylesheet" href="assets/style.css?v=c06e885f94">
 <link rel="icon" href="assets/img/labhd.png">
 <script>try{var t=localStorage.getItem('smd-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Como utilizar uma skill","description":"Como usar uma skill científica passando o link do SKILL.md ao agente, e como instalar de vez em agentes compatíveis com Agent Skills.","url":"https://agentes.metodosdigitais.org/como-utilizar.html","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Agentes Acadêmicos","url":"https://agentes.metodosdigitais.org/"}}</script>
@@ -57,20 +57,22 @@
 </div></header><main id="main" class="wrap page">
   <header class="page-head">
     <h1>Como utilizar uma skill</h1>
-    <p class="lede">O caminho curto — mandar o link da skill para o agente — e, se você quiser a skill em toda sessão, a instalação permanente.</p>
+    <p class="lede">O caminho curto — mandar o link da skill e deixar o agente instalar — e a instalação manual, para quem prefere fazer à mão.</p>
   </header>
 
 <h2 class="sec-h">O caminho curto</h2>
 <div class="prose">
-<p>Na maioria dos casos não é preciso instalar nada. Cada ficha de skill traz um endereço fixo do <code>SKILL.md</code>, no formato <code>https://github.com/LABHDUFBA/agentesacademicos/raw/main/&lt;skill&gt;/SKILL.md</code>. Copie esse endereço e cole na conversa com o seu agente, junto do pedido:</p>
+<p>Na prática, quase ninguém instala skill à mão: você manda o link, o agente baixa e instala. Cada ficha traz dois endereços prontos — o da pasta da skill no repositório e o do <code>SKILL.md</code>.</p>
 </div>
-<pre><code>Leia as instruções em &lt;endereço do SKILL.md&gt; e use essa skill para &lt;sua tarefa&gt;.</code></pre>
+<pre><code>Instale esta skill: https://github.com/LABHDUFBA/agentesacademicos/tree/main/&lt;skill&gt;</code></pre>
 <div class="prose">
-<p>Um agente com acesso à web abre o arquivo, segue o que está escrito e passa a trabalhar com o método naquela sessão. Vale para uma conversa: em uma sessão nova, o agente não guarda o que leu antes. Se você quer a skill disponível sempre, sem repetir o link, siga a instalação mais abaixo.</p>
-<p>Duas checagens que valem o pedido: peça que o agente resuma em três linhas o que a skill manda fazer antes de executar qualquer coisa, e desconfie se ele prometer o que a skill não promete.</p>
+<p>Com o link da <b>pasta</b>, um agente que tem acesso à web e permissão de escrita baixa tudo: <code>SKILL.md</code>, <code>scripts/</code>, <code>references/</code>, <code>requirements.txt</code>. Ele grava na pasta de skills dele e a skill passa a valer em toda sessão. No Hermes Agent é <code>~/.hermes/skills/&lt;nome&gt;/</code>, conferido com <code>hermes skills list</code>; no Claude Code, <code>~/.claude/skills/&lt;nome&gt;/</code>.</p>
+<p>Com o link do <b>SKILL.md</b>, sozinho, o agente lê as instruções e consegue seguir o método — mas não leva os scripts, e as partes que dependem deles ficam de fora. É o suficiente para entender a skill e para tarefas que só usam a prosa.</p>
+<p>Se o agente não puder gravar arquivos — ambiente somente leitura ou sandbox sem disco persistente —, ele lê o arquivo e segue as instruções naquela conversa. Vale para a sessão, e o link precisa ser repetido na seguinte.</p>
+<p>Duas checagens que valem o pedido: peça que o agente diga onde gravou os arquivos e que resuma em três linhas o que a skill manda fazer. Instalação sem confirmação é indistinguível de leitura superficial.</p>
 </div>
 
-<h2 class="sec-h">Instalação permanente (opcional)</h2>
+<h2 class="sec-h">Instalação manual</h2>
 <div class="prose">
 <p>Uma skill não é um programa que se instala e roda sozinho. Ela é um conjunto de instruções e, às vezes, de scripts que um agente lê para conduzir uma tarefa. Instalar uma skill significa colocá-la onde o agente procura por skills; usá-la significa pedir ao agente que a consulte e conferir o que ele fez.</p>
 <p>Você precisa de três coisas: <b>Python 3.10 ou superior</b> para os pacotes que trazem scripts, <b>Git</b> para obter o repositório e um <b>agente compatível com Agent Skills</b>. Algumas skills pedem rede ou credenciais próprias; a página de cada pacote lista o que é obrigatório e o que é condicional.</p>
@@ -142,5 +144,5 @@ python3 -m pip install -r requirements.txt</code></pre>
   <span>Código e documentação originais: MIT · sem rastreamento, sem cookies</span>
   <span>Ícones: Zotero (marca da Corporation for Digital Scholarship) e Hermes Agent (Nous Research), usados apenas para indicar integração.</span>
 </div></footer>
-<script src="assets/app.js?v=0bc6cebcc9"></script>
+<script src="assets/app.js?v=c06e885f94"></script>
 </body></html>

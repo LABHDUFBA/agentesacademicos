@@ -147,7 +147,7 @@
     btn.addEventListener('click',function(){
       var target=document.getElementById(btn.dataset.copy);
       if(!target) return;
-      var text=(target.innerText||target.textContent||'').trim();
+      var text=(btn.dataset.copyText||target.innerText||target.textContent||'').trim();
       var label=btn.dataset.label||btn.textContent;
       function done(ok){
         if(ok){
