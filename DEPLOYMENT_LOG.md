@@ -1036,6 +1036,36 @@ visual idêntico entre "disponíveis" e "no roadmap" e o detalhe do selo do LABH
 
 ---
 
+## Entry 036 — 2026-12-03 — Lockup do herói: selo, título e robô
+
+**Status:** done (em produção)
+
+Decisão do Leo: par flanqueando o título — selo do LABHD à esquerda, robô à direita — e o robô
+em traço com um toque de verde claro no rosto.
+
+**O ícone do Flaticon foi recusado.** O arquivo (id 6134346) é "filled outline" kawaii: contorno
+preto grosso, azul dessaturado, orelhas coral, bochechas rosa, antena amarela. O site é verde,
+preto e cinza, com ícones de traço fino; no mock o robô era o único elemento azul e rosa da
+página. Além disso, o download gratuito do Flaticon exige crédito visível no site — dívida
+editorial desproporcional para um enfeite. Nada foi incorporado.
+
+**O robô é do projeto.** `robot_svg()` em `build_site.py`: SVG inline, `viewBox 0 0 48 48`,
+traço 2,2 px em `currentColor`, visor preenchido com `--brand-soft` e olhos em `currentColor`.
+Herdou o tema: no escuro fica verde claro sobre superfície escura, sem brilho.
+
+**Composição.** `.hero-lockup` é um flex com o selo (48 px), o `h1` (`flex:0 1 auto`, para o
+lockup abraçar o texto em vez de esticar até a borda) e o robô num medalhão de 48 px — mesmo
+diâmetro do selo, anel de 1,5 px em `--brand-ink`, fundo `--surface`. Vãos de 14 px dos dois
+lados, medidos: selo em x=177, h1 em x=239, robô em x=633, todos em y=166.
+
+**Celular.** Abaixo de 560 px, selo e robô ocupam a linha acima do título (`order:3` no h1,
+`margin-left:auto` no robô), em 38 px. Em 390 e 320 px: sem overflow, h1 em uma linha.
+
+**Acessibilidade:** robô `aria-hidden` (decorativo), selo com `alt="LABHDUFBA"` (autoria).
+O h1 continua sendo o único título da página.
+
+---
+
 ## Next steps (ordered)
 
 1. ~~Operator authorises repository creation (private first)~~ — done, private repository exists.
