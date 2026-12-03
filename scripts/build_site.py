@@ -663,17 +663,18 @@ html[data-theme=dark] .theme-toggle .i-moon{display:none}
   background:#fff;border:1px solid var(--brand-line);border-radius:999px;
   padding:5px 12px;margin-bottom:16px}
 /* robô do cabeçalho: fecha a marca à direita do nome, no tamanho de ícone de barra */
-.brand-bot{width:30px;height:30px;flex:0 0 auto;color:var(--brand-ink);margin-left:6px;
-  display:block;align-self:center}
+.brand-title{display:inline-block}
+.brand-bot{width:30px;height:30px;flex:0 0 auto;color:var(--brand-ink);margin-left:2px;
+  display:block;align-self:flex-start;margin-top:-2px}
 @media(max-width:560px){
-  .brand-bot{width:24px;height:24px;margin-left:3px}
+  .brand-bot{width:24px;height:24px;margin-left:3px;margin-top:-1px}
 }
 @media(max-width:430px){
   /* com o robô no lockup, o cabeçalho precisa de 3 px a menos para caber em uma linha */
   header.site .wrap{gap:6px}
-  .brand-bot{width:20px;height:20px;margin-left:2px}
+  .brand-bot{width:20px;height:20px;margin-left:2px;margin-top:0}
 }
-@media(max-width:360px){ header.site .wrap{gap:4px} .brand-bot{width:18px;height:18px;margin-left:1px} }
+@media(max-width:360px){ header.site .wrap{gap:4px} .brand-bot{width:18px;height:18px;margin-left:1px;margin-top:1px} }
 .hero h1{margin:0 0 12px;font-family:var(--font-head);font-weight:700;
   font-size:clamp(30px,4vw,44px);line-height:1.12;letter-spacing:-.015em;color:#040404;
   text-wrap:balance}
@@ -1388,6 +1389,9 @@ html[data-theme=dark] .ev.no,html:not([data-theme=light]) .ev.no{background:#1a2
   *{animation-duration:.001ms!important;animation-iteration-count:1!important;
     transition-duration:.001ms!important}
 }
+/* Abaixo de 900 px o nome tem uma linha só (o subtítulo sai), então o robô centraliza
+   no bloco; acima disso ele se alinha à linha do título, não ao bloco de duas linhas. */
+@media(max-width:900px){.brand-bot{align-self:center;margin-top:0}}
 /* Lockup da marca com robô: o cabeçalho tem de continuar em uma linha só.
    Em 390 px o selo do LABHD sai (o nome e o robô seguem), poupando 38 px. */
 @media(max-width:430px){.brand .mark{display:none}}
@@ -1657,7 +1661,7 @@ def site_header(rel: str, lang: str, hub: dict, page: str = "home",
     return f"""<header class="site"><div class="wrap">
   <a class="brand" href="{rel}{page_path('home', lang)}">
     <span class="mark"><img src="{rel}assets/img/labhd.webp" alt="LABHDUFBA"></span>
-    <span class="brand-name">{esc(site_name(hub, lang))}<small>{brand_small}</small></span>{robot_svg("brand-bot", 3.1)}</a>
+    <span class="brand-name"><span class="brand-title">{esc(site_name(hub, lang))}</span><small>{brand_small}</small></span>{robot_svg("brand-bot", 3.1)}</a>
   <button class="theme-toggle" id="theme-toggle" type="button"
     aria-label="{esc(t(lang, 'theme_toggle'))}" title="{esc(t(lang, 'theme_toggle'))}">
     <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
