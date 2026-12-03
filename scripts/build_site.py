@@ -602,7 +602,7 @@ header.site .wrap{display:flex;align-items:center;gap:16px;height:72px;flex-wrap
   font-weight:600;color:var(--ink);letter-spacing:-.01em;font-size:1.062rem}
 .brand .mark{width:38px;height:38px;border-radius:50%;overflow:hidden;background:var(--deep);
   display:grid;place-items:center;flex:0 0 auto}
-.brand .mark img{width:38px;height:38px;display:block;object-fit:cover}
+.brand .mark img{width:100%;height:100%;display:block;object-fit:cover}
 .brand small{font-family:var(--font-body);font-weight:400;color:var(--muted);font-size:0.7812rem}
 nav.site{margin-left:auto;display:flex;gap:22px;font-size:0.875rem;align-items:center}
 nav.site a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px}
@@ -662,20 +662,14 @@ html[data-theme=dark] .theme-toggle .i-moon{display:none}
   letter-spacing:.09em;text-transform:uppercase;color:var(--brand-ink);font-weight:700;
   background:#fff;border:1px solid var(--brand-line);border-radius:999px;
   padding:5px 12px;margin-bottom:16px}
-/* robô do cabeçalho: fecha a marca à direita do nome, no tamanho de ícone de barra */
+/* Lockup da marca: selo e robô simétricos — mesmo diâmetro (38 px) e mesma distância
+   até o nome (o gap de 11 px do .brand). Ambos centralizados no bloco. */
 .brand-title{display:inline-block}
-.brand-bot{width:32px;height:32px;flex:0 0 auto;color:var(--brand-ink);
-  /* o .brand tem gap de 11 px: -9 deixa o vão visual em 2 px, como a coroa do Ilê Axé Map */
-  margin-left:-13px;display:block;align-self:flex-start;margin-top:-7px}
-@media(max-width:560px){
-  .brand-bot{width:26px;height:26px;margin-top:-1px;margin-left:-12px}
-}
-@media(max-width:430px){
-  /* com o robô no lockup, o cabeçalho precisa de 3 px a menos para caber em uma linha */
-  header.site .wrap{gap:6px}
-  .brand-bot{width:22px;height:22px;margin-top:0;margin-left:-12px}
-}
-@media(max-width:360px){ header.site .wrap{gap:4px} .brand-bot{width:18px;height:18px;margin-top:1px;margin-left:-11px} }
+.brand-bot{width:38px;height:38px;flex:0 0 auto;color:var(--brand-ink);display:block;
+  align-self:center;
+  /* o desenho ocupa 35 de 48 unidades do viewBox: ~5 px de respiro invisível a 38 px.
+     Descontado, o vão até o nome fica igual ao do selo. */
+  margin-left:-3px}
 .hero h1{margin:0 0 12px;font-family:var(--font-head);font-weight:700;
   font-size:clamp(30px,4vw,44px);line-height:1.12;letter-spacing:-.015em;color:#040404;
   text-wrap:balance}
@@ -869,7 +863,12 @@ code.env{font-family:var(--mono);font-size:0.75rem;background:var(--stage-soft,#
   .lang{padding:4px 9px;font-size:0.75rem}
 }
 @media(max-width:430px){
-  header.site .wrap{gap:8px}
+  /* trava de segurança: o cabeçalho nunca quebra linha; se faltar 1 px, o nome
+     encolhe com reticências em vez de empurrar o menu para a segunda linha. */
+  header.site .wrap{gap:6px;flex-wrap:nowrap}
+  .brand{min-width:0}
+  .brand-name{min-width:0}
+  .brand-title{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .brand-name{font-size:0.9375rem}
   .brand-name small{font-size:0.625rem}
 }
@@ -877,7 +876,6 @@ code.env{font-family:var(--mono);font-size:0.75rem;background:var(--stage-soft,#
   /* a 320 px a marca e os três controles não cabiam numa linha e o cabeçalho ia a 109 px */
   header.site .wrap{gap:6px}
   .brand-name{font-size:0.8125rem}
-  .brand .mark{display:none}  /* a 320 px o selo empurra o menu para a segunda linha */
   .menu-toggle,.theme-toggle{width:40px;height:40px}
   .lang{padding:3px 6px;font-size:0.6875rem}
 }
@@ -1390,16 +1388,72 @@ html[data-theme=dark] .ev.no,html:not([data-theme=light]) .ev.no{background:#1a2
   *{animation-duration:.001ms!important;animation-iteration-count:1!important;
     transition-duration:.001ms!important}
 }
-/* Abaixo de 900 px o nome tem uma linha só (o subtítulo sai), então o robô centraliza
-   no bloco; acima disso ele se alinha à linha do título, não ao bloco de duas linhas. */
-@media(max-width:900px){.brand-bot{align-self:center;margin-top:0}}
-/* Lockup da marca com robô: o cabeçalho tem de continuar em uma linha só.
-   Em 390 px o selo do LABHD sai (o nome e o robô seguem), poupando 38 px. */
-@media(max-width:430px){.brand .mark{display:none}}
+/* Abaixo de 900 px o conjunto encolhe junto, preservando a simetria selo/robô. */
+@media(max-width:900px){
+  .brand .mark{width:32px;height:32px}
+  .brand-bot{width:32px;height:32px;margin-left:-2px}
+}
+@media(max-width:560px){.brand{gap:9px}}
+@media(max-width:430px){
+  header.site .wrap{gap:6px}
+  .brand{gap:9px}
+  .brand-name{font-size:0.875rem}
+  .theme-toggle,.menu-toggle{width:40px;height:40px}
+  .brand .mark{width:30px;height:30px}
+  .brand-bot{width:30px;height:30px;margin-left:-2px}
+}
+/* Em 390 px o conjunto passava de uma linha por 1 px: controle de 4 px a menos. */
+@media(max-width:400px){header.site .wrap{gap:5px}}
+@media(max-width:360px){
+  header.site .wrap{gap:5px}
+  .lang{padding:3px 5px}
+  .brand{gap:7px}
+  .brand-name{font-size:0.75rem}
+  .brand .mark{width:26px;height:26px}
+  .brand-bot{width:26px;height:26px;margin-left:-2px}
+}
+/* Escada do lockup: selo e robô sempre com o mesmo diâmetro e o mesmo vão até o nome.
+   O conjunto inteiro encolhe em degraus para o cabeçalho não quebrar linha. */
+@media(max-width:380px){
+  .brand{gap:8px}
+  .brand-name{font-size:0.8125rem}
+  .brand .mark{width:28px;height:28px}
+  .brand-bot{width:28px;height:28px;margin-left:-2px}
+}
+@media(max-width:360px){
+  header.site .wrap{gap:5px}
+  .brand{gap:7px}
+  .lang{padding:3px 5px}
+}
+@media(max-width:340px){
+  header.site .wrap{gap:4px}
+  header.site .theme-toggle{margin-right:0}
+  .lang{padding:3px 4px}
+  .brand{gap:7px}
+  .brand-name{font-size:0.75rem}
+  .brand .mark{width:24px;height:24px}
+  .brand-bot{width:24px;height:24px;margin-left:-2px}
+  .menu-toggle,.theme-toggle{width:34px;height:34px}
+}
 /* Em 320 px nem isso basta: os três controles diminuem. */
 @media(max-width:340px){
   .menu-toggle,.theme-toggle{width:34px;height:34px}
   .lang{padding:3px 5px;font-size:0.625rem}
+}
+/* Galaxy Fold fechado (300 px): abaixo da escada de 340 px, os controles encolhem mais. */
+@media(max-width:310px){
+  .brand{gap:6px}
+  .brand-name{font-size:0.6875rem}
+  .menu-toggle,.theme-toggle{width:30px;height:30px}
+  .lang{padding:2px 3px;font-size:0.625rem}
+}
+/* Trava final: em nenhuma largura o cabeçalho quebra linha. Se faltar espaço,
+   o nome encolhe com reticências (o robô e os controles nunca são cortados). */
+@media(max-width:560px){
+  header.site .wrap{flex-wrap:nowrap}
+  .brand{min-width:0;flex:0 1 auto}
+  .brand-name{min-width:0;overflow:hidden}
+  .brand-title{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 """
 
@@ -1662,7 +1716,7 @@ def site_header(rel: str, lang: str, hub: dict, page: str = "home",
     return f"""<header class="site"><div class="wrap">
   <a class="brand" href="{rel}{page_path('home', lang)}">
     <span class="mark"><img src="{rel}assets/img/labhd.webp" alt="LABHDUFBA"></span>
-    <span class="brand-name"><span class="brand-title">{esc(site_name(hub, lang))}</span><small>{brand_small}</small></span>{robot_svg("brand-bot", 3.1)}</a>
+    <span class="brand-name"><span class="brand-title">{esc(site_name(hub, lang))}</span><small>{brand_small}</small></span>{robot_svg("brand-bot", 3.6)}</a>
   <button class="theme-toggle" id="theme-toggle" type="button"
     aria-label="{esc(t(lang, 'theme_toggle'))}" title="{esc(t(lang, 'theme_toggle'))}">
     <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -1825,7 +1879,7 @@ def robot_svg(cls: str = "brand-bot", weight: float = 2.2) -> str:
     Sem arquivo externo e sem licença de terceiro: o desenho é do próprio projeto. O visor
     preenchido com --brand-soft dá o "toque de vida" sem introduzir cor nova na paleta.
     """
-    return ('<svg class="' + cls + '" viewBox="0 0 48 48" fill="none" stroke="currentColor" '
+    return ('<svg class="' + cls + '" viewBox="2.45 1.5 43.1 43.1" fill="none" stroke="currentColor" '
             'stroke-width="' + str(weight) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" '
             'focusable="false">'
             '<circle cx="24" cy="5" r="2.4" fill="currentColor" stroke="none"/>'
