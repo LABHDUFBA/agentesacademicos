@@ -662,6 +662,20 @@ html[data-theme=dark] .theme-toggle .i-moon{display:none}
   letter-spacing:.09em;text-transform:uppercase;color:var(--brand-ink);font-weight:700;
   background:#fff;border:1px solid var(--brand-line);border-radius:999px;
   padding:5px 12px;margin-bottom:16px}
+.hero-lockup{display:flex;align-items:center;gap:14px}
+.hero-seal{width:48px;height:48px;border-radius:50%;flex:0 0 auto;display:block}
+/* 0 1 auto: o lockup abraça o título, e o robô fica ao lado dele em vez de flutuar na borda */
+.hero-lockup h1{flex:0 1 auto;min-width:0;margin:0}
+/* medalhão claro espelhando o selo escuro: dá peso ao robô e faz o visor verde aparecer */
+/* mesmo diâmetro do selo (48 px): o par fecha como bookend, e o desenho ocupa mais do círculo */
+.hero-bot{width:48px;height:48px;flex:0 0 auto;color:var(--brand-ink);display:block;padding:4px;
+  background:var(--surface);border:1.5px solid var(--brand-ink);border-radius:50%;box-sizing:border-box}
+@media(max-width:560px){
+  .hero-lockup{flex-wrap:wrap;gap:10px}
+  .hero-lockup h1{order:3;flex:1 1 100%}
+  .hero-seal{width:38px;height:38px}
+  .hero-bot{width:38px;height:38px;margin-left:auto;padding:3px;border-width:1.25px}
+}
 .hero h1{margin:0 0 12px;font-family:var(--font-head);font-weight:700;
   font-size:clamp(30px,4vw,44px);line-height:1.12;letter-spacing:-.015em;color:#040404;
   text-wrap:balance}
@@ -1794,6 +1808,27 @@ def render_paths(reg: dict, lang: str, rel: str) -> str:
     return "\n".join(out)
 
 
+def robot_svg(cls: str = "hero-bot") -> str:
+    """Robô em traço (2,2 px), herdando currentColor, com o visor no verde claro da marca.
+
+    Sem arquivo externo e sem licença de terceiro: o desenho é do próprio projeto. O visor
+    preenchido com --brand-soft dá o "toque de vida" sem introduzir cor nova na paleta.
+    """
+    return ('<svg class="' + cls + '" viewBox="0 0 48 48" fill="none" stroke="currentColor" '
+            'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" '
+            'focusable="false">'
+            '<circle cx="24" cy="5" r="2.4" fill="currentColor" stroke="none"/>'
+            '<path d="M24 8v3"/>'
+            '<rect x="11.5" y="11" width="25" height="19" rx="5.5"/>'
+            '<rect x="15.5" y="16" width="17" height="9" rx="3.4" fill="var(--brand-soft, #f0fdf4)" stroke="none"/>'
+            '<circle cx="19.6" cy="20.5" r="1.7" fill="currentColor" stroke="none"/>'
+            '<circle cx="28.4" cy="20.5" r="1.7" fill="currentColor" stroke="none"/>'
+            '<path d="M21.5 25.6h5"/>'
+            '<path d="M18 30v3M30 30v3"/>'
+            '<rect x="11.5" y="33" width="25" height="10.5" rx="4.5"/>'
+            '<path d="M6.5 35.5v4M41.5 35.5v4"/>'
+            '</svg>')
+
 def site_name(hub: dict, lang: str) -> str:
     """Display name, read from the registry so copy and <title> cannot diverge again.
 
@@ -1877,7 +1912,11 @@ def render_index(reg: dict, lang: str) -> str:
   <div class="hero-grid">
     <div class="hero-copy">
       <p class="initiative">{esc(t(lang, 'hero_initiative'))}</p>
-      <h1>{esc(site_name(hub, lang))}</h1>
+      <div class="hero-lockup">
+        <img class="hero-seal" src="{rel}assets/img/labhd.png" alt="LABHDUFBA" width="48" height="48">
+        <h1>{esc(site_name(hub, lang))}</h1>
+        {robot_svg()}
+      </div>
       <p class="hero-sub">{esc(hub.get('tagline_pt' if lang == 'pt' else 'tagline', ''))}</p>
       <p class="lede">{esc(hub.get('description_pt' if lang == 'pt' else 'description', ''))}</p>
       <p class="desc">{esc(t(lang, 'hero_note'))}</p>
