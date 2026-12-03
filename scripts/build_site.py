@@ -664,16 +664,16 @@ html[data-theme=dark] .theme-toggle .i-moon{display:none}
   padding:5px 12px;margin-bottom:16px}
 /* robô do cabeçalho: fecha a marca à direita do nome, no tamanho de ícone de barra */
 .brand-title{display:inline-block}
-.brand-bot{width:30px;height:30px;flex:0 0 auto;color:var(--brand-ink);
+.brand-bot{width:32px;height:32px;flex:0 0 auto;color:var(--brand-ink);
   /* o .brand tem gap de 11 px: -9 deixa o vão visual em 2 px, como a coroa do Ilê Axé Map */
-  margin-left:-13px;display:block;align-self:flex-start;margin-top:-2px}
+  margin-left:-13px;display:block;align-self:flex-start;margin-top:-7px}
 @media(max-width:560px){
-  .brand-bot{width:24px;height:24px;margin-top:-1px;margin-left:-12px}
+  .brand-bot{width:26px;height:26px;margin-top:-1px;margin-left:-12px}
 }
 @media(max-width:430px){
   /* com o robô no lockup, o cabeçalho precisa de 3 px a menos para caber em uma linha */
   header.site .wrap{gap:6px}
-  .brand-bot{width:20px;height:20px;margin-top:0;margin-left:-12px}
+  .brand-bot{width:22px;height:22px;margin-top:0;margin-left:-12px}
 }
 @media(max-width:360px){ header.site .wrap{gap:4px} .brand-bot{width:18px;height:18px;margin-top:1px;margin-left:-11px} }
 .hero h1{margin:0 0 12px;font-family:var(--font-head);font-weight:700;
