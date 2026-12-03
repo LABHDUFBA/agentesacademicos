@@ -2,6 +2,7 @@
 
 (function(){
   var root=document.documentElement, KEY='smd-theme', btn=document.getElementById('theme-toggle');
+  root.classList.add('js');
   function current(){
     var set=root.getAttribute('data-theme');
     if(set) return set;
@@ -23,6 +24,21 @@
     });
   }
   paint();
+})();
+
+// Menu do celular: botão com aria-expanded, fecha com Escape, ao clicar num link e ao alargar a tela.
+// Sem JS nada disso roda, e o CSS mantém a navegação visível — o site não depende do menu.
+(function(){
+  var btn=document.getElementById('menu-toggle'), nav=document.getElementById('site-nav');
+  if(!btn||!nav) return;
+  function set(open){
+    if(open) nav.classList.add('open'); else nav.classList.remove('open');
+    btn.setAttribute('aria-expanded', open?'true':'false');
+  }
+  btn.addEventListener('click', function(){ set(!nav.classList.contains('open')); });
+  nav.addEventListener('click', function(e){ if(e.target && e.target.closest && e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') set(false); });
+  window.addEventListener('resize', function(){ if(window.innerWidth>900) set(false); });
 })();
 
 // Catalogue filter. Separate scope: pages without cards must not stop the rest of the file.

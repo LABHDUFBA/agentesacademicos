@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="../assets/fonts/heebo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/signika.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=82985ec2c6">
+<link rel="stylesheet" href="../assets/style.css?v=a76d78cccf">
 <link rel="icon" href="../assets/img/labhd.png">
 <script>try{var t=localStorage.getItem('smd-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Models, agents, skills and tools","description":"Definitions of LLM, agent, skill and tool, what a scientific skill is in this catalogue, and the use-cycle diagram.","url":"https://agentes.metodosdigitais.org/en/concepts.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Agentes Acadêmicos","url":"https://agentes.metodosdigitais.org/"}}</script>
@@ -33,7 +33,7 @@
     <span class="mark"><img src="../assets/img/labhd.webp" alt="LABHDUFBA"></span>
     <span class="brand-name">Agentes Acadêmicos<small>LABHDUFBA · UFBA</small></span></a>
   <button class="theme-toggle" id="theme-toggle" type="button"
-    aria-label="Alternar tema claro e escuro" title="Tema claro / escuro">
+    aria-label="Toggle light and dark theme" title="Toggle light and dark theme">
     <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -41,7 +41,12 @@
   </button>
   <a class="lang" href="../conceitos.html" hreflang="pt-BR"
      aria-label="Switch to Portuguese"><span class="full">Português</span><span class="short">PT</span></a>
-  <nav class="site" aria-label="Main navigation">
+  <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false"
+    aria-controls="site-nav" aria-label="Open menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <nav class="site" id="site-nav" aria-label="Main navigation">
     <a href="../en/index.html">Home</a>
     <a href="../en/start.html">Understand</a>
     <a href="../en/index.html#skills">Catalogue</a>
@@ -58,16 +63,16 @@
 <p class="lede-p">The use of artificial intelligence in scientific research is not limited to interacting with language models through prompts. Agentic systems combine models, coordination mechanisms, procedural resources and computational tools. Understanding these components helps explain how research procedures can be documented and mobilised by AI agents under human supervision.</p>
 
 <div class="prose">
-<h3>Large language models (LLMs): interpretation and generation</h3>
+<h2 class="sub-h">Large language models (LLMs): interpretation and generation</h2>
 <p>Large language models are AI models trained to process and generate language. Some add multimodal capabilities and can also work with images, audio and other data types. In agentic systems, these models can interpret instructions, propose actions and select operations according to the resources the system makes available. Examples: the GPT, Claude, Qwen and Llama families.</p>
 
-<h3>AI agents: task coordination</h3>
+<h2 class="sub-h">AI agents: task coordination</h2>
 <p>An agent is a system that uses one or more AI models to pursue goals through steps of decision and action. Depending on its architecture, it can keep state, retrieve information, call tools, evaluate results and request human intervention. Examples of agent environments: Hermes Agent and Claude Code. Autonomy is not the same as reliability.</p>
 
-<h3>Skills: reusable procedural knowledge</h3>
+<h2 class="sub-h">Skills: reusable procedural knowledge</h2>
 <p>A skill is a package of instructions and resources that guides an agent through a bounded task. It may combine procedures, decision criteria, references, scripts, examples and tests. Unlike a one-off instruction, it can be organised, versioned, distributed and reused across tasks and compatible environments. Prompts may be part of a skill; plugins may provide resources a skill uses. The categories are not mutually exclusive.</p>
 
-<h3>Tools: execution resources</h3>
+<h2 class="sub-h">Tools: execution resources</h2>
 <p>Tools are interfaces or resources that let the agent perform specific operations, such as running Python code, querying an API, retrieving Zotero references or searching Elasticsearch. The tool exposes an operation; the skill can guide its selection, use and verification criteria.</p>
 </div>
 
@@ -203,5 +208,5 @@
   <span>Original code and documentation: MIT · no tracking, no cookies</span>
   <span>Icons: Zotero (trademark of the Corporation for Digital Scholarship) and Hermes Agent (Nous Research), used only to indicate integration.</span>
 </div></footer>
-<script src="../assets/app.js?v=82985ec2c6"></script>
+<script src="../assets/app.js?v=a76d78cccf"></script>
 </body></html>

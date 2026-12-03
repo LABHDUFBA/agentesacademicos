@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="assets/fonts/heebo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/signika.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=82985ec2c6">
+<link rel="stylesheet" href="assets/style.css?v=a76d78cccf">
 <link rel="icon" href="assets/img/labhd.png">
 <script>try{var t=localStorage.getItem('smd-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Modelos, agentes, skills e ferramentas","description":"Definições de LLM, agente, skill e ferramenta, o que é uma skill científica neste catálogo e o diagrama do ciclo de uso.","url":"https://agentes.metodosdigitais.org/conceitos.html","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Agentes Acadêmicos","url":"https://agentes.metodosdigitais.org/"}}</script>
@@ -33,7 +33,7 @@
     <span class="mark"><img src="assets/img/labhd.webp" alt="LABHDUFBA"></span>
     <span class="brand-name">Agentes Acadêmicos<small>LABHDUFBA · UFBA</small></span></a>
   <button class="theme-toggle" id="theme-toggle" type="button"
-    aria-label="Alternar tema claro e escuro" title="Tema claro / escuro">
+    aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
     <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -41,7 +41,12 @@
   </button>
   <a class="lang" href="en/concepts.html" hreflang="en"
      aria-label="Mudar para inglês"><span class="full">English</span><span class="short">EN</span></a>
-  <nav class="site" aria-label="Navegação principal">
+  <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false"
+    aria-controls="site-nav" aria-label="Abrir menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <nav class="site" id="site-nav" aria-label="Navegação principal">
     <a href="index.html">Início</a>
     <a href="entenda.html">Entenda</a>
     <a href="index.html#skills">Catálogo</a>
@@ -58,16 +63,16 @@
 <p class="lede-p">A utilização de inteligência artificial na pesquisa científica não se limita à interação com modelos de linguagem por meio de prompts. Sistemas agênticos articulam modelos, mecanismos de coordenação, recursos procedimentais e ferramentas computacionais. Compreender esses componentes ajuda a entender como procedimentos de pesquisa podem ser documentados e mobilizados por agentes de IA, sob supervisão humana.</p>
 
 <div class="prose">
-<h3>Modelos de linguagem de grande escala (LLMs): interpretação e geração</h3>
+<h2 class="sub-h">Modelos de linguagem de grande escala (LLMs): interpretação e geração</h2>
 <p>Modelos de linguagem de grande escala (<i>Large Language Models</i>, LLMs) são modelos de inteligência artificial treinados para processar e gerar linguagem. Alguns incorporam capacidades multimodais, permitindo também trabalhar com imagens, áudio e outros tipos de dados. Em sistemas agênticos, esses modelos podem interpretar instruções, gerar propostas de ação e selecionar operações, conforme os recursos disponibilizados pelo sistema. Exemplos: famílias GPT, Claude, Qwen e Llama.</p>
 
-<h3>Agentes de IA: coordenação de tarefas</h3>
+<h2 class="sub-h">Agentes de IA: coordenação de tarefas</h2>
 <p>Um agente é um sistema que utiliza um ou mais modelos de IA para perseguir objetivos por meio de etapas de decisão e ação. Conforme sua arquitetura, pode manter estado, recuperar informações, consultar ferramentas, avaliar resultados e solicitar intervenção humana. Exemplos de ambientes agênticos: Hermes Agent e Claude Code. Autonomia não é sinônimo de confiabilidade.</p>
 
-<h3>Skills: conhecimento procedimental reutilizável</h3>
+<h2 class="sub-h">Skills: conhecimento procedimental reutilizável</h2>
 <p>Uma skill é um pacote de instruções e recursos que orienta um agente na execução de uma tarefa delimitada. Pode reunir procedimentos, critérios de decisão, referências, scripts, exemplos e testes. Diferentemente de uma instrução pontual, pode ser organizada, versionada, distribuída e reutilizada em diferentes tarefas e ambientes compatíveis. Prompts podem fazer parte de uma skill; plugins podem disponibilizar recursos utilizados por ela. Não são categorias necessariamente excludentes.</p>
 
-<h3>Ferramentas: recursos de execução</h3>
+<h2 class="sub-h">Ferramentas: recursos de execução</h2>
 <p>Ferramentas são interfaces ou recursos que permitem ao agente realizar operações específicas, como executar código Python, consultar uma API, recuperar referências no Zotero ou buscar dados no Elasticsearch. A ferramenta disponibiliza uma operação; a skill pode orientar sua seleção, seu uso e os critérios de verificação.</p>
 </div>
 
@@ -203,5 +208,5 @@
   <span>Código e documentação originais: MIT · sem rastreamento, sem cookies</span>
   <span>Ícones: Zotero (marca da Corporation for Digital Scholarship) e Hermes Agent (Nous Research), usados apenas para indicar integração.</span>
 </div></footer>
-<script src="assets/app.js?v=82985ec2c6"></script>
+<script src="assets/app.js?v=a76d78cccf"></script>
 </body></html>

@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="../assets/fonts/heebo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/signika.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=82985ec2c6">
+<link rel="stylesheet" href="../assets/style.css?v=a76d78cccf">
 <link rel="icon" href="../assets/img/labhd.png">
 <script>try{var t=localStorage.getItem('smd-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Edição de currículo Lattes","identifier":"SS-0013","version":"1.0.0","description":"Preparar e conferir itens antes de digitá-los no Lattes: campos obrigatórios por tipo, detecção de duplicata por título normalizado e ano, e a regra de que preprint não é artigo publicado.","codeRepository":"https://github.com/LABHDUFBA/scholarskills/tree/main/lattes-cv-editing","license":"MIT","author":[{"@type":"Person","name":"Leonardo Fernandes Nascimento","@id":"https://orcid.org/0000-0003-2929-1115"},{"@type":"Person","name":"Eric Brasil","@id":"https://orcid.org/0000-0001-5067-8475"},{"@type":"Person","name":"Ricardo Sodré","@id":"https://orcid.org/0000-0003-3107-3686"}],"datePublished":"2026-11-24","sameAs":"https://doi.org/10.5281/zenodo.24505408"}</script>
@@ -33,7 +33,7 @@
     <span class="mark"><img src="../assets/img/labhd.webp" alt="LABHDUFBA"></span>
     <span class="brand-name">Agentes Acadêmicos<small>LABHDUFBA · UFBA</small></span></a>
   <button class="theme-toggle" id="theme-toggle" type="button"
-    aria-label="Alternar tema claro e escuro" title="Tema claro / escuro">
+    aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
     <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -41,7 +41,12 @@
   </button>
   <a class="lang" href="../en/skills/lattes-cv-editing.html" hreflang="en"
      aria-label="Mudar para inglês"><span class="full">English</span><span class="short">EN</span></a>
-  <nav class="site" aria-label="Navegação principal">
+  <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false"
+    aria-controls="site-nav" aria-label="Abrir menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <nav class="site" id="site-nav" aria-label="Navegação principal">
     <a href="../index.html">Início</a>
     <a href="../entenda.html">Entenda</a>
     <a class="on" href="../index.html#skills" aria-current="page">Catálogo</a>
@@ -49,7 +54,7 @@
     <a href="../evidencias.html">Evidências</a>
     <a class="cta" href="../contribuir.html">Contribuir</a>
   </nav>
-</div></header><section class="skill-head" style="--stage:#8B2E4A;--stage-soft:#F8E8ED;--stage-ink:#6d2138"><div class="wrap">
+</div></header><section class="skill-head" style="--stage:#8B2E4A;--stage-soft-src:#F8E8ED;--stage-ink-src:#6d2138;--stage-d:#f5adc0;--stage-soft-d:#291e1f"><div class="wrap">
   <div class="crumbs"><a href="../index.html">Início</a> /
     <a href="../index.html#skills">Catálogo</a> /
     <span class="current">SS-0013</span></div>
@@ -77,7 +82,7 @@
   <div>
     <h2 class="sec">O que resolve</h2>
     <p>Preparar o item corretamente antes de abrir o formulário. O editor não tem API nem registro de transação: ano errado ou entrada duplicada não é pego por nada e passa a integrar um registro público que outras pessoas citam.</p>
-    <div class="chips" style="--stage:#8B2E4A;--stage-soft:#F8E8ED;--stage-ink:#6d2138"><span class="feat">Duplicata por título e ano</span><span class="feat">Preprint ≠ artigo</span><span class="feat">Portão de confirmação</span></div>
+    <div class="chips" style="--stage:#8B2E4A;--stage-soft-src:#F8E8ED;--stage-ink-src:#6d2138;--stage-d:#f5adc0;--stage-soft-d:#291e1f"><span class="feat">Duplicata por título e ano</span><span class="feat">Preprint ≠ artigo</span><span class="feat">Portão de confirmação</span></div>
 
     <h2 class="sec">Requisitos</h2>
 <p class="note" style="margin-top:-2px">O que você precisa ter antes de rodar esta skill. Tudo o que é exigido aparece aqui — inclusive credenciais.</p>
@@ -166,8 +171,8 @@ python3 -c &quot;from lattes_item import Item, validate; print(validate(Item(&#x
   </div>
 
   <aside class="side" aria-label="Ficha">
-    <div class="panel" style="--stage:#8B2E4A;--stage-soft:#F8E8ED;--stage-ink:#6d2138">
-      <h4>Ficha</h4>
+    <div class="panel" style="--stage:#8B2E4A;--stage-soft-src:#F8E8ED;--stage-ink-src:#6d2138;--stage-d:#f5adc0;--stage-soft-d:#291e1f">
+      <h3>Ficha</h3>
       <dl class="facts">
         <dt>Identificador</dt><dd>SS-0013</dd>
         <dt>Tipo</dt><dd>Infraestrutura e gestão</dd>
@@ -182,9 +187,9 @@ python3 -c &quot;from lattes_item import Item, validate; print(validate(Item(&#x
         <dt>Adicionada em</dt><dd>2026-11-24</dd>
       </dl>
     </div>
-    <div class="panel"><h4>Links</h4>
+    <div class="panel"><h3>Links</h3>
       <a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/tree/main/lattes-cv-editing/blob/main/lattes-cv-editing/SKILL.md">SKILL.md (procedimento)</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/tree/main/lattes-cv-editing/blob/main/lattes-cv-editing/README.md">README (uso)</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/tree/main/lattes-cv-editing/blob/main/lattes-cv-editing/tests/RESULTS.md">Resultados dos testes</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/tree/main/lattes-cv-editing/blob/main/lattes-cv-editing/LICENSE">Licença</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/tree/main/lattes-cv-editing/blob/main/lattes-cv-editing/CITATION.cff">CITATION.cff</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/tree/main/lattes-cv-editing/blob/main/lattes-cv-editing/CHANGELOG.md">Histórico de versões</a></div>
-    <div class="panel"><h4>Palavras-chave</h4>
+    <div class="panel"><h3>Palavras-chave</h3>
       <p class="note">Lattes, currículo, registro acadêmico, metadados</p></div>
   </aside>
 </div></main>
@@ -194,5 +199,5 @@ python3 -c &quot;from lattes_item import Item, validate; print(validate(Item(&#x
   <span>Código e documentação originais: MIT · sem rastreamento, sem cookies</span>
   <span>Ícones: Zotero (marca da Corporation for Digital Scholarship) e Hermes Agent (Nous Research), usados apenas para indicar integração.</span>
 </div></footer>
-<script src="../assets/app.js?v=82985ec2c6"></script>
+<script src="../assets/app.js?v=a76d78cccf"></script>
 </body></html>

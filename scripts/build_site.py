@@ -237,7 +237,7 @@ T_EXTRA = {
  "pt": {
   "skip": "Pular para o conteúdo",
   "hub": "Início",
-  "nav_entenda": "Entenda", "nav_catalogue": "Catálogo", "nav_using": "Como usar", "nav_evidence": "Evidências",
+  "theme_toggle": "Alternar tema claro e escuro", "menu_open": "Abrir menu", "nav_entenda": "Entenda", "nav_catalogue": "Catálogo", "nav_using": "Como usar", "nav_evidence": "Evidências",
   "nav_about": "Sobre", "nav_skills": "Catálogo",
   "hero_cta_explore": "Explorar skills", "hero_cta_using": "Como utilizar",
   "hero_cta_contribute": "Contribuir com uma skill", "hero_repo": "Repositório no GitHub",
@@ -328,7 +328,7 @@ T_EXTRA = {
  "en": {
   "skip": "Skip to content",
   "hub": "Home",
-  "nav_entenda": "Understand", "nav_catalogue": "Catalogue", "nav_using": "Using", "nav_evidence": "Evidence",
+  "theme_toggle": "Toggle light and dark theme", "menu_open": "Open menu", "nav_entenda": "Understand", "nav_catalogue": "Catalogue", "nav_using": "Using", "nav_evidence": "Evidence",
   "nav_about": "About", "nav_skills": "Catalogue",
   "hero_cta_explore": "Browse skills", "hero_cta_using": "How to use",
   "hero_cta_contribute": "Contribute a skill", "hero_repo": "Repository on GitHub",
@@ -523,12 +523,31 @@ def type_badge(value: str, lang: str) -> str:
 INK = {"#0072B2": "#0b4a70", "#009E73": "#0d6b52", "#8C6D00": "#5d4700", "#7B52AB": "#4e3374",
        "#CC79A7": "#8a3d68", "#D55E00": "#8c3d00", "#0891B2": "#075f75", "#4E5A6B": "#333d4a", "#B03030": "#7a2020", "#8B2E4A": "#6d2138"}
 
+# No tema escuro a tinta escura do estágio vira ilegível (1,6:1 a 2,5:1 medidos). Cada cor ganha
+# um tom claro equivalente, e o fundo pastel ganha um tom escuro; ambos entram como variáveis
+# próprias para que a folha de estilo possa trocá-las sem tocar no estilo embutido de cada cartão.
+INK_LIGHT = {"#0072B2": "#8fd0ec", "#009E73": "#79e0bd", "#8C6D00": "#e8ca8a", "#7B52AB": "#c9aef0",
+             "#CC79A7": "#f2aed0", "#D55E00": "#f5b189", "#0891B2": "#86d8ea", "#4E5A6B": "#c2cedb",
+             "#B03030": "#f3a9a9", "#8B2E4A": "#f5adc0"}
+
+
+def _mix(hex1: str, hex2: str, share: float) -> str:
+    """Mistura duas cores em sRGB, share = fração da primeira."""
+    a = [int(hex1[i:i + 2], 16) for i in (1, 3, 5)]
+    b = [int(hex2[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(a[i] * share + b[i] * (1 - share)):02x}" for i in range(3))
+
 
 def stage_style(stage) -> str:
     if not stage:
-        return 'style="--stage:#94a3b8;--stage-soft:#f1f5f9;--stage-ink:#475569"'
-    return (f'style="--stage:{stage["color"]};--stage-soft:{stage["soft"]};'
-            f'--stage-ink:{INK.get(stage["color"], "#333d4a")}"')
+        return ('style="--stage:#94a3b8;--stage-soft:#f1f5f9;--stage-ink-src:#475569;'
+                '--stage-d:#c2cedb;--stage-soft-d:#1b2320"')
+    color = stage["color"]
+    ink = INK.get(color, "#333d4a")
+    light = INK_LIGHT.get(color, "#c2cedb")
+    soft_dark = _mix(color, "#141a15", 0.18)
+    return (f'style="--stage:{color};--stage-soft-src:{stage["soft"]};'
+            f'--stage-ink-src:{ink};--stage-d:{light};--stage-soft-d:{soft_dark}"')
 
 
 def badge(value, table) -> str:
@@ -556,6 +575,8 @@ def css() -> str:
   --bg:#ffffff; --bg-soft:#f8faf9; --surface:#fff; --ink:#111827; --muted:#6b7280;
   --line:#e5e7eb;
   --brand:#16a34a; --brand-ink:#15803d; --brand-soft:#f0fdf4; --brand-line:#bbf7d0;
+  /* --brand em texto sobre branco mede 3,3:1: link usa tom mais escuro. */
+  --link:#0f7a37; --link-strong:#12693a; --muted-strong:#4b5563;
   --deep:#0a1f0c;
   --ok:#15803d; --ok-soft:#f0fdf4;
   --warn:#7a5300; --warn-soft:#fbf1dd;
@@ -571,7 +592,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);
   font:1rem/1.65 var(--font-body);
   -webkit-font-smoothing:antialiased}
-a{color:var(--brand);text-decoration:none}
+a{color:var(--link,var(--brand));text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);
@@ -675,7 +696,7 @@ html[data-theme=dark] .theme-toggle .i-moon{display:none}
 .card h3 a{color:var(--ink);display:inline-flex;align-items:center;min-height:44px}
 .card p{margin:0;color:var(--muted);font-size:0.875rem}
 .card .feats{display:flex;flex-wrap:wrap;gap:6px}
-.feat{font-size:0.7188rem;padding:3px 9px;border-radius:999px;background:var(--stage-soft,var(--brand-soft));
+.feat{font-size:0.75rem;padding:3px 9px;border-radius:999px;background:var(--stage-soft,var(--brand-soft));
   color:var(--stage-ink,var(--brand-ink));font-weight:600}
 .card .stack{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-top:10px;
   border-top:1px dashed var(--line);margin-top:auto}
@@ -754,7 +775,7 @@ a.mail svg{flex:0 0 auto}
 .req-badges{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .badge.kind{background:#f3f4f6;color:#54606d;border-color:var(--line);text-transform:none;
   letter-spacing:0;font-weight:600}
-code.env{font-family:var(--mono);font-size:0.7188rem;background:var(--stage-soft,#f3f4f6);
+code.env{font-family:var(--mono);font-size:0.75rem;background:var(--stage-soft,#f3f4f6);
   color:var(--stage-ink,#374151);border:1px solid rgba(0,0,0,.05);padding:3px 7px;border-radius:5px}
 .req p{margin:0 0 8px;font-size:0.875rem;line-height:1.55;color:var(--ink)}
 .req p b{color:var(--stage-ink,var(--ink));font-weight:600}
@@ -790,7 +811,7 @@ code.env{font-family:var(--mono);font-size:0.7188rem;background:var(--stage-soft
 .path-skill .ps-step{flex:0 0 auto;width:18px;height:18px;border-radius:50%;
   background:var(--stage,var(--brand));color:#fff;font-size:0.6562rem;font-weight:700;
   display:grid;place-items:center;align-self:center}
-.path-skill .ps-id{font-family:var(--mono);font-size:0.6562rem;color:var(--stage-ink);
+.path-skill .ps-id{font-family:var(--mono);font-size:0.75rem;color:var(--stage-ink);
   font-weight:600;flex:0 0 auto;opacity:.85}
 .path-skill .ps-name{min-width:0}
 .path-skill.plan{opacity:.72}
@@ -800,6 +821,41 @@ code.env{font-family:var(--mono);font-size:0.7188rem;background:var(--stage-soft
 .path-foot{font-size:0.7188rem;color:var(--muted);text-transform:uppercase;
   letter-spacing:.05em;font-weight:600;margin-top:auto}
 
+/* menu recolhível: no celular o cabeçalho volta a ter uma linha só */
+.menu-toggle{display:none;order:2;margin-left:auto;width:44px;height:44px;align-items:center;
+  justify-content:center;background:var(--surface);border:1px solid var(--line);border-radius:8px;
+  color:var(--ink);cursor:pointer}
+.menu-toggle svg{width:22px;height:22px}
+@media(max-width:900px){
+  html.js .menu-toggle{display:inline-flex}
+  html.js header.site nav.site{display:none}
+  html.js header.site nav.site.open{display:flex;flex-direction:column;align-items:stretch;
+    position:absolute;left:0;right:0;top:100%;background:var(--surface);border-bottom:1px solid var(--line);
+    box-shadow:0 12px 24px rgba(0,0,0,.10);padding:8px 16px 12px;gap:2px;z-index:30}
+  html.js header.site nav.site.open a{min-height:46px;padding:10px 4px;border-top:1px solid var(--line);
+    font-size:0.9375rem}
+  html.js header.site nav.site.open a:first-child{border-top:none}
+  html.js header.site nav.site.open a.cta{justify-content:center;margin-top:8px;border-top:none}
+  header.site .wrap{position:relative}
+}
+@media(max-width:560px){
+  .lang .full{display:none}
+  .lang .short{display:inline}
+  .lang{padding:4px 9px;font-size:0.75rem}
+}
+@media(max-width:430px){
+  header.site .wrap{gap:8px}
+  .brand-name{font-size:0.9375rem}
+  .brand-name small{font-size:0.625rem}
+}
+@media(max-width:360px){
+  /* a 320 px a marca e os três controles não cabiam numa linha e o cabeçalho ia a 109 px */
+  header.site .wrap{gap:6px}
+  .brand-name{font-size:0.8125rem}
+  .brand .mark{display:none}  /* a 320 px o selo empurra o menu para a segunda linha */
+  .menu-toggle,.theme-toggle{width:40px;height:40px}
+  .lang{padding:3px 6px;font-size:0.6875rem}
+}
 @media(max-width:900px){.cols{grid-template-columns:1fr;gap:28px}}
 h2.sec{font-size:0.7812rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);
   margin:34px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
@@ -828,7 +884,7 @@ dl.facts dd .doi{font-size:0.8125rem;display:inline-flex;align-items:center;min-
 .btn:hover{border-color:var(--brand);color:var(--brand-ink);text-decoration:none}
 .btn.primary{background:var(--brand-ink);border-color:var(--brand-ink);color:#fff !important;
   min-height:44px;display:inline-flex;align-items:center}
-.btn.primary:hover{background:var(--brand);border-color:var(--brand);color:#fff !important}
+.btn.primary:hover{background:#116635;border-color:#116635;color:#fff !important}
 .btn{min-height:44px;display:inline-flex;align-items:center}
 .note{font-size:0.7812rem;color:var(--muted);margin-top:10px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -943,6 +999,8 @@ aside.side{position:sticky;top:80px;align-self:start}
 .concepts{padding-top:46px;padding-bottom:10px}
 .conc-lede{max-width:78ch;color:var(--muted);font-size:0.9688rem;margin:6px 0 20px}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.ccard h2.ccard-h{font-size:1.0625rem;margin:0 0 8px;font-family:var(--font-head)}
+.prose h2.sub-h{font-size:1.0625rem;margin:22px 0 8px;letter-spacing:0}
 .ccard{background:var(--surface);border:1px solid var(--line);border-radius:12px;
   padding:16px 18px;display:flex;flex-direction:column;gap:7px;min-width:0}
 .ccard h3{margin:0;font-family:var(--font-head);font-weight:600;font-size:1.0625rem;
@@ -991,6 +1049,7 @@ aside.side{position:sticky;top:80px;align-self:start}
 html:not([data-theme=light]){--bg:#0b0f0c;--bg-soft:#0e1310;--surface:#141a15;--ink:#e9efe9;--muted:#9aa79c;
   --line:#26302a;--brand:#4ade80;--brand-ink:#86efac;--brand-soft:#12261a;
   --brand-line:#1f3b2a;--deep:#0a1f0c;--ok:#86efac;--ok-soft:#12261a;
+  --link:var(--brand-ink);--link-strong:var(--brand-ink);--muted-strong:#b6c2b9;
   --warn:#e2c07a;--warn-soft:#2a2113;--bad:#e89292;--bad-soft:#2a1616}
 html:not([data-theme=light]) .code{background:#1a211c;color:#c9d3cc}
 html:not([data-theme=light]) .badge.muted{background:#1f2822;color:#c9d3cc;border-color:var(--line)}
@@ -1033,6 +1092,7 @@ html:not([data-theme=light]) .card:hover{box-shadow:0 10px 24px rgba(0,0,0,.45)}
 html[data-theme=dark]{--bg:#0b0f0c;--bg-soft:#0e1310;--surface:#141a15;--ink:#e9efe9;--muted:#9aa79c;
   --line:#26302a;--brand:#4ade80;--brand-ink:#86efac;--brand-soft:#12261a;
   --brand-line:#1f3b2a;--deep:#0a1f0c;--ok:#86efac;--ok-soft:#12261a;
+  --link:var(--brand-ink);--link-strong:var(--brand-ink);--muted-strong:#b6c2b9;
   --warn:#e2c07a;--warn-soft:#2a2113;--bad:#e89292;--bad-soft:#2a1616}
 html[data-theme=dark] .code{background:#1a211c;color:#c9d3cc}
 html[data-theme=dark] .badge.muted{background:#1f2822;color:#c9d3cc;border-color:var(--line)}
@@ -1043,6 +1103,28 @@ html[data-theme=dark] .hero .eyebrow{background:#121a14}
 html[data-theme=dark] blockquote{color:#cfe0d4}
 html[data-theme=dark] .chip img{background:rgba(255,255,255,.07)}
 html[data-theme=dark] blockquote{background:color-mix(in srgb, var(--stage-soft,#12261a) 14%, var(--bg))}
+/* Os cartões trazem --stage-ink-src e --stage-soft-src no style embutido. Aqui elas viram
+   --stage-ink/--stage-soft: no tema claro são as das próprias; no escuro, as variantes claras
+   (--stage-d) e o fundo escurecido (--stage-soft-d), porque tinta escura sobre fundo escuro
+   media 1,6:1 a 2,5:1. */
+[style*="--stage-ink-src"]{--stage-ink:var(--stage-ink-src);--stage-soft:var(--stage-soft-src)}
+html[data-theme=dark] [style*="--stage-ink-src"]{--stage-ink:var(--stage-d);--stage-soft:var(--stage-soft-d)}
+@media(prefers-color-scheme:dark){
+  html:not([data-theme=light]) [style*="--stage-ink-src"]{--stage-ink:var(--stage-d);--stage-soft:var(--stage-soft-d)}
+}
+/* O botão de pular conteúdo usa o verde-claro do tema escuro: texto branco sobre ele dava 1,4:1. */
+html[data-theme=dark] .skip-link,
+html[data-theme=dark] .skip-link:focus{background:var(--brand-ink);color:#08130b}
+@media(prefers-color-scheme:dark){
+  html:not([data-theme=light]) .skip-link,
+  html:not([data-theme=light]) .skip-link:focus{background:var(--brand-ink);color:#08130b}
+}
+/* Número da etapa: branco sobre o ciano dava 3,68:1 em 11,8 px. Escurecer a pílula mantém o matiz. */
+.path-skill .ps-step{background:color-mix(in srgb, var(--stage,#0891B2) 72%, #0b0f0c)}
+/* Micro-rótulos de 11,8 px: sobem para 13 px, que é o piso legível em texto corrido. */
+.path-skill .ps-step,.path-skill .ps-id,.path-skill .ps-state,.path-skill .ps-name{font-size:0.75rem}
+.path-skill .ps-id{color:var(--stage-ink)}
+.req p b{color:var(--stage-ink,var(--ink))}
 html[data-theme=dark] .badge.kind,html[data-theme=dark] .badge.muted{background:#1a211c;color:var(--muted)}
 html[data-theme=dark] .code{background:#1a211c}
 html[data-theme=dark] .req-note{color:var(--warn);background:var(--warn-soft)}
@@ -1101,7 +1183,9 @@ summary:focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
 .hero-panel li b{display:block;font-size:0.875rem;color:var(--brand-ink)}
 .hero-panel li span{display:block;font-size:0.8125rem;color:var(--muted);line-height:1.45;margin-top:2px}
 .hero-panel .repo-link{margin-top:12px;font-size:0.75rem}
-@media(max-width:1000px){.hero-grid{grid-template-columns:1fr;gap:24px}.hero-panel{display:none}}
+@media(max-width:1000px){.hero-grid{grid-template-columns:1fr;gap:24px}
+  /* o painel é o melhor onboarding do site: empilha, não desaparece */
+  .hero-panel{order:2;margin-top:4px}}
 .repo-link{font-size:0.8125rem;color:var(--brand-ink);font-weight:600;display:inline-flex;
   align-items:center;min-height:44px}
 .stats-note{margin:12px 0 0;font-size:0.75rem;color:var(--muted);max-width:82ch}
@@ -1187,7 +1271,7 @@ summary:focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
 .dg-box.dg-out rect{fill:var(--brand-soft);stroke:var(--brand);stroke-width:1.5}
 .dg-h{font:600 16px var(--font-head);fill:var(--ink)}
 .dg-t{font:13px var(--font-body);fill:var(--muted)}
-.dg-small{font-size:11px}
+.dg-small{font-size:12px}
 .dg-line path{fill:none;stroke:var(--muted);stroke-width:1.5}
 .dg-label text{font:11px var(--font-body);fill:var(--muted)}
 .dg-head{fill:var(--muted)}
@@ -1230,9 +1314,9 @@ html[data-theme=dark] .ev.no,html:not([data-theme=light]) .ev.no{background:#1a2
 .path-chain{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .path-skill{display:flex;align-items:center;gap:8px}
 .path-skill .ps-name{flex:1 1 auto;min-width:0;color:var(--ink)}
-.path-skill .ps-state{flex:0 0 auto;font-size:0.6562rem;text-transform:uppercase;letter-spacing:.05em;
-  font-weight:700;color:var(--muted);background:rgba(0,0,0,.05);border-radius:4px;padding:2px 6px}
-.path-skill:not(.plan) .ps-state{color:var(--brand-ink);background:var(--brand-soft)}
+.path-skill .ps-state{flex:0 0 auto;font-size:0.75rem;text-transform:uppercase;letter-spacing:.05em;
+  font-weight:700;color:var(--muted-strong,var(--muted));background:rgba(0,0,0,.05);border-radius:4px;padding:2px 6px}
+.path-skill:not(.plan) .ps-state{color:var(--link-strong,var(--brand-ink));background:var(--brand-soft)}
 .path-filter{margin-top:auto;align-self:flex-start;font:inherit;font-size:0.75rem;font-weight:600;
   color:var(--brand-ink);background:var(--surface);border:1px solid var(--brand-line);
   border-radius:6px;padding:7px 11px;cursor:pointer;min-height:40px}
@@ -1289,6 +1373,7 @@ def js() -> str:
 
 (function(){
   var root=document.documentElement, KEY='smd-theme', btn=document.getElementById('theme-toggle');
+  root.classList.add('js');
   function current(){
     var set=root.getAttribute('data-theme');
     if(set) return set;
@@ -1310,6 +1395,21 @@ def js() -> str:
     });
   }
   paint();
+})();
+
+// Menu do celular: botão com aria-expanded, fecha com Escape, ao clicar num link e ao alargar a tela.
+// Sem JS nada disso roda, e o CSS mantém a navegação visível — o site não depende do menu.
+(function(){
+  var btn=document.getElementById('menu-toggle'), nav=document.getElementById('site-nav');
+  if(!btn||!nav) return;
+  function set(open){
+    if(open) nav.classList.add('open'); else nav.classList.remove('open');
+    btn.setAttribute('aria-expanded', open?'true':'false');
+  }
+  btn.addEventListener('click', function(){ set(!nav.classList.contains('open')); });
+  nav.addEventListener('click', function(e){ if(e.target && e.target.closest && e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') set(false); });
+  window.addEventListener('resize', function(){ if(window.innerWidth>900) set(false); });
 })();
 
 // Catalogue filter. Separate scope: pages without cards must not stop the rest of the file.
@@ -1517,7 +1617,7 @@ def site_header(rel: str, lang: str, hub: dict, page: str = "home",
     <span class="mark"><img src="{rel}assets/img/labhd.webp" alt="LABHDUFBA"></span>
     <span class="brand-name">{esc(site_name(hub, lang))}<small>{brand_small}</small></span></a>
   <button class="theme-toggle" id="theme-toggle" type="button"
-    aria-label="Alternar tema claro e escuro" title="Tema claro / escuro">
+    aria-label="{esc(t(lang, 'theme_toggle'))}" title="{esc(t(lang, 'theme_toggle'))}">
     <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -1525,7 +1625,12 @@ def site_header(rel: str, lang: str, hub: dict, page: str = "home",
   </button>
   <a class="lang" href="{alt_path(page, lang, slug)}" hreflang="{'en' if lang == 'pt' else 'pt-BR'}"
      aria-label="{esc(t(lang, 'lang_aria'))}"><span class="full">{t(lang, 'switch')}</span><span class="short">{'EN' if lang == 'pt' else 'PT'}</span></a>
-  <nav class="site" aria-label="{esc(t(lang, 'menu_aria'))}">
+  <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false"
+    aria-controls="site-nav" aria-label="{esc(t(lang, 'menu_open'))}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <nav class="site" id="site-nav" aria-label="{esc(t(lang, 'menu_aria'))}">
     {nav_html}
   </nav>
 </div></header>"""
@@ -1707,7 +1812,7 @@ def render_concepts(hub: dict, lang: str, rel: str) -> str:
            f'<p class="conc-lede">{esc(t(lang, "concepts_short_p"))}</p>',
            '<div class="cgrid">']
     for term, body in cards:
-        out.append(f'<article class="ccard"><h3>{esc(t(lang, term))}</h3>'
+        out.append(f'<article class="ccard"><h2 class="ccard-h">{esc(t(lang, term))}</h2>'
                    f'<p>{esc(t(lang, body))}</p></article>')
     out.append('</div>')
     out.append(f'<p class="concepts-link"><a class="btn" href="{rel}{page_path("concepts", lang)}">'
@@ -2383,7 +2488,7 @@ def render_skill(s: dict, hub: dict, stages: dict, lang: str, reg_disc: dict = N
 
   <aside class="side" aria-label="{t(lang,'factsheet')}">
     <div class="panel" {stage_style(stage)}>
-      <h4>{t(lang,'factsheet')}</h4>
+      <h3>{t(lang,'factsheet')}</h3>
       <dl class="facts">
         <dt>{t(lang,'identifier')}</dt><dd>{esc(s.get('id'))}</dd>
         <dt>{t(lang,'type')}</dt><dd>{esc(type_label(s.get('type'), lang))}</dd>
@@ -2398,9 +2503,9 @@ def render_skill(s: dict, hub: dict, stages: dict, lang: str, reg_disc: dict = N
         <dt>{t(lang,'added')}</dt><dd>{esc(s.get('added') or '—')}</dd>
       </dl>
     </div>
-    <div class="panel"><h4>{t(lang,'links')}</h4>
+    <div class="panel"><h3>{t(lang,'links')}</h3>
       {link_html or f'<p class="note">{t(lang,"no_repo")}</p>'}</div>
-    <div class="panel"><h4>{t(lang,'keywords')}</h4>
+    <div class="panel"><h3>{t(lang,'keywords')}</h3>
       <p class="note">{esc(', '.join(s.get('keywords') or []) or '—')}</p></div>
   </aside>
 </div></main>
@@ -2451,7 +2556,7 @@ def render_roadmap(s: dict, hub: dict, stages: dict, lang: str, reg_disc: dict =
   </div>
   <aside class="side">
     <div class="panel" {stage_style(stage)}>
-      <h4>{t(lang,'factsheet')}</h4>
+      <h3>{t(lang,'factsheet')}</h3>
       <dl class="facts">
         <dt>{t(lang,'identifier')}</dt><dd>{esc(s.get('id'))}</dd>
         <dt>{t(lang,'type')}</dt><dd>{esc(type_label(s.get('type'), lang))}</dd>

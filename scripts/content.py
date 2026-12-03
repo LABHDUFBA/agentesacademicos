@@ -112,16 +112,16 @@ CONCEPTS = {
 <p class="lede-p">A utilização de inteligência artificial na pesquisa científica não se limita à interação com modelos de linguagem por meio de prompts. Sistemas agênticos articulam modelos, mecanismos de coordenação, recursos procedimentais e ferramentas computacionais. Compreender esses componentes ajuda a entender como procedimentos de pesquisa podem ser documentados e mobilizados por agentes de IA, sob supervisão humana.</p>
 
 <div class="prose">
-<h3>Modelos de linguagem de grande escala (LLMs): interpretação e geração</h3>
+<h2 class="sub-h">Modelos de linguagem de grande escala (LLMs): interpretação e geração</h2>
 <p>Modelos de linguagem de grande escala (<i>Large Language Models</i>, LLMs) são modelos de inteligência artificial treinados para processar e gerar linguagem. Alguns incorporam capacidades multimodais, permitindo também trabalhar com imagens, áudio e outros tipos de dados. Em sistemas agênticos, esses modelos podem interpretar instruções, gerar propostas de ação e selecionar operações, conforme os recursos disponibilizados pelo sistema. Exemplos: famílias GPT, Claude, Qwen e Llama.</p>
 
-<h3>Agentes de IA: coordenação de tarefas</h3>
+<h2 class="sub-h">Agentes de IA: coordenação de tarefas</h2>
 <p>Um agente é um sistema que utiliza um ou mais modelos de IA para perseguir objetivos por meio de etapas de decisão e ação. Conforme sua arquitetura, pode manter estado, recuperar informações, consultar ferramentas, avaliar resultados e solicitar intervenção humana. Exemplos de ambientes agênticos: Hermes Agent e Claude Code. Autonomia não é sinônimo de confiabilidade.</p>
 
-<h3>Skills: conhecimento procedimental reutilizável</h3>
+<h2 class="sub-h">Skills: conhecimento procedimental reutilizável</h2>
 <p>Uma skill é um pacote de instruções e recursos que orienta um agente na execução de uma tarefa delimitada. Pode reunir procedimentos, critérios de decisão, referências, scripts, exemplos e testes. Diferentemente de uma instrução pontual, pode ser organizada, versionada, distribuída e reutilizada em diferentes tarefas e ambientes compatíveis. Prompts podem fazer parte de uma skill; plugins podem disponibilizar recursos utilizados por ela. Não são categorias necessariamente excludentes.</p>
 
-<h3>Ferramentas: recursos de execução</h3>
+<h2 class="sub-h">Ferramentas: recursos de execução</h2>
 <p>Ferramentas são interfaces ou recursos que permitem ao agente realizar operações específicas, como executar código Python, consultar uma API, recuperar referências no Zotero ou buscar dados no Elasticsearch. A ferramenta disponibiliza uma operação; a skill pode orientar sua seleção, seu uso e os critérios de verificação.</p>
 </div>
 
@@ -157,16 +157,16 @@ CONCEPTS = {
 <p class="lede-p">The use of artificial intelligence in scientific research is not limited to interacting with language models through prompts. Agentic systems combine models, coordination mechanisms, procedural resources and computational tools. Understanding these components helps explain how research procedures can be documented and mobilised by AI agents under human supervision.</p>
 
 <div class="prose">
-<h3>Large language models (LLMs): interpretation and generation</h3>
+<h2 class="sub-h">Large language models (LLMs): interpretation and generation</h2>
 <p>Large language models are AI models trained to process and generate language. Some add multimodal capabilities and can also work with images, audio and other data types. In agentic systems, these models can interpret instructions, propose actions and select operations according to the resources the system makes available. Examples: the GPT, Claude, Qwen and Llama families.</p>
 
-<h3>AI agents: task coordination</h3>
+<h2 class="sub-h">AI agents: task coordination</h2>
 <p>An agent is a system that uses one or more AI models to pursue goals through steps of decision and action. Depending on its architecture, it can keep state, retrieve information, call tools, evaluate results and request human intervention. Examples of agent environments: Hermes Agent and Claude Code. Autonomy is not the same as reliability.</p>
 
-<h3>Skills: reusable procedural knowledge</h3>
+<h2 class="sub-h">Skills: reusable procedural knowledge</h2>
 <p>A skill is a package of instructions and resources that guides an agent through a bounded task. It may combine procedures, decision criteria, references, scripts, examples and tests. Unlike a one-off instruction, it can be organised, versioned, distributed and reused across tasks and compatible environments. Prompts may be part of a skill; plugins may provide resources a skill uses. The categories are not mutually exclusive.</p>
 
-<h3>Tools: execution resources</h3>
+<h2 class="sub-h">Tools: execution resources</h2>
 <p>Tools are interfaces or resources that let the agent perform specific operations, such as running Python code, querying an API, retrieving Zotero references or searching Elasticsearch. The tool exposes an operation; the skill can guide its selection, use and verification criteria.</p>
 </div>
 

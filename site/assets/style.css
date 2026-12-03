@@ -15,6 +15,8 @@
   --bg:#ffffff; --bg-soft:#f8faf9; --surface:#fff; --ink:#111827; --muted:#6b7280;
   --line:#e5e7eb;
   --brand:#16a34a; --brand-ink:#15803d; --brand-soft:#f0fdf4; --brand-line:#bbf7d0;
+  /* --brand em texto sobre branco mede 3,3:1: link usa tom mais escuro. */
+  --link:#0f7a37; --link-strong:#12693a; --muted-strong:#4b5563;
   --deep:#0a1f0c;
   --ok:#15803d; --ok-soft:#f0fdf4;
   --warn:#7a5300; --warn-soft:#fbf1dd;
@@ -30,7 +32,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);
   font:1rem/1.65 var(--font-body);
   -webkit-font-smoothing:antialiased}
-a{color:var(--brand);text-decoration:none}
+a{color:var(--link,var(--brand));text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);
@@ -134,7 +136,7 @@ html[data-theme=dark] .theme-toggle .i-moon{display:none}
 .card h3 a{color:var(--ink);display:inline-flex;align-items:center;min-height:44px}
 .card p{margin:0;color:var(--muted);font-size:0.875rem}
 .card .feats{display:flex;flex-wrap:wrap;gap:6px}
-.feat{font-size:0.7188rem;padding:3px 9px;border-radius:999px;background:var(--stage-soft,var(--brand-soft));
+.feat{font-size:0.75rem;padding:3px 9px;border-radius:999px;background:var(--stage-soft,var(--brand-soft));
   color:var(--stage-ink,var(--brand-ink));font-weight:600}
 .card .stack{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-top:10px;
   border-top:1px dashed var(--line);margin-top:auto}
@@ -213,7 +215,7 @@ a.mail svg{flex:0 0 auto}
 .req-badges{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .badge.kind{background:#f3f4f6;color:#54606d;border-color:var(--line);text-transform:none;
   letter-spacing:0;font-weight:600}
-code.env{font-family:var(--mono);font-size:0.7188rem;background:var(--stage-soft,#f3f4f6);
+code.env{font-family:var(--mono);font-size:0.75rem;background:var(--stage-soft,#f3f4f6);
   color:var(--stage-ink,#374151);border:1px solid rgba(0,0,0,.05);padding:3px 7px;border-radius:5px}
 .req p{margin:0 0 8px;font-size:0.875rem;line-height:1.55;color:var(--ink)}
 .req p b{color:var(--stage-ink,var(--ink));font-weight:600}
@@ -249,7 +251,7 @@ code.env{font-family:var(--mono);font-size:0.7188rem;background:var(--stage-soft
 .path-skill .ps-step{flex:0 0 auto;width:18px;height:18px;border-radius:50%;
   background:var(--stage,var(--brand));color:#fff;font-size:0.6562rem;font-weight:700;
   display:grid;place-items:center;align-self:center}
-.path-skill .ps-id{font-family:var(--mono);font-size:0.6562rem;color:var(--stage-ink);
+.path-skill .ps-id{font-family:var(--mono);font-size:0.75rem;color:var(--stage-ink);
   font-weight:600;flex:0 0 auto;opacity:.85}
 .path-skill .ps-name{min-width:0}
 .path-skill.plan{opacity:.72}
@@ -259,6 +261,41 @@ code.env{font-family:var(--mono);font-size:0.7188rem;background:var(--stage-soft
 .path-foot{font-size:0.7188rem;color:var(--muted);text-transform:uppercase;
   letter-spacing:.05em;font-weight:600;margin-top:auto}
 
+/* menu recolhível: no celular o cabeçalho volta a ter uma linha só */
+.menu-toggle{display:none;order:2;margin-left:auto;width:44px;height:44px;align-items:center;
+  justify-content:center;background:var(--surface);border:1px solid var(--line);border-radius:8px;
+  color:var(--ink);cursor:pointer}
+.menu-toggle svg{width:22px;height:22px}
+@media(max-width:900px){
+  html.js .menu-toggle{display:inline-flex}
+  html.js header.site nav.site{display:none}
+  html.js header.site nav.site.open{display:flex;flex-direction:column;align-items:stretch;
+    position:absolute;left:0;right:0;top:100%;background:var(--surface);border-bottom:1px solid var(--line);
+    box-shadow:0 12px 24px rgba(0,0,0,.10);padding:8px 16px 12px;gap:2px;z-index:30}
+  html.js header.site nav.site.open a{min-height:46px;padding:10px 4px;border-top:1px solid var(--line);
+    font-size:0.9375rem}
+  html.js header.site nav.site.open a:first-child{border-top:none}
+  html.js header.site nav.site.open a.cta{justify-content:center;margin-top:8px;border-top:none}
+  header.site .wrap{position:relative}
+}
+@media(max-width:560px){
+  .lang .full{display:none}
+  .lang .short{display:inline}
+  .lang{padding:4px 9px;font-size:0.75rem}
+}
+@media(max-width:430px){
+  header.site .wrap{gap:8px}
+  .brand-name{font-size:0.9375rem}
+  .brand-name small{font-size:0.625rem}
+}
+@media(max-width:360px){
+  /* a 320 px a marca e os três controles não cabiam numa linha e o cabeçalho ia a 109 px */
+  header.site .wrap{gap:6px}
+  .brand-name{font-size:0.8125rem}
+  .brand .mark{display:none}  /* a 320 px o selo empurra o menu para a segunda linha */
+  .menu-toggle,.theme-toggle{width:40px;height:40px}
+  .lang{padding:3px 6px;font-size:0.6875rem}
+}
 @media(max-width:900px){.cols{grid-template-columns:1fr;gap:28px}}
 h2.sec{font-size:0.7812rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);
   margin:34px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
@@ -287,7 +324,7 @@ dl.facts dd .doi{font-size:0.8125rem;display:inline-flex;align-items:center;min-
 .btn:hover{border-color:var(--brand);color:var(--brand-ink);text-decoration:none}
 .btn.primary{background:var(--brand-ink);border-color:var(--brand-ink);color:#fff !important;
   min-height:44px;display:inline-flex;align-items:center}
-.btn.primary:hover{background:var(--brand);border-color:var(--brand);color:#fff !important}
+.btn.primary:hover{background:#116635;border-color:#116635;color:#fff !important}
 .btn{min-height:44px;display:inline-flex;align-items:center}
 .note{font-size:0.7812rem;color:var(--muted);margin-top:10px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -402,6 +439,8 @@ aside.side{position:sticky;top:80px;align-self:start}
 .concepts{padding-top:46px;padding-bottom:10px}
 .conc-lede{max-width:78ch;color:var(--muted);font-size:0.9688rem;margin:6px 0 20px}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.ccard h2.ccard-h{font-size:1.0625rem;margin:0 0 8px;font-family:var(--font-head)}
+.prose h2.sub-h{font-size:1.0625rem;margin:22px 0 8px;letter-spacing:0}
 .ccard{background:var(--surface);border:1px solid var(--line);border-radius:12px;
   padding:16px 18px;display:flex;flex-direction:column;gap:7px;min-width:0}
 .ccard h3{margin:0;font-family:var(--font-head);font-weight:600;font-size:1.0625rem;
@@ -450,6 +489,7 @@ aside.side{position:sticky;top:80px;align-self:start}
 html:not([data-theme=light]){--bg:#0b0f0c;--bg-soft:#0e1310;--surface:#141a15;--ink:#e9efe9;--muted:#9aa79c;
   --line:#26302a;--brand:#4ade80;--brand-ink:#86efac;--brand-soft:#12261a;
   --brand-line:#1f3b2a;--deep:#0a1f0c;--ok:#86efac;--ok-soft:#12261a;
+  --link:var(--brand-ink);--link-strong:var(--brand-ink);--muted-strong:#b6c2b9;
   --warn:#e2c07a;--warn-soft:#2a2113;--bad:#e89292;--bad-soft:#2a1616}
 html:not([data-theme=light]) .code{background:#1a211c;color:#c9d3cc}
 html:not([data-theme=light]) .badge.muted{background:#1f2822;color:#c9d3cc;border-color:var(--line)}
@@ -492,6 +532,7 @@ html:not([data-theme=light]) .card:hover{box-shadow:0 10px 24px rgba(0,0,0,.45)}
 html[data-theme=dark]{--bg:#0b0f0c;--bg-soft:#0e1310;--surface:#141a15;--ink:#e9efe9;--muted:#9aa79c;
   --line:#26302a;--brand:#4ade80;--brand-ink:#86efac;--brand-soft:#12261a;
   --brand-line:#1f3b2a;--deep:#0a1f0c;--ok:#86efac;--ok-soft:#12261a;
+  --link:var(--brand-ink);--link-strong:var(--brand-ink);--muted-strong:#b6c2b9;
   --warn:#e2c07a;--warn-soft:#2a2113;--bad:#e89292;--bad-soft:#2a1616}
 html[data-theme=dark] .code{background:#1a211c;color:#c9d3cc}
 html[data-theme=dark] .badge.muted{background:#1f2822;color:#c9d3cc;border-color:var(--line)}
@@ -502,6 +543,28 @@ html[data-theme=dark] .hero .eyebrow{background:#121a14}
 html[data-theme=dark] blockquote{color:#cfe0d4}
 html[data-theme=dark] .chip img{background:rgba(255,255,255,.07)}
 html[data-theme=dark] blockquote{background:color-mix(in srgb, var(--stage-soft,#12261a) 14%, var(--bg))}
+/* Os cartões trazem --stage-ink-src e --stage-soft-src no style embutido. Aqui elas viram
+   --stage-ink/--stage-soft: no tema claro são as das próprias; no escuro, as variantes claras
+   (--stage-d) e o fundo escurecido (--stage-soft-d), porque tinta escura sobre fundo escuro
+   media 1,6:1 a 2,5:1. */
+[style*="--stage-ink-src"]{--stage-ink:var(--stage-ink-src);--stage-soft:var(--stage-soft-src)}
+html[data-theme=dark] [style*="--stage-ink-src"]{--stage-ink:var(--stage-d);--stage-soft:var(--stage-soft-d)}
+@media(prefers-color-scheme:dark){
+  html:not([data-theme=light]) [style*="--stage-ink-src"]{--stage-ink:var(--stage-d);--stage-soft:var(--stage-soft-d)}
+}
+/* O botão de pular conteúdo usa o verde-claro do tema escuro: texto branco sobre ele dava 1,4:1. */
+html[data-theme=dark] .skip-link,
+html[data-theme=dark] .skip-link:focus{background:var(--brand-ink);color:#08130b}
+@media(prefers-color-scheme:dark){
+  html:not([data-theme=light]) .skip-link,
+  html:not([data-theme=light]) .skip-link:focus{background:var(--brand-ink);color:#08130b}
+}
+/* Número da etapa: branco sobre o ciano dava 3,68:1 em 11,8 px. Escurecer a pílula mantém o matiz. */
+.path-skill .ps-step{background:color-mix(in srgb, var(--stage,#0891B2) 72%, #0b0f0c)}
+/* Micro-rótulos de 11,8 px: sobem para 13 px, que é o piso legível em texto corrido. */
+.path-skill .ps-step,.path-skill .ps-id,.path-skill .ps-state,.path-skill .ps-name{font-size:0.75rem}
+.path-skill .ps-id{color:var(--stage-ink)}
+.req p b{color:var(--stage-ink,var(--ink))}
 html[data-theme=dark] .badge.kind,html[data-theme=dark] .badge.muted{background:#1a211c;color:var(--muted)}
 html[data-theme=dark] .code{background:#1a211c}
 html[data-theme=dark] .req-note{color:var(--warn);background:var(--warn-soft)}
@@ -560,7 +623,9 @@ summary:focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
 .hero-panel li b{display:block;font-size:0.875rem;color:var(--brand-ink)}
 .hero-panel li span{display:block;font-size:0.8125rem;color:var(--muted);line-height:1.45;margin-top:2px}
 .hero-panel .repo-link{margin-top:12px;font-size:0.75rem}
-@media(max-width:1000px){.hero-grid{grid-template-columns:1fr;gap:24px}.hero-panel{display:none}}
+@media(max-width:1000px){.hero-grid{grid-template-columns:1fr;gap:24px}
+  /* o painel é o melhor onboarding do site: empilha, não desaparece */
+  .hero-panel{order:2;margin-top:4px}}
 .repo-link{font-size:0.8125rem;color:var(--brand-ink);font-weight:600;display:inline-flex;
   align-items:center;min-height:44px}
 .stats-note{margin:12px 0 0;font-size:0.75rem;color:var(--muted);max-width:82ch}
@@ -646,7 +711,7 @@ summary:focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
 .dg-box.dg-out rect{fill:var(--brand-soft);stroke:var(--brand);stroke-width:1.5}
 .dg-h{font:600 16px var(--font-head);fill:var(--ink)}
 .dg-t{font:13px var(--font-body);fill:var(--muted)}
-.dg-small{font-size:11px}
+.dg-small{font-size:12px}
 .dg-line path{fill:none;stroke:var(--muted);stroke-width:1.5}
 .dg-label text{font:11px var(--font-body);fill:var(--muted)}
 .dg-head{fill:var(--muted)}
@@ -689,9 +754,9 @@ html[data-theme=dark] .ev.no,html:not([data-theme=light]) .ev.no{background:#1a2
 .path-chain{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .path-skill{display:flex;align-items:center;gap:8px}
 .path-skill .ps-name{flex:1 1 auto;min-width:0;color:var(--ink)}
-.path-skill .ps-state{flex:0 0 auto;font-size:0.6562rem;text-transform:uppercase;letter-spacing:.05em;
-  font-weight:700;color:var(--muted);background:rgba(0,0,0,.05);border-radius:4px;padding:2px 6px}
-.path-skill:not(.plan) .ps-state{color:var(--brand-ink);background:var(--brand-soft)}
+.path-skill .ps-state{flex:0 0 auto;font-size:0.75rem;text-transform:uppercase;letter-spacing:.05em;
+  font-weight:700;color:var(--muted-strong,var(--muted));background:rgba(0,0,0,.05);border-radius:4px;padding:2px 6px}
+.path-skill:not(.plan) .ps-state{color:var(--link-strong,var(--brand-ink));background:var(--brand-soft)}
 .path-filter{margin-top:auto;align-self:flex-start;font:inherit;font-size:0.75rem;font-weight:600;
   color:var(--brand-ink);background:var(--surface);border:1px solid var(--brand-line);
   border-radius:6px;padding:7px 11px;cursor:pointer;min-height:40px}

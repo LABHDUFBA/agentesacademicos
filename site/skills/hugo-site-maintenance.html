@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="../assets/fonts/heebo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/signika.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=82985ec2c6">
+<link rel="stylesheet" href="../assets/style.css?v=a76d78cccf">
 <link rel="icon" href="../assets/img/labhd.png">
 <script>try{var t=localStorage.getItem('smd-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Manutenção de sites Hugo para pesquisa","identifier":"SS-0012","version":"1.0.0","description":"Manter um site Hugo correto durante a edição: inspecionar antes de criar, comparar o publicado com o clone, auditar front matter e links quebrados, e ler o run do deploy em vez de reescrever o build.","codeRepository":"https://github.com/LABHDUFBA/scholarskills/tree/main/hugo-site-maintenance","license":"MIT","author":[{"@type":"Person","name":"Leonardo Fernandes Nascimento","@id":"https://orcid.org/0000-0003-2929-1115"},{"@type":"Person","name":"Eric Brasil","@id":"https://orcid.org/0000-0001-5067-8475"},{"@type":"Person","name":"Ricardo Sodré","@id":"https://orcid.org/0000-0003-3107-3686"}],"datePublished":"2026-11-24","sameAs":"https://doi.org/10.5281/zenodo.24505406"}</script>
@@ -33,7 +33,7 @@
     <span class="mark"><img src="../assets/img/labhd.webp" alt="LABHDUFBA"></span>
     <span class="brand-name">Agentes Acadêmicos<small>LABHDUFBA · UFBA</small></span></a>
   <button class="theme-toggle" id="theme-toggle" type="button"
-    aria-label="Alternar tema claro e escuro" title="Tema claro / escuro">
+    aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
     <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -41,7 +41,12 @@
   </button>
   <a class="lang" href="../en/skills/hugo-site-maintenance.html" hreflang="en"
      aria-label="Mudar para inglês"><span class="full">English</span><span class="short">EN</span></a>
-  <nav class="site" aria-label="Navegação principal">
+  <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false"
+    aria-controls="site-nav" aria-label="Abrir menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <nav class="site" id="site-nav" aria-label="Navegação principal">
     <a href="../index.html">Início</a>
     <a href="../entenda.html">Entenda</a>
     <a class="on" href="../index.html#skills" aria-current="page">Catálogo</a>
@@ -49,7 +54,7 @@
     <a href="../evidencias.html">Evidências</a>
     <a class="cta" href="../contribuir.html">Contribuir</a>
   </nav>
-</div></header><section class="skill-head" style="--stage:#8B2E4A;--stage-soft:#F8E8ED;--stage-ink:#6d2138"><div class="wrap">
+</div></header><section class="skill-head" style="--stage:#8B2E4A;--stage-soft-src:#F8E8ED;--stage-ink-src:#6d2138;--stage-d:#f5adc0;--stage-soft-d:#291e1f"><div class="wrap">
   <div class="crumbs"><a href="../index.html">Início</a> /
     <a href="../index.html#skills">Catálogo</a> /
     <span class="current">SS-0012</span></div>
@@ -77,7 +82,7 @@
   <div>
     <h2 class="sec">O que resolve</h2>
     <p>Manter um site Hugo correto enquanto é editado: conferir o que existe antes de criar, conferir o que está publicado antes de acreditar no clone, e ler o log do deploy antes de mexer no build.</p>
-    <div class="chips" style="--stage:#8B2E4A;--stage-soft:#F8E8ED;--stage-ink:#6d2138"><span class="feat">Verifica publicado × clone</span><span class="feat">Auditoria de front matter</span><span class="feat">Diagnóstico de deploy</span></div>
+    <div class="chips" style="--stage:#8B2E4A;--stage-soft-src:#F8E8ED;--stage-ink-src:#6d2138;--stage-d:#f5adc0;--stage-soft-d:#291e1f"><span class="feat">Verifica publicado × clone</span><span class="feat">Auditoria de front matter</span><span class="feat">Diagnóstico de deploy</span></div>
 
     <h2 class="sec">Requisitos</h2>
 <p class="note" style="margin-top:-2px">O que você precisa ter antes de rodar esta skill. Tudo o que é exigido aparece aqui — inclusive credenciais.</p>
@@ -166,8 +171,8 @@ python3 scripts/hugo_audit.py content --public</code></pre>
   </div>
 
   <aside class="side" aria-label="Ficha">
-    <div class="panel" style="--stage:#8B2E4A;--stage-soft:#F8E8ED;--stage-ink:#6d2138">
-      <h4>Ficha</h4>
+    <div class="panel" style="--stage:#8B2E4A;--stage-soft-src:#F8E8ED;--stage-ink-src:#6d2138;--stage-d:#f5adc0;--stage-soft-d:#291e1f">
+      <h3>Ficha</h3>
       <dl class="facts">
         <dt>Identificador</dt><dd>SS-0012</dd>
         <dt>Tipo</dt><dd>Infraestrutura e gestão</dd>
@@ -182,9 +187,9 @@ python3 scripts/hugo_audit.py content --public</code></pre>
         <dt>Adicionada em</dt><dd>2026-11-24</dd>
       </dl>
     </div>
-    <div class="panel"><h4>Links</h4>
+    <div class="panel"><h3>Links</h3>
       <a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/tree/main/hugo-site-maintenance/blob/main/hugo-site-maintenance/SKILL.md">SKILL.md (procedimento)</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/tree/main/hugo-site-maintenance/blob/main/hugo-site-maintenance/README.md">README (uso)</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/tree/main/hugo-site-maintenance/blob/main/hugo-site-maintenance/tests/RESULTS.md">Resultados dos testes</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/tree/main/hugo-site-maintenance/blob/main/hugo-site-maintenance/LICENSE">Licença</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/tree/main/hugo-site-maintenance/blob/main/hugo-site-maintenance/CITATION.cff">CITATION.cff</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/tree/main/hugo-site-maintenance/blob/main/hugo-site-maintenance/CHANGELOG.md">Histórico de versões</a></div>
-    <div class="panel"><h4>Palavras-chave</h4>
+    <div class="panel"><h3>Palavras-chave</h3>
       <p class="note">Hugo, site estático, GitHub Pages, publicação</p></div>
   </aside>
 </div></main>
@@ -194,5 +199,5 @@ python3 scripts/hugo_audit.py content --public</code></pre>
   <span>Código e documentação originais: MIT · sem rastreamento, sem cookies</span>
   <span>Ícones: Zotero (marca da Corporation for Digital Scholarship) e Hermes Agent (Nous Research), usados apenas para indicar integração.</span>
 </div></footer>
-<script src="../assets/app.js?v=82985ec2c6"></script>
+<script src="../assets/app.js?v=a76d78cccf"></script>
 </body></html>

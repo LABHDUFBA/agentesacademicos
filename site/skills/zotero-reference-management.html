@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="../assets/fonts/heebo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/signika.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=82985ec2c6">
+<link rel="stylesheet" href="../assets/style.css?v=a76d78cccf">
 <link rel="icon" href="../assets/img/labhd.png">
 <script>try{var t=localStorage.getItem('smd-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Gestão de referências Zotero para pipelines de pesquisa","identifier":"SS-0001","version":"1.0.0","description":"Ler, buscar, exportar e criar referências Zotero pela Web API v3, sob o princípio de que a chave de API é o limite de acesso.","codeRepository":"https://github.com/LABHDUFBA/scholarskills","license":"MIT","author":[{"@type":"Person","name":"Leonardo Fernandes Nascimento","@id":"https://orcid.org/0000-0003-2929-1115"},{"@type":"Person","name":"Eric Brasil","@id":"https://orcid.org/0000-0001-5067-8475"},{"@type":"Person","name":"Ricardo Sodré","@id":"https://orcid.org/0000-0003-3107-3686"}],"datePublished":"2026-11-24","sameAs":"https://doi.org/10.5281/zenodo.24505402"}</script>
@@ -33,7 +33,7 @@
     <span class="mark"><img src="../assets/img/labhd.webp" alt="LABHDUFBA"></span>
     <span class="brand-name">Agentes Acadêmicos<small>LABHDUFBA · UFBA</small></span></a>
   <button class="theme-toggle" id="theme-toggle" type="button"
-    aria-label="Alternar tema claro e escuro" title="Tema claro / escuro">
+    aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
     <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -41,7 +41,12 @@
   </button>
   <a class="lang" href="../en/skills/zotero-reference-management.html" hreflang="en"
      aria-label="Mudar para inglês"><span class="full">English</span><span class="short">EN</span></a>
-  <nav class="site" aria-label="Navegação principal">
+  <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false"
+    aria-controls="site-nav" aria-label="Abrir menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <nav class="site" id="site-nav" aria-label="Navegação principal">
     <a href="../index.html">Início</a>
     <a href="../entenda.html">Entenda</a>
     <a class="on" href="../index.html#skills" aria-current="page">Catálogo</a>
@@ -49,7 +54,7 @@
     <a href="../evidencias.html">Evidências</a>
     <a class="cta" href="../contribuir.html">Contribuir</a>
   </nav>
-</div></header><section class="skill-head" style="--stage:#0072B2;--stage-soft:#E6F1F8;--stage-ink:#0b4a70"><div class="wrap">
+</div></header><section class="skill-head" style="--stage:#0072B2;--stage-soft-src:#E6F1F8;--stage-ink-src:#0b4a70;--stage-d:#8fd0ec;--stage-soft-d:#102a31"><div class="wrap">
   <div class="crumbs"><a href="../index.html">Início</a> /
     <a href="../index.html#skills">Catálogo</a> /
     <span class="current">SS-0001</span></div>
@@ -77,7 +82,7 @@
   <div>
     <h2 class="sec">O que resolve</h2>
     <p>Converter uma biblioteca Zotero em fonte de dados confiável e citável para pipelines de pesquisa: enumerar, filtrar, exportar e gravar referências pela Web API v3 — sem navegador, sem scraping e sem identificadores pessoais no pacote.</p>
-    <div class="chips" style="--stage:#0072B2;--stage-soft:#E6F1F8;--stage-ink:#0b4a70"><span class="feat">Web API v3</span><span class="feat">Exporta BibTeX/CSL</span><span class="feat">Escopo da chave respeitado</span></div>
+    <div class="chips" style="--stage:#0072B2;--stage-soft-src:#E6F1F8;--stage-ink-src:#0b4a70;--stage-d:#8fd0ec;--stage-soft-d:#102a31"><span class="feat">Web API v3</span><span class="feat">Exporta BibTeX/CSL</span><span class="feat">Escopo da chave respeitado</span></div>
 
     <h2 class="sec">Requisitos</h2>
 <p class="note" style="margin-top:-2px">O que você precisa ter antes de rodar esta skill. Tudo o que é exigido aparece aqui — inclusive credenciais.</p>
@@ -180,8 +185,8 @@ export ZOTERO_LIBRARY_TYPE=&quot;user&quot;</code></pre>
   </div>
 
   <aside class="side" aria-label="Ficha">
-    <div class="panel" style="--stage:#0072B2;--stage-soft:#E6F1F8;--stage-ink:#0b4a70">
-      <h4>Ficha</h4>
+    <div class="panel" style="--stage:#0072B2;--stage-soft-src:#E6F1F8;--stage-ink-src:#0b4a70;--stage-d:#8fd0ec;--stage-soft-d:#102a31">
+      <h3>Ficha</h3>
       <dl class="facts">
         <dt>Identificador</dt><dd>SS-0001</dd>
         <dt>Tipo</dt><dd>Infraestrutura e gestão</dd>
@@ -196,9 +201,9 @@ export ZOTERO_LIBRARY_TYPE=&quot;user&quot;</code></pre>
         <dt>Adicionada em</dt><dd>2026-11-24</dd>
       </dl>
     </div>
-    <div class="panel"><h4>Links</h4>
+    <div class="panel"><h3>Links</h3>
       <a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/blob/main/zotero-reference-management/SKILL.md">SKILL.md (procedimento)</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/blob/main/zotero-reference-management/README.md">README (uso)</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/blob/main/zotero-reference-management/tests/RESULTS.md">Resultados dos testes</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/blob/main/zotero-reference-management/LICENSE">Licença</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/blob/main/zotero-reference-management/CITATION.cff">CITATION.cff</a><a class="btn" style="margin:0 8px 8px 0" href="https://github.com/LABHDUFBA/scholarskills/blob/main/zotero-reference-management/CHANGELOG.md">Histórico de versões</a></div>
-    <div class="panel"><h4>Palavras-chave</h4>
+    <div class="panel"><h3>Palavras-chave</h3>
       <p class="note">zotero, bibliographic data, research pipelines, api v3</p></div>
   </aside>
 </div></main>
@@ -208,5 +213,5 @@ export ZOTERO_LIBRARY_TYPE=&quot;user&quot;</code></pre>
   <span>Código e documentação originais: MIT · sem rastreamento, sem cookies</span>
   <span>Ícones: Zotero (marca da Corporation for Digital Scholarship) e Hermes Agent (Nous Research), usados apenas para indicar integração.</span>
 </div></footer>
-<script src="../assets/app.js?v=82985ec2c6"></script>
+<script src="../assets/app.js?v=a76d78cccf"></script>
 </body></html>

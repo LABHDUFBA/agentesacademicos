@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="../assets/fonts/heebo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/signika.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=82985ec2c6">
+<link rel="stylesheet" href="../assets/style.css?v=a76d78cccf">
 <link rel="icon" href="../assets/img/labhd.png">
 <script>try{var t=localStorage.getItem('smd-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentes Acadêmicos","alternateName":"Métodos Digitais","url":"https://agentes.metodosdigitais.org/","description":"An open academic repository of research protocols, procedures and resources organised for use by AI agents. Published packages state their requirements, procedure, evidence, limits, authorship and conditions of reuse.","inLanguage":["pt-BR","en"],"publisher":{"@type":"Organization","name":"LABHDUFBA","url":"https://labhd.ufba.br"}}</script>
@@ -33,7 +33,7 @@
     <span class="mark"><img src="../assets/img/labhd.webp" alt="LABHDUFBA"></span>
     <span class="brand-name">Agentes Acadêmicos<small>LABHDUFBA · UFBA</small></span></a>
   <button class="theme-toggle" id="theme-toggle" type="button"
-    aria-label="Alternar tema claro e escuro" title="Tema claro / escuro">
+    aria-label="Toggle light and dark theme" title="Toggle light and dark theme">
     <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -41,7 +41,12 @@
   </button>
   <a class="lang" href="../index.html" hreflang="pt-BR"
      aria-label="Switch to Portuguese"><span class="full">Português</span><span class="short">PT</span></a>
-  <nav class="site" aria-label="Main navigation">
+  <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false"
+    aria-controls="site-nav" aria-label="Open menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <nav class="site" id="site-nav" aria-label="Main navigation">
     <a class="on" href="../en/index.html" aria-current="page">Home</a>
     <a href="../en/start.html">Understand</a>
     <a href="../en/index.html#skills">Catalogue</a>
@@ -88,10 +93,10 @@
 <h2 class="sec-h" style="margin-top:0">Four words the catalogue assumes</h2>
 <p class="conc-lede">Model, agent, skill and tool are not synonyms. The difference is what gives meaning to what is published here.</p>
 <div class="cgrid">
-<article class="ccard"><h3>Model</h3><p>The engine that interprets and generates language. On its own it keeps no record and performs no action.</p></article>
-<article class="ccard"><h3>Agent</h3><p>The system that coordinates a cycle of decision, action and verification, with tools and state.</p></article>
-<article class="ccard"><h3>Skill</h3><p>The versioned package that guides the agent through a bounded task, with criteria, tests and limits.</p></article>
-<article class="ccard"><h3>Tool</h3><p>The API, program or database that actually performs the operation.</p></article>
+<article class="ccard"><h2 class="ccard-h">Model</h2><p>The engine that interprets and generates language. On its own it keeps no record and performs no action.</p></article>
+<article class="ccard"><h2 class="ccard-h">Agent</h2><p>The system that coordinates a cycle of decision, action and verification, with tools and state.</p></article>
+<article class="ccard"><h2 class="ccard-h">Skill</h2><p>The versioned package that guides the agent through a bounded task, with criteria, tests and limits.</p></article>
+<article class="ccard"><h2 class="ccard-h">Tool</h2><p>The API, program or database that actually performs the operation.</p></article>
 </div>
 <p class="concepts-link"><a class="btn" href="../en/concepts.html">Understand model, agent, skill and tool &rarr;</a><a class="btn" href="../en/start.html">Start with the agents path &rarr;</a></p>
 </section>
@@ -101,7 +106,7 @@
     <h2 class="sec-h" id="skills-h">Catalogue</h2>
     <p class="sec-p">Available packages and roadmap records. Filter by type, stage, discipline or evidence; search ignores case and accents.</p>
     <div class="paths" id="paths">
-<article class="path" style="--stage:#0891B2;--stage-soft:#E3F4F8;--stage-ink:#075f75">
+<article class="path" style="--stage:#0891B2;--stage-soft-src:#E3F4F8;--stage-ink-src:#075f75;--stage-d:#86d8ea;--stage-soft-d:#122f31">
   <h3>End-to-end systematic review</h3>
   <p>From API key to synthesis: manage references, run the screening and explore the resulting corpus.</p>
   <ol class="path-chain"><li class="path-skill"><span class="ps-step">1</span><span class="ps-id">SS-0001</span><a class="ps-name" href="../en/skills/zotero-reference-management.html">Zotero Reference Management for Research Pipelines</a><span class="ps-state">available</span></li><li class="path-skill plan"><span class="ps-step">2</span><span class="ps-id">SS-0002</span><a class="ps-name" href="../en/skills/systematic-literature-review.html">Systematic Literature Review</a><span class="ps-state">planned</span></li><li class="path-skill plan"><span class="ps-step">3</span><span class="ps-id">SS-0003</span><a class="ps-name" href="../en/skills/scientific-corpus-exploration.html">Scientific Corpus Exploration</a><span class="ps-state">planned</span></li></ol>
@@ -109,7 +114,7 @@
   <button type="button" class="path-filter" data-path-jump="revisao-sistematica">
     Filter the catalogue by this path</button>
 </article>
-<article class="path" style="--stage:#7B52AB;--stage-soft:#F0EAF7;--stage-ink:#4e3374">
+<article class="path" style="--stage:#7B52AB;--stage-soft-src:#F0EAF7;--stage-ink-src:#4e3374;--stage-d:#c9aef0;--stage-soft-d:#272430">
   <h3>From corpus to argument</h3>
   <p>Collect, code and analyse empirical material without losing the trace between data and interpretation.</p>
   <ol class="path-chain"><li class="path-skill plan"><span class="ps-step">1</span><span class="ps-id">SS-0003</span><a class="ps-name" href="../en/skills/scientific-corpus-exploration.html">Scientific Corpus Exploration</a><span class="ps-state">planned</span></li><li class="path-skill plan"><span class="ps-step">2</span><span class="ps-id">SS-0006</span><a class="ps-name" href="../en/skills/qualitative-content-coding.html">Qualitative Content Coding</a><span class="ps-state">planned</span></li><li class="path-skill plan"><span class="ps-step">3</span><span class="ps-id">SS-0005</span><a class="ps-name" href="../en/skills/multimodal-content-analysis.html">Multimodal Content Analysis</a><span class="ps-state">planned</span></li></ol>
@@ -117,7 +122,7 @@
   <button type="button" class="path-filter" data-path-jump="corpus-ao-argumento">
     Filter the catalogue by this path</button>
 </article>
-<article class="path" style="--stage:#8C6D00;--stage-soft:#F7F0DC;--stage-ink:#5d4700">
+<article class="path" style="--stage:#8C6D00;--stage-soft-src:#F7F0DC;--stage-ink-src:#5d4700;--stage-d:#e8ca8a;--stage-soft-d:#2a2911">
   <h3>Research with digital data</h3>
   <p>Observe platforms, map networks and verify circulation — treating digital data as a sociotechnical construct.</p>
   <ol class="path-chain"><li class="path-skill plan"><span class="ps-step">1</span><span class="ps-id">SS-0008</span><a class="ps-name" href="../en/skills/digital-ethnography.html">Digital Ethnography</a><span class="ps-state">planned</span></li><li class="path-skill plan"><span class="ps-step">2</span><span class="ps-id">SS-0007</span><a class="ps-name" href="../en/skills/social-network-analysis.html">Social Network Analysis</a><span class="ps-state">planned</span></li><li class="path-skill plan"><span class="ps-step">3</span><span class="ps-id">SS-0009</span><a class="ps-name" href="../en/skills/misinformation-analysis.html">Misinformation Analysis</a><span class="ps-state">planned</span></li></ol>
@@ -125,7 +130,7 @@
   <button type="button" class="path-filter" data-path-jump="dados-digitais">
     Filter the catalogue by this path</button>
 </article>
-<article class="path" style="--stage:#8B2E4A;--stage-soft:#F8E8ED;--stage-ink:#6d2138">
+<article class="path" style="--stage:#8B2E4A;--stage-soft-src:#F8E8ED;--stage-ink-src:#6d2138;--stage-d:#f5adc0;--stage-soft-d:#291e1f">
   <h3>Publish and sustain a skill</h3>
   <p>From protocol to published record: document the skill, maintain the CV behind it and the site that publishes it.</p>
   <ol class="path-chain"><li class="path-skill"><span class="ps-step">1</span><span class="ps-id">SS-0000</span><a class="ps-name" href="../en/skills/scientific-agent-skill-development.html">Scientific Agent Skill Development and Validation Protocol</a><span class="ps-state">available</span></li><li class="path-skill"><span class="ps-step">2</span><span class="ps-id">SS-0013</span><a class="ps-name" href="../en/skills/lattes-cv-editing.html">Lattes CV Editing for Academic Records</a><span class="ps-state">available</span></li><li class="path-skill"><span class="ps-step">3</span><span class="ps-id">SS-0012</span><a class="ps-name" href="../en/skills/hugo-site-maintenance.html">Hugo Site Maintenance for Research Websites</a><span class="ps-state">available</span></li></ol>
@@ -174,7 +179,7 @@
   data-type="meta"
   data-disc="methodology digital-humanities"
   data-paths="publicar-skill"
-  data-search="ss-0000 scientific-agent-skill-development scientific agent skill development and validation protocol protocolo de desenvolvimento e validacao de skills cientificas meta-skill that lets an agent create, document, test and prepare a scientific skill for deposit. meta-skill que transforma um metodo de pesquisa em uma skill documentada, testada e citavel — ou recusa, e diz por que. leonardo fernandes nascimento, eric brasil, ricardo sodre meta-skill meta-skill agent skills research methodology validation reproducibility meta-skill structural validation tests that can fail deposit prepared, not performed" style="--stage:#8B2E4A;--stage-soft:#F8E8ED;--stage-ink:#6d2138">
+  data-search="ss-0000 scientific-agent-skill-development scientific agent skill development and validation protocol protocolo de desenvolvimento e validacao de skills cientificas meta-skill that lets an agent create, document, test and prepare a scientific skill for deposit. meta-skill que transforma um metodo de pesquisa em uma skill documentada, testada e citavel — ou recusa, e diz por que. leonardo fernandes nascimento, eric brasil, ricardo sodre meta-skill meta-skill agent skills research methodology validation reproducibility meta-skill structural validation tests that can fail deposit prepared, not performed" style="--stage:#8B2E4A;--stage-soft-src:#F8E8ED;--stage-ink-src:#6d2138;--stage-d:#f5adc0;--stage-soft-d:#291e1f">
   <div class="bar"></div>
   <div class="inner">
     <div class="top">
@@ -196,7 +201,7 @@
   data-type="infrastructure"
   data-disc="methodology digital-humanities sociology"
   data-paths="revisao-sistematica"
-  data-search="ss-0001 zotero-reference-management zotero reference management for research pipelines gestao de referencias zotero para pipelines de pesquisa read, search, export and create zotero references through the web api v3, under the principle that the api key defines the boundary of access. ler, buscar, exportar e criar referencias zotero pela web api v3, sob o principio de que a chave de api e o limite de acesso. leonardo fernandes nascimento, eric brasil, ricardo sodre research infrastructure infraestrutura e gestao zotero bibliographic data research pipelines api v3 web api v3 exports bibtex/csl respects the key&#x27;s scope" style="--stage:#0072B2;--stage-soft:#E6F1F8;--stage-ink:#0b4a70">
+  data-search="ss-0001 zotero-reference-management zotero reference management for research pipelines gestao de referencias zotero para pipelines de pesquisa read, search, export and create zotero references through the web api v3, under the principle that the api key defines the boundary of access. ler, buscar, exportar e criar referencias zotero pela web api v3, sob o principio de que a chave de api e o limite de acesso. leonardo fernandes nascimento, eric brasil, ricardo sodre research infrastructure infraestrutura e gestao zotero bibliographic data research pipelines api v3 web api v3 exports bibtex/csl respects the key&#x27;s scope" style="--stage:#0072B2;--stage-soft-src:#E6F1F8;--stage-ink-src:#0b4a70;--stage-d:#8fd0ec;--stage-soft-d:#102a31">
   <div class="bar"></div>
   <div class="inner">
     <div class="top">
@@ -218,7 +223,7 @@
   data-type="infrastructure"
   data-disc="public-finance digital-humanities methodology"
   data-paths=""
-  data-search="ss-0010 dou-federal-gazette dou and federal covenants for research pipelines dou e convenios federais para pesquisa collect official gazette publications and federal covenants through the state&#x27;s own machine-readable routes, with pagination that stops at an empty answer and a filter that is verified before any batch. coletar publicacoes do diario oficial e convenios federais pelas rotas que o estado publica para acesso por maquina, com paginacao que para na resposta vazia e filtro verificado antes de qualquer lote. leonardo fernandes nascimento, eric brasil, ricardo sodre research infrastructure infraestrutura e gestao dou diario oficial convenios dados abertos lai official routes verified filter no circumvention" style="--stage:#8C6D00;--stage-soft:#F7F0DC;--stage-ink:#5d4700">
+  data-search="ss-0010 dou-federal-gazette dou and federal covenants for research pipelines dou e convenios federais para pesquisa collect official gazette publications and federal covenants through the state&#x27;s own machine-readable routes, with pagination that stops at an empty answer and a filter that is verified before any batch. coletar publicacoes do diario oficial e convenios federais pelas rotas que o estado publica para acesso por maquina, com paginacao que para na resposta vazia e filtro verificado antes de qualquer lote. leonardo fernandes nascimento, eric brasil, ricardo sodre research infrastructure infraestrutura e gestao dou diario oficial convenios dados abertos lai official routes verified filter no circumvention" style="--stage:#8C6D00;--stage-soft-src:#F7F0DC;--stage-ink-src:#5d4700;--stage-d:#e8ca8a;--stage-soft-d:#2a2911">
   <div class="bar"></div>
   <div class="inner">
     <div class="top">
@@ -240,7 +245,7 @@
   data-type="infrastructure"
   data-disc="public-finance methodology"
   data-paths=""
-  data-search="ss-0011 brazilian-fiscal-data brazilian fiscal data (siconfi) for research pipelines dados fiscais publicos brasileiros (siconfi) query state and municipal fiscal accounts by ibge code, normalise field spellings across demonstratives and aggregate by account prefix so every total can be re-checked. consultar contas fiscais de estados e municipios pelo codigo ibge, normalizar os campos entre demonstrativos e agregar por prefixo de conta para que todo total possa ser reconferido. leonardo fernandes nascimento, eric brasil, ricardo sodre research infrastructure infraestrutura e gestao siconfi financas publicas rreo rgf orcamento siconfi by ibge code prefix aggregation no credential needed" style="--stage:#7B52AB;--stage-soft:#F0EAF7;--stage-ink:#4e3374">
+  data-search="ss-0011 brazilian-fiscal-data brazilian fiscal data (siconfi) for research pipelines dados fiscais publicos brasileiros (siconfi) query state and municipal fiscal accounts by ibge code, normalise field spellings across demonstratives and aggregate by account prefix so every total can be re-checked. consultar contas fiscais de estados e municipios pelo codigo ibge, normalizar os campos entre demonstrativos e agregar por prefixo de conta para que todo total possa ser reconferido. leonardo fernandes nascimento, eric brasil, ricardo sodre research infrastructure infraestrutura e gestao siconfi financas publicas rreo rgf orcamento siconfi by ibge code prefix aggregation no credential needed" style="--stage:#7B52AB;--stage-soft-src:#F0EAF7;--stage-ink-src:#4e3374;--stage-d:#c9aef0;--stage-soft-d:#272430">
   <div class="bar"></div>
   <div class="inner">
     <div class="top">
@@ -262,7 +267,7 @@
   data-type="infrastructure"
   data-disc="digital-humanities methodology"
   data-paths="publicar-skill"
-  data-search="ss-0012 hugo-site-maintenance hugo site maintenance for research websites manutencao de sites hugo para pesquisa keep a hugo site correct while it is edited: inspect before creating, compare the published site with the clone, audit front matter and broken links, and read the deploy run instead of rewriting the build. manter um site hugo correto durante a edicao: inspecionar antes de criar, comparar o publicado com o clone, auditar front matter e links quebrados, e ler o run do deploy em vez de reescrever o build. leonardo fernandes nascimento, eric brasil, ricardo sodre research infrastructure infraestrutura e gestao hugo site estatico github pages publicacao live vs clone check front matter audit deploy diagnosis" style="--stage:#8B2E4A;--stage-soft:#F8E8ED;--stage-ink:#6d2138">
+  data-search="ss-0012 hugo-site-maintenance hugo site maintenance for research websites manutencao de sites hugo para pesquisa keep a hugo site correct while it is edited: inspect before creating, compare the published site with the clone, audit front matter and broken links, and read the deploy run instead of rewriting the build. manter um site hugo correto durante a edicao: inspecionar antes de criar, comparar o publicado com o clone, auditar front matter e links quebrados, e ler o run do deploy em vez de reescrever o build. leonardo fernandes nascimento, eric brasil, ricardo sodre research infrastructure infraestrutura e gestao hugo site estatico github pages publicacao live vs clone check front matter audit deploy diagnosis" style="--stage:#8B2E4A;--stage-soft-src:#F8E8ED;--stage-ink-src:#6d2138;--stage-d:#f5adc0;--stage-soft-d:#291e1f">
   <div class="bar"></div>
   <div class="inner">
     <div class="top">
@@ -284,7 +289,7 @@
   data-type="infrastructure"
   data-disc="methodology education digital-humanities"
   data-paths="publicar-skill"
-  data-search="ss-0013 lattes-cv-editing lattes cv editing for academic records edicao de curriculo lattes prepare and check items before typing them into a lattes cv: required fields per type, duplicate detection by normalised title and year, and the rule that a preprint is not a published article. preparar e conferir itens antes de digita-los no lattes: campos obrigatorios por tipo, deteccao de duplicata por titulo normalizado e ano, e a regra de que preprint nao e artigo publicado. leonardo fernandes nascimento, eric brasil, ricardo sodre research infrastructure infraestrutura e gestao lattes curriculo registro academico metadados duplicate by title and year preprint = article approval gate" style="--stage:#8B2E4A;--stage-soft:#F8E8ED;--stage-ink:#6d2138">
+  data-search="ss-0013 lattes-cv-editing lattes cv editing for academic records edicao de curriculo lattes prepare and check items before typing them into a lattes cv: required fields per type, duplicate detection by normalised title and year, and the rule that a preprint is not a published article. preparar e conferir itens antes de digita-los no lattes: campos obrigatorios por tipo, deteccao de duplicata por titulo normalizado e ano, e a regra de que preprint nao e artigo publicado. leonardo fernandes nascimento, eric brasil, ricardo sodre research infrastructure infraestrutura e gestao lattes curriculo registro academico metadados duplicate by title and year preprint = article approval gate" style="--stage:#8B2E4A;--stage-soft-src:#F8E8ED;--stage-ink-src:#6d2138;--stage-d:#f5adc0;--stage-soft-d:#291e1f">
   <div class="bar"></div>
   <div class="inner">
     <div class="top">
@@ -306,7 +311,7 @@
   data-type="infrastructure"
   data-disc="methodology"
   data-paths=""
-  data-search="ss-0014 research-project-repository-organization research repository setup configuracao de repositorios de pesquisa plan or review a research repository by checking project scope, materials, provenance, data-handling boundaries, and version-control state without imposing a universal directory structure. planejar ou revisar um repositorio de pesquisa examinando escopo, materiais, proveniencia, limites de tratamento de dados e estado do controle de versao, sem impor uma estrutura universal. eric brasil research infrastructure infraestrutura e gestao research repository project organization provenance reproducibility project-specific structure provenance and source inventory non-destructive scaffold" style="--stage:#0072B2;--stage-soft:#E6F1F8;--stage-ink:#0b4a70">
+  data-search="ss-0014 research-project-repository-organization research repository setup configuracao de repositorios de pesquisa plan or review a research repository by checking project scope, materials, provenance, data-handling boundaries, and version-control state without imposing a universal directory structure. planejar ou revisar um repositorio de pesquisa examinando escopo, materiais, proveniencia, limites de tratamento de dados e estado do controle de versao, sem impor uma estrutura universal. eric brasil research infrastructure infraestrutura e gestao research repository project organization provenance reproducibility project-specific structure provenance and source inventory non-destructive scaffold" style="--stage:#0072B2;--stage-soft-src:#E6F1F8;--stage-ink-src:#0b4a70;--stage-d:#8fd0ec;--stage-soft-d:#102a31">
   <div class="bar"></div>
   <div class="inner">
     <div class="top">
@@ -328,7 +333,7 @@
   data-type="methodological"
   data-disc="education methodology digital-humanities"
   data-paths=""
-  data-search="ss-0015 sigaa-academic-operations sigaa academic operations operacoes academicas no sigaa prepare and safely execute teaching and research operations in sigaa-like academic portals with explicit approval gates, side-effect disclosure and post-action verification. preparar e executar com seguranca operacoes de ensino e pesquisa em portais academicos da familia sigaa, com aprovacao explicita, divulgacao de efeitos colaterais e verificacao posterior. eric brasil, leonardo fernandes nascimento methodological metodologica sigaa academic portal teaching operations research administration pibic pibiti human approval gate side-effect disclosure post-action read-back" style="--stage:#0072B2;--stage-soft:#E6F1F8;--stage-ink:#0b4a70">
+  data-search="ss-0015 sigaa-academic-operations sigaa academic operations operacoes academicas no sigaa prepare and safely execute teaching and research operations in sigaa-like academic portals with explicit approval gates, side-effect disclosure and post-action verification. preparar e executar com seguranca operacoes de ensino e pesquisa em portais academicos da familia sigaa, com aprovacao explicita, divulgacao de efeitos colaterais e verificacao posterior. eric brasil, leonardo fernandes nascimento methodological metodologica sigaa academic portal teaching operations research administration pibic pibiti human approval gate side-effect disclosure post-action read-back" style="--stage:#0072B2;--stage-soft-src:#E6F1F8;--stage-ink-src:#0b4a70;--stage-d:#8fd0ec;--stage-soft-d:#102a31">
   <div class="bar"></div>
   <div class="inner">
     <div class="top">
@@ -350,7 +355,7 @@
   data-type="methodological"
   data-disc="methodology public-health education"
   data-paths="revisao-sistematica"
-  data-search="ss-0002 systematic-literature-review systematic literature review methodological metodologica" style="--stage:#0891B2;--stage-soft:#E3F4F8;--stage-ink:#075f75">
+  data-search="ss-0002 systematic-literature-review systematic literature review methodological metodologica" style="--stage:#0891B2;--stage-soft-src:#E3F4F8;--stage-ink-src:#075f75;--stage-d:#86d8ea;--stage-soft-d:#122f31">
   <div class="bar"></div>
   <div class="inner">
     <div class="top">
@@ -372,7 +377,7 @@
   data-type="methodological"
   data-disc="digital-humanities methodology"
   data-paths="revisao-sistematica corpus-ao-argumento"
-  data-search="ss-0003 scientific-corpus-exploration scientific corpus exploration methodological metodologica" style="--stage:#8C6D00;--stage-soft:#F7F0DC;--stage-ink:#5d4700">
+  data-search="ss-0003 scientific-corpus-exploration scientific corpus exploration methodological metodologica" style="--stage:#8C6D00;--stage-soft-src:#F7F0DC;--stage-ink-src:#5d4700;--stage-d:#e8ca8a;--stage-soft-d:#2a2911">
   <div class="bar"></div>
   <div class="inner">
     <div class="top">
@@ -394,7 +399,7 @@
   data-type="methodological"
   data-disc="sociology methodology"
   data-paths=""
-  data-search="ss-0004 synthetic-focus-groups synthetic focus groups methodological metodologica" style="--stage:#CC79A7;--stage-soft:#FAEBF3;--stage-ink:#8a3d68">
+  data-search="ss-0004 synthetic-focus-groups synthetic focus groups methodological metodologica" style="--stage:#CC79A7;--stage-soft-src:#FAEBF3;--stage-ink-src:#8a3d68;--stage-d:#f2aed0;--stage-soft-d:#352b2f">
   <div class="bar"></div>
   <div class="inner">
     <div class="top">
@@ -416,7 +421,7 @@
   data-type="methodological"
   data-disc="digital-humanities sociology"
   data-paths="corpus-ao-argumento"
-  data-search="ss-0005 multimodal-content-analysis multimodal content analysis methodological metodologica" style="--stage:#D55E00;--stage-soft:#FBEDE4;--stage-ink:#8c3d00">
+  data-search="ss-0005 multimodal-content-analysis multimodal content analysis methodological metodologica" style="--stage:#D55E00;--stage-soft-src:#FBEDE4;--stage-ink-src:#8c3d00;--stage-d:#f5b189;--stage-soft-d:#372611">
   <div class="bar"></div>
   <div class="inner">
     <div class="top">
@@ -438,7 +443,7 @@
   data-type="methodological"
   data-disc="sociology education"
   data-paths="corpus-ao-argumento"
-  data-search="ss-0006 qualitative-content-coding qualitative content coding methodological metodologica" style="--stage:#7B52AB;--stage-soft:#F0EAF7;--stage-ink:#4e3374">
+  data-search="ss-0006 qualitative-content-coding qualitative content coding methodological metodologica" style="--stage:#7B52AB;--stage-soft-src:#F0EAF7;--stage-ink-src:#4e3374;--stage-d:#c9aef0;--stage-soft-d:#272430">
   <div class="bar"></div>
   <div class="inner">
     <div class="top">
@@ -460,7 +465,7 @@
   data-type="methodological"
   data-disc="sociology digital-humanities"
   data-paths="dados-digitais"
-  data-search="ss-0007 social-network-analysis social network analysis methodological metodologica" style="--stage:#7B52AB;--stage-soft:#F0EAF7;--stage-ink:#4e3374">
+  data-search="ss-0007 social-network-analysis social network analysis methodological metodologica" style="--stage:#7B52AB;--stage-soft-src:#F0EAF7;--stage-ink-src:#4e3374;--stage-d:#c9aef0;--stage-soft-d:#272430">
   <div class="bar"></div>
   <div class="inner">
     <div class="top">
@@ -482,7 +487,7 @@
   data-type="methodological"
   data-disc="digital-humanities sociology"
   data-paths="dados-digitais"
-  data-search="ss-0008 digital-ethnography digital ethnography methodological metodologica" style="--stage:#8C6D00;--stage-soft:#F7F0DC;--stage-ink:#5d4700">
+  data-search="ss-0008 digital-ethnography digital ethnography methodological metodologica" style="--stage:#8C6D00;--stage-soft-src:#F7F0DC;--stage-ink-src:#5d4700;--stage-d:#e8ca8a;--stage-soft-d:#2a2911">
   <div class="bar"></div>
   <div class="inner">
     <div class="top">
@@ -504,7 +509,7 @@
   data-type="methodological"
   data-disc="digital-humanities sociology public-health"
   data-paths="dados-digitais"
-  data-search="ss-0009 misinformation-analysis misinformation analysis methodological metodologica" style="--stage:#B03030;--stage-soft:#F8E9E9;--stage-ink:#7a2020">
+  data-search="ss-0009 misinformation-analysis misinformation analysis methodological metodologica" style="--stage:#B03030;--stage-soft-src:#F8E9E9;--stage-ink-src:#7a2020;--stage-d:#f3a9a9;--stage-soft-d:#301e1a">
   <div class="bar"></div>
   <div class="inner">
     <div class="top">
@@ -541,7 +546,7 @@
   data-type="methodological"
   data-disc="methodology public-health education"
   data-paths="revisao-sistematica"
-  data-search="ss-0002 systematic-literature-review systematic literature review methodological metodologica" style="--stage:#0891B2;--stage-soft:#E3F4F8;--stage-ink:#075f75">
+  data-search="ss-0002 systematic-literature-review systematic literature review methodological metodologica" style="--stage:#0891B2;--stage-soft-src:#E3F4F8;--stage-ink-src:#075f75;--stage-d:#86d8ea;--stage-soft-d:#122f31">
   <div class="bar"></div>
   <div class="inner">
     <div class="top">
@@ -563,7 +568,7 @@
   data-type="methodological"
   data-disc="digital-humanities methodology"
   data-paths="revisao-sistematica corpus-ao-argumento"
-  data-search="ss-0003 scientific-corpus-exploration scientific corpus exploration methodological metodologica" style="--stage:#8C6D00;--stage-soft:#F7F0DC;--stage-ink:#5d4700">
+  data-search="ss-0003 scientific-corpus-exploration scientific corpus exploration methodological metodologica" style="--stage:#8C6D00;--stage-soft-src:#F7F0DC;--stage-ink-src:#5d4700;--stage-d:#e8ca8a;--stage-soft-d:#2a2911">
   <div class="bar"></div>
   <div class="inner">
     <div class="top">
@@ -585,7 +590,7 @@
   data-type="methodological"
   data-disc="sociology methodology"
   data-paths=""
-  data-search="ss-0004 synthetic-focus-groups synthetic focus groups methodological metodologica" style="--stage:#CC79A7;--stage-soft:#FAEBF3;--stage-ink:#8a3d68">
+  data-search="ss-0004 synthetic-focus-groups synthetic focus groups methodological metodologica" style="--stage:#CC79A7;--stage-soft-src:#FAEBF3;--stage-ink-src:#8a3d68;--stage-d:#f2aed0;--stage-soft-d:#352b2f">
   <div class="bar"></div>
   <div class="inner">
     <div class="top">
@@ -607,7 +612,7 @@
   data-type="methodological"
   data-disc="digital-humanities sociology"
   data-paths="corpus-ao-argumento"
-  data-search="ss-0005 multimodal-content-analysis multimodal content analysis methodological metodologica" style="--stage:#D55E00;--stage-soft:#FBEDE4;--stage-ink:#8c3d00">
+  data-search="ss-0005 multimodal-content-analysis multimodal content analysis methodological metodologica" style="--stage:#D55E00;--stage-soft-src:#FBEDE4;--stage-ink-src:#8c3d00;--stage-d:#f5b189;--stage-soft-d:#372611">
   <div class="bar"></div>
   <div class="inner">
     <div class="top">
@@ -629,7 +634,7 @@
   data-type="methodological"
   data-disc="sociology education"
   data-paths="corpus-ao-argumento"
-  data-search="ss-0006 qualitative-content-coding qualitative content coding methodological metodologica" style="--stage:#7B52AB;--stage-soft:#F0EAF7;--stage-ink:#4e3374">
+  data-search="ss-0006 qualitative-content-coding qualitative content coding methodological metodologica" style="--stage:#7B52AB;--stage-soft-src:#F0EAF7;--stage-ink-src:#4e3374;--stage-d:#c9aef0;--stage-soft-d:#272430">
   <div class="bar"></div>
   <div class="inner">
     <div class="top">
@@ -651,7 +656,7 @@
   data-type="methodological"
   data-disc="sociology digital-humanities"
   data-paths="dados-digitais"
-  data-search="ss-0007 social-network-analysis social network analysis methodological metodologica" style="--stage:#7B52AB;--stage-soft:#F0EAF7;--stage-ink:#4e3374">
+  data-search="ss-0007 social-network-analysis social network analysis methodological metodologica" style="--stage:#7B52AB;--stage-soft-src:#F0EAF7;--stage-ink-src:#4e3374;--stage-d:#c9aef0;--stage-soft-d:#272430">
   <div class="bar"></div>
   <div class="inner">
     <div class="top">
@@ -673,7 +678,7 @@
   data-type="methodological"
   data-disc="digital-humanities sociology"
   data-paths="dados-digitais"
-  data-search="ss-0008 digital-ethnography digital ethnography methodological metodologica" style="--stage:#8C6D00;--stage-soft:#F7F0DC;--stage-ink:#5d4700">
+  data-search="ss-0008 digital-ethnography digital ethnography methodological metodologica" style="--stage:#8C6D00;--stage-soft-src:#F7F0DC;--stage-ink-src:#5d4700;--stage-d:#e8ca8a;--stage-soft-d:#2a2911">
   <div class="bar"></div>
   <div class="inner">
     <div class="top">
@@ -695,7 +700,7 @@
   data-type="methodological"
   data-disc="digital-humanities sociology public-health"
   data-paths="dados-digitais"
-  data-search="ss-0009 misinformation-analysis misinformation analysis methodological metodologica" style="--stage:#B03030;--stage-soft:#F8E9E9;--stage-ink:#7a2020">
+  data-search="ss-0009 misinformation-analysis misinformation analysis methodological metodologica" style="--stage:#B03030;--stage-soft-src:#F8E9E9;--stage-ink-src:#7a2020;--stage-d:#f3a9a9;--stage-soft-d:#301e1a">
   <div class="bar"></div>
   <div class="inner">
     <div class="top">
@@ -728,5 +733,5 @@
   <span>Original code and documentation: MIT · no tracking, no cookies</span>
   <span>Icons: Zotero (trademark of the Corporation for Digital Scholarship) and Hermes Agent (Nous Research), used only to indicate integration.</span>
 </div></footer>
-<script src="../assets/app.js?v=82985ec2c6"></script>
+<script src="../assets/app.js?v=a76d78cccf"></script>
 </body></html>
