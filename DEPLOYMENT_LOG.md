@@ -1091,6 +1091,37 @@ nosso bloco de nome tem duas linhas (nome + LABHDUFBA · UFBA).
 
 ---
 
+## Entry 038 — 2026-12-03 — Lockup simétrico: robô como espelho do selo
+
+**Status:** done (em produção, commit `081f2ae`)
+
+A Entry 037 pôs o robô ao lado do nome. Faltava a simetria: Leo pediu o mesmo tamanho, a mesma
+distância e o mesmo eixo do selo do LABHD. Esta entrada substitui o desenho da 037.
+
+**O que mudou.** O robô passou a fechar a marca como espelho do selo: mesmo diâmetro (38 px no
+desktop, 32 a 900, 30 a 430, 28 a 375, 24 a 320), mesmo vão até o nome e mesmo centro vertical —
+delta de 0 px medido em 1440, 1024, 900, 768, 560, 430, 414, 393, 390, 375, 360, 344, 320, 300 e
+280 px.
+
+**O erro de método, registrado porque vai voltar.** A primeira tentativa igualava as caixas: 38 px
+para os dois. Não funcionou porque o SVG carregava ~13% de respiro interno por lado — 5 px
+invisíveis a 38 px. O selo é um disco cheio que ocupa a caixa inteira; o desenho do robô, não. A
+solução foi recortar o `viewBox` para `2.45 1.5 43.1 43.1` (a tinta vai de 5,4 a 42,6 em x e de
+1,5 a 44,6 em y, já contando o traço) e subir o traço de 3,1 para 3,6 para compensar a massa cheia
+do selo. Mesma caixa, mesma tinta.
+
+**A segunda lição: parar de perseguir pixels.** Cada largura entre 344 e 400 px quebrava o
+cabeçalho por 1 a 5 px, e consertar uma quebrava a vizinha. A saída não foi mais um degrau de
+media query, foi estrutural: abaixo de 560 px o cabeçalho fica em `flex-wrap:nowrap` e quem cede é
+o nome, com reticências. O robô e os três controles nunca são cortados, e o cabeçalho nunca vai
+para duas linhas. Em 344 px e 280 px o título abrevia — larguras que praticamente não ocorrem.
+
+**Verificado em produção:** selo e robô com 38/38 px a 1440, 30/30 a 390, 24/24 a 320; delta
+vertical 0; cabeçalho em 73 px no desktop e 61 px no móvel; sem truncamento em 390 e 320; sem
+overflow horizontal.
+
+---
+
 ## Next steps (ordered)
 
 1. ~~Operator authorises repository creation (private first)~~ — done, private repository exists.
