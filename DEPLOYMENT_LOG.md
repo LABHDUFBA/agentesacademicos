@@ -1122,6 +1122,50 @@ overflow horizontal.
 
 ---
 
+## Entry 039 — 2026-12-03 — "Mande o link": o agente instala a skill
+
+**Status:** done (em produção, commit `4d0e3a0`)
+
+Leo corrigiu a premissa da Entry 038 anterior: o fluxo real não é "o agente lê o link e segue na
+conversa". É **mandar o link e o próprio agente instalar** — baixar os arquivos para a pasta de
+skills e passar a usar em toda sessão. A página "Como usar" abria com três passos técnicos de
+`git clone` e cópia manual; foi reescrita em torno do gesto que as pessoas de fato fazem.
+
+**Dois links, porque a diferença é real.** Cada ficha passou a mostrar dois endereços:
+
+- **pasta** (`tree/main/<skill>`) — completo: `SKILL.md`, `scripts/`, `references/`,
+  `requirements.txt`, `examples/`. Verificado na API do GitHub, não inferido.
+- **SKILL.md** (`raw/main/<skill>/SKILL.md`) — só o texto das instruções; não leva os scripts, e as
+  partes que dependem deles ficam de fora.
+
+Mandar só a URL crua do `SKILL.md` é o erro fácil de cometer: o agente lê o método, mas não executa
+o que depende de código. O rótulo de cada linha ("completo, com scripts" / "só as instruções") vem
+antes da decisão, não depois.
+
+**O que a página passou a dizer.** Três parágrafos: o que o link da pasta traz; o que o link do
+`SKILL.md` não traz; e o caso do agente sem permissão de escrita, em que a leitura vale só para
+aquela sessão. Fecha pedindo duas confirmações — onde os arquivos foram gravados e um resumo de três
+linhas do que a skill manda fazer —, porque instalação sem confirmação é indistinguível de leitura
+superficial.
+
+**Achados de passagem.**
+
+1. **57 apontamentos para o nome antigo do repositório** — 42 em `repository` e caminhos do registry,
+   15 em `cd scholarskills/` nos blocos de instalação das 16 fichas. O GitHub redireciona, então nada
+   quebrou visivelmente; mas `/raw/` num repo renomeado é frágil. O link cru agora deriva de
+   `hub.repo_url`, não do campo por skill.
+2. **O botão de copiar falhava em silêncio** quando o navegador nega acesso ao clipboard: o texto era
+   selecionado, mas o rótulo não mudava, porque `data-fail` não existia e o fallback reescrevia o
+   mesmo texto. Agora avisa "Texto selecionado — use Ctrl+C", e o valor copiado vem de
+   `data-copy-text`, não do que está na tela — as URLs quebram nas barras com `<wbr>` sem corromper
+   o endereço copiado.
+
+**Verificado em produção:** bloco presente na ficha com os dois links corretos e os dois rótulos;
+página abre em "O caminho curto"; CI verde no commit `4d0e3a0`; 12 testes passando; sem overflow em
+1200, 900, 560 e 390 px.
+
+---
+
 ## Next steps (ordered)
 
 1. ~~Operator authorises repository creation (private first)~~ — done, private repository exists.
