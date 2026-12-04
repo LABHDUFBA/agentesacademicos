@@ -1341,6 +1341,12 @@ summary:focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
 .agent-head strong{font-family:var(--font-head);font-size:1rem;color:var(--ink);font-weight:600}
 .agent-meta{font-family:var(--mono);font-size:0.6875rem;letter-spacing:.04em;color:var(--muted)}
 .agent-list p{margin:0;font-size:0.9375rem;line-height:1.55;color:var(--muted)}
+.agent-ico{width:24px;height:24px;padding:3px;box-sizing:border-box;border:1px solid var(--line);border-radius:6px;
+  background:var(--surface);object-fit:contain;flex:none;margin-right:2px}
+.agent-head strong a{color:var(--brand-ink);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--brand) 35%,transparent)}
+.agent-head strong a:hover,.agent-head strong a:focus-visible{border-bottom-color:var(--brand)}
+.agent-head strong a::after{content:"↗";font-size:0.72em;margin-left:2px;color:var(--muted)}
+.agent-nota{margin:2px 0 14px;font-size:0.75rem;line-height:1.5;color:var(--muted)}
 .agent-list code{font-family:var(--mono);font-size:0.8125em;background:var(--bg-soft);
   border:1px solid var(--line);border-radius:4px;padding:1px 4px;color:var(--ink)}
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 22px;max-width:86ch}
@@ -2996,9 +3002,13 @@ def build(out: Path) -> dict:
     (out / "assets" / "app.js").write_text(js(), encoding="utf-8")
     img = out / "assets" / "img"
     img.mkdir(parents=True, exist_ok=True)
-    for f in ASSETS.glob("*"):
+    # copia também subpastas (ex.: assets/img/agents/), preservando a estrutura
+    for f in sorted(ASSETS.rglob("*")):
         if f.is_file():
-            shutil.copy(f, img / f.name)
+            rel_asset = f.relative_to(ASSETS)
+            destino = img / rel_asset
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(f, destino)
     fonts_src = ROOT / "assets" / "fonts"
     if fonts_src.exists():
         fonts_out = out / "assets" / "fonts"

@@ -1235,6 +1235,11 @@ agora a formulação da COPE; e o card "Local" avisa que rodar na máquina não 
 **Decisão de arquitetura.** O `reference-map.json` é gerado, não mantido à mão. Um mapa paralelo desatualiza
 no primeiro parágrafo reescrito — e passa a mentir com aparência de rigor.
 
+**Fichas de agentes.** A lista "Agentes que existem hoje" ganhou link para a página oficial de cada projeto
+(hermes-agent.nousresearch.com, openclaw.ai, claude.com, developers.openai.com/codex, geminicli.com) e o
+ícone oficial de cada um, normalizado a 64 px e exibido em moldura de 24 px. `assets/img/agents/` é
+copiado pelo build — o `rglob` passou a preservar subpastas, que antes eram ignoradas.
+
 **Pendente.** O glossário ainda não tem fonte canônica por verbete (exige componente expansível, não um item
 de lista). Cline, Aider, Continue, Goose e OpenHands aparecem nomeados como não verificados na página de
 escolha.

@@ -836,31 +836,33 @@ páginas oficiais de cada projeto em <strong>4 de dezembro de 2026</strong>.</p>
 
 <ul class="agent-list">
   <li>
-    <p class="agent-head"><strong>Hermes Agent</strong><span class="agent-meta">MIT · terminal e chats</span></p>
+    <p class="agent-head"><img class="agent-ico" src="{rel}assets/img/agents/hermes.png" alt="" width="24" height="24" decoding="async"><strong><a href="https://hermes-agent.nousresearch.com/" rel="noopener">Hermes Agent</a></strong><span class="agent-meta">MIT · terminal e chats</span></p>
     <p>Da Nous Research. Roda no terminal e vive em Telegram, Discord e Slack. Tem sistema próprio de
     skills — pastas com <code>SKILL.md</code> — e também lê <code>AGENTS.md</code>.</p>
   </li>
   <li>
-    <p class="agent-head"><strong>OpenClaw</strong><span class="agent-meta">MIT · chats e máquina própria</span></p>
+    <p class="agent-head"><img class="agent-ico" src="{rel}assets/img/agents/openclaw.svg" alt="" width="24" height="24" decoding="async"><strong><a href="https://openclaw.ai/" rel="noopener">OpenClaw</a></strong><span class="agent-meta">MIT · chats e máquina própria</span></p>
     <p>Assistente aberto que roda no seu computador e aparece nas suas conversas. Estende-se por tools,
     skills e plugins.</p>
   </li>
   <li>
-    <p class="agent-head"><strong>Claude Code</strong><span class="agent-meta">Comercial · terminal e IDE</span></p>
+    <p class="agent-head"><img class="agent-ico" src="{rel}assets/img/agents/claude-code.png" alt="" width="24" height="24" decoding="async"><strong><a href="https://claude.com/product/claude-code" rel="noopener">Claude Code</a></strong><span class="agent-meta">Comercial · terminal e IDE</span></p>
     <p>Da Anthropic. Usa o mesmo formato de skills em pasta com <code>SKILL.md</code> que este site adota —
     é contra ele que a compatibilidade costuma ser medida.</p>
   </li>
   <li>
-    <p class="agent-head"><strong>Codex CLI</strong><span class="agent-meta">Apache-2.0 · terminal</span></p>
+    <p class="agent-head"><img class="agent-ico" src="{rel}assets/img/agents/codex.png" alt="" width="24" height="24" decoding="async"><strong><a href="https://developers.openai.com/codex/" rel="noopener">Codex CLI</a></strong><span class="agent-meta">Apache-2.0 · terminal</span></p>
     <p>Da OpenAI. As instruções do projeto entram por <code>AGENTS.md</code>: a skill vira texto dessas
     instruções e os scripts ficam de fora [[cite:openai-codex-agents-md|documentação]].</p>
   </li>
   <li>
-    <p class="agent-head"><strong>Gemini CLI</strong><span class="agent-meta">Apache-2.0 · terminal</span></p>
+    <p class="agent-head"><img class="agent-ico" src="{rel}assets/img/agents/gemini-cli.png" alt="" width="24" height="24" decoding="async"><strong><a href="https://geminicli.com/" rel="noopener">Gemini CLI</a></strong><span class="agent-meta">Apache-2.0 · terminal</span></p>
     <p>Do Google. Contexto persistente por <code>GEMINI.md</code>, além de comandos próprios
     reutilizáveis [[cite:google-gemini-cli-gemini-md|documentação]].</p>
   </li>
 </ul>
+
+<p class="agent-nota">Clique no nome para abrir o site oficial do projeto. Os ícones são os arquivos oficiais de cada um, reproduzidos apenas para identificação.</p>
 
 <p>Cline, Aider, Continue, Goose e OpenHands são outros harnesses abertos; não entraram nesta lista porque
 ainda não conferimos a documentação de cada um para esta data.</p>
@@ -948,31 +950,33 @@ project's official pages on <strong>4 December 2026</strong>.</p>
 
 <ul class="agent-list">
   <li>
-    <p class="agent-head"><strong>Hermes Agent</strong><span class="agent-meta">MIT · terminal and chats</span></p>
+    <p class="agent-head"><img class="agent-ico" src="{rel}assets/img/agents/hermes.png" alt="" width="24" height="24" decoding="async"><strong><a href="https://hermes-agent.nousresearch.com/" rel="noopener">Hermes Agent</a></strong><span class="agent-meta">MIT · terminal and chats</span></p>
     <p>From Nous Research. Runs in the terminal and lives on Telegram, Discord and Slack. It has its own
     skill system — folders with <code>SKILL.md</code> — and also reads <code>AGENTS.md</code>.</p>
   </li>
   <li>
-    <p class="agent-head"><strong>OpenClaw</strong><span class="agent-meta">MIT · chats and own machine</span></p>
+    <p class="agent-head"><img class="agent-ico" src="{rel}assets/img/agents/openclaw.svg" alt="" width="24" height="24" decoding="async"><strong><a href="https://openclaw.ai/" rel="noopener">OpenClaw</a></strong><span class="agent-meta">MIT · chats and own machine</span></p>
     <p>An open assistant that runs on your computer and shows up in your conversations. Extended through
     tools, skills and plugins.</p>
   </li>
   <li>
-    <p class="agent-head"><strong>Claude Code</strong><span class="agent-meta">Commercial · terminal and IDE</span></p>
+    <p class="agent-head"><img class="agent-ico" src="{rel}assets/img/agents/claude-code.png" alt="" width="24" height="24" decoding="async"><strong><a href="https://claude.com/product/claude-code" rel="noopener">Claude Code</a></strong><span class="agent-meta">Commercial · terminal and IDE</span></p>
     <p>From Anthropic. Uses the same folder-based skill format with <code>SKILL.md</code> this site follows —
     it is usually the reference against which compatibility is measured.</p>
   </li>
   <li>
-    <p class="agent-head"><strong>Codex CLI</strong><span class="agent-meta">Apache-2.0 · terminal</span></p>
+    <p class="agent-head"><img class="agent-ico" src="{rel}assets/img/agents/codex.png" alt="" width="24" height="24" decoding="async"><strong><a href="https://developers.openai.com/codex/" rel="noopener">Codex CLI</a></strong><span class="agent-meta">Apache-2.0 · terminal</span></p>
     <p>From OpenAI. Project instructions enter through <code>AGENTS.md</code>: the skill becomes text inside
     those instructions, and the scripts stay out [[cite:openai-codex-agents-md|documentation]].</p>
   </li>
   <li>
-    <p class="agent-head"><strong>Gemini CLI</strong><span class="agent-meta">Apache-2.0 · terminal</span></p>
+    <p class="agent-head"><img class="agent-ico" src="{rel}assets/img/agents/gemini-cli.png" alt="" width="24" height="24" decoding="async"><strong><a href="https://geminicli.com/" rel="noopener">Gemini CLI</a></strong><span class="agent-meta">Apache-2.0 · terminal</span></p>
     <p>From Google. Persistent context through <code>GEMINI.md</code>, plus reusable custom
     commands [[cite:google-gemini-cli-gemini-md|documentation]].</p>
   </li>
 </ul>
+
+<p class="agent-nota">Click a name to open the project’s official site. The icons are each project’s own official asset, reproduced for identification only.</p>
 
 <p>Cline, Aider, Continue, Goose and OpenHands are other open harnesses; they are not listed here because we
 have not yet checked each one's documentation for this date.</p>
