@@ -727,7 +727,7 @@ html[data-theme=dark] .theme-toggle .i-moon{display:none}
   html:not([data-theme=light]) .theme-toggle .i-sun{display:block}
   html:not([data-theme=light]) .theme-toggle .i-moon{display:none}
 }
-.hero{padding:54px 0 30px;border-bottom:1px solid var(--line);
+.hero{padding:62px 0 30px;border-bottom:1px solid var(--line);
   background:radial-gradient(90% 70% at 88% -10%,color-mix(in srgb,var(--brand-line) 55%,transparent),transparent 58%),
     var(--bg)}
 .hero .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:0.75rem;
@@ -2061,7 +2061,6 @@ def render_index(reg: dict, lang: str) -> str:
     out += f"""<section class="hero"><div class="wrap">
   <div class="hero-grid">
     <div class="hero-copy">
-      <p class="initiative">{esc(t(lang, 'hero_initiative'))}</p>
       <h1>{esc(site_name(hub, lang))}</h1>
       <p class="hero-sub">{esc(hub.get('tagline_pt' if lang == 'pt' else 'tagline', ''))}</p>
       <p class="lede">{esc(hub.get('description_pt' if lang == 'pt' else 'description', ''))}</p>
