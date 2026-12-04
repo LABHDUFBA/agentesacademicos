@@ -2364,8 +2364,9 @@ def render_bibliografia(hub: dict, lang: str) -> str:
                       f'<ol class="biblio-lista">{"".join(itens)}</ol></section>')
 
     if lang == "pt":
-        intro = ('<p class="lede-strong">Toda afirmação substantiva deste percurso remete a uma fonte. '
-                 'As entradas abaixo estão no mesmo formato dos metadados que geram as citações no texto, '
+        intro = ('<p class="lede-strong">As definições e afirmações centrais deste percurso remetem a '
+                 'fontes identificadas. As entradas abaixo estão no mesmo formato dos metadados que geram '
+                 'as citações no texto, '
                  'e cada uma informa em quais páginas ela sustenta o quê.</p>'
                  '<p>As referências foram conferidas em <strong>4 de dezembro de 2026</strong>: os DOI na API '
                  'do Crossref, os preprints na API do arXiv, as demais páginas abertas no navegador. '
@@ -2377,8 +2378,9 @@ def render_bibliografia(hub: dict, lang: str) -> str:
         titulo = "Bibliografia"
         lede = "As fontes que sustentam as definições, tipologias, riscos e recomendações deste site."
     else:
-        intro = ('<p class="lede-strong">Every substantive claim in this path points to a source. '
-                 'The entries below come from the same metadata that generates the in-text citations, '
+        intro = ('<p class="lede-strong">The definitions and central claims in this path refer to '
+                 'identified sources. The entries below come from the same metadata that generates the '
+                 'in-text citations, '
                  'and each one states which pages it supports.</p>'
                  '<p>References were checked on <strong>4 December 2026</strong>: DOIs against the Crossref '
                  'API, preprints against the arXiv API, the remaining pages opened in a browser. '
