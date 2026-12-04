@@ -1362,7 +1362,8 @@ summary:focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
 .fontes-lista li::before{content:'·';position:absolute;left:-14px;color:var(--brand)}
 .fontes-lista li{margin:0 0 8px}
 .fontes-lista a{word-break:break-word}
-.fontes-nota{margin:12px 0 0;font-size:0.75rem;line-height:1.55;color:var(--muted)}
+.fontes-nota{margin:18px 0 0;font-size:0.75rem;line-height:1.55;color:var(--muted)}
+.biblio-conferencia{margin:22px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:0.72rem;line-height:1.55;color:var(--muted)}
 .biblio-grupo{margin:30px 0 0;max-width:86ch}
 .biblio-grupo .sec-h{margin-bottom:2px}
 .biblio-lista{list-style:none;margin:0;padding:0}
@@ -2367,32 +2368,28 @@ def render_bibliografia(hub: dict, lang: str) -> str:
                       f'<ol class="biblio-lista">{"".join(itens)}</ol></section>')
 
     if lang == "pt":
-        intro = ('<p class="lede-strong">As definições e afirmações centrais deste percurso remetem a '
-                 'fontes identificadas. As entradas abaixo estão no mesmo formato dos metadados que geram '
-                 'as citações no texto.</p>'
-                 '<p>As referências foram conferidas em <strong>4 de dezembro de 2026</strong>: os DOI na API '
-                 'do Crossref, os preprints na API do arXiv, as demais páginas abertas no navegador. '
-                 'Data de acesso registrada por item.</p>')
+        intro = ""
         nota = ('<p class="fontes-nota">O link sob cada entrada indica em que página a fonte é usada. '
-                'Documentação de fornecedor aparece separada de propósito e marcada como '
-                '<em>exemplifica</em>: ela explica o próprio sistema, mas não sustenta sozinha afirmação '
-                'geral sobre agentes.</p>')
+                'Documentação de fornecedor aparece marcada como <em>exemplifica</em>: ela explica o próprio '
+                'sistema, mas não sustenta sozinha afirmação geral sobre agentes.</p>')
         titulo = "Bibliografia"
         lede = "As fontes que sustentam as definições, tipologias, riscos e recomendações deste site."
     else:
-        intro = ('<p class="lede-strong">The definitions and central claims in this path refer to '
-                 'identified sources. The entries below come from the same metadata that generates the '
-                 'in-text citations, '
-                 '</p>'
-                 '<p>References were checked on <strong>4 December 2026</strong>: DOIs against the Crossref '
-                 'API, preprints against the arXiv API, the remaining pages opened in a browser. '
-                 'Access dates are recorded per item.</p>')
+        intro = ""
         nota = ('<p class="fontes-nota">The link under each entry shows which page uses the source. Vendor '
-                'documentation is kept apart on purpose and marked <em>illustrates</em>: it explains its own '
-                'system but does not on its own support a general claim about agents.</p>')
+                'documentation is marked <em>illustrates</em>: it explains its own system but does not on its '
+                'own support a general claim about agents.</p>')
         titulo = "Bibliography"
         lede = "The sources behind this site's definitions, typologies, risks and recommendations."
-    corpo = intro + nota + "".join(blocos)
+    if lang == "pt":
+        conferencia = ('<p class="biblio-conferencia">Referências conferidas em <strong>4 de dezembro de '
+                       '2026</strong>: os DOI no Crossref, os preprints no arXiv, as demais páginas abertas '
+                       'no navegador. A data de acesso aparece em cada entrada.</p>')
+    else:
+        conferencia = ('<p class="biblio-conferencia">References checked on <strong>4 December 2026</strong>: '
+                       'DOIs in Crossref, preprints in arXiv, the remaining pages opened in a browser. '
+                       'Access dates appear on each entry.</p>')
+    corpo = "".join(blocos) + nota + conferencia
     return render_static_page(hub, lang, "bibliografia", titulo, lede, lede, corpo, active="entenda")
 
 
