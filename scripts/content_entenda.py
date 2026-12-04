@@ -783,11 +783,47 @@ só: o agente, o modelo, o provedor do modelo e a forma de cobrança.</p>
   <li><strong>Quando foi verificado?</strong> Toda ficha precisa de data. Sem data, é propaganda.</li>
 </ol>
 
+<h2 class="sec-h">Agentes que existem hoje</h2>
+<p>Critério sem exemplo não decide nada. Os cinco abaixo cobrem os tipos que um pesquisador encontra
+primeiro, e cada um traz o dado que muda a escolha: onde roda e como recebe instruções. Conferido nas
+páginas oficiais de cada projeto em <strong>4 de dezembro de 2026</strong>.</p>
+
+<ul class="agent-list">
+  <li>
+    <p class="agent-head"><strong>Hermes Agent</strong><span class="agent-meta">MIT · terminal e chats</span></p>
+    <p>Da Nous Research. Roda no terminal e vive em Telegram, Discord e Slack. Tem sistema próprio de
+    skills — pastas com <code>SKILL.md</code> — e também lê <code>AGENTS.md</code>.</p>
+  </li>
+  <li>
+    <p class="agent-head"><strong>OpenClaw</strong><span class="agent-meta">MIT · chats e máquina própria</span></p>
+    <p>Assistente aberto que roda no seu computador e aparece nas suas conversas. Estende-se por tools,
+    skills e plugins.</p>
+  </li>
+  <li>
+    <p class="agent-head"><strong>Claude Code</strong><span class="agent-meta">Comercial · terminal e IDE</span></p>
+    <p>Da Anthropic. Usa o mesmo formato de skills em pasta com <code>SKILL.md</code> que este site adota —
+    é contra ele que a compatibilidade costuma ser medida.</p>
+  </li>
+  <li>
+    <p class="agent-head"><strong>Codex CLI</strong><span class="agent-meta">Apache-2.0 · terminal</span></p>
+    <p>Da OpenAI. As instruções do projeto entram por <code>AGENTS.md</code>: a skill vira texto dessas
+    instruções e os scripts ficam de fora.</p>
+  </li>
+  <li>
+    <p class="agent-head"><strong>Gemini CLI</strong><span class="agent-meta">Apache-2.0 · terminal</span></p>
+    <p>Do Google. Contexto persistente por <code>GEMINI.md</code>, além de comandos próprios
+    reutilizáveis.</p>
+  </li>
+</ul>
+
+<p>Cline, Aider, Continue, Goose e OpenHands são outros harnesses abertos; não entraram nesta lista porque
+ainda não conferimos a documentação de cada um para esta data.</p>
+
 <div class="callout">
-  <p><strong>Estado desta página.</strong> A matriz comparativa com fichas por agente está em preparação.
-  Cada ficha exigirá verificação na documentação oficial, com data registrada, e dirá explicitamente o que
-  não foi possível confirmar. Enquanto não houver ficha verificada, esta página ensina os critérios em vez de
-  publicar números não conferidos.</p>
+  <p><strong>O que continua fora desta página.</strong> Desempenho, preço por tarefa e qualidade comparada.
+  Para isso seria preciso medir na sua tarefa, com seus dados — e um número agregado alheio não substitui a
+  sua verificação. O que esta página entrega é o mapa: quem é agente, quem é modelo, e o que perguntar antes
+  de instalar qualquer um deles.</p>
 </div>
 
 <h2 class="sec-h">Sinais de alerta</h2>
@@ -851,11 +887,47 @@ the model, the model provider and the billing model.</p>
   advertising.</li>
 </ol>
 
+<h2 class="sec-h">Agents that exist today</h2>
+<p>Criteria without examples decide nothing. The five below cover the types a researcher meets first, each
+with the fact that changes the choice: where it runs and how it takes instructions. Verified against each
+project's official pages on <strong>4 December 2026</strong>.</p>
+
+<ul class="agent-list">
+  <li>
+    <p class="agent-head"><strong>Hermes Agent</strong><span class="agent-meta">MIT · terminal and chats</span></p>
+    <p>From Nous Research. Runs in the terminal and lives on Telegram, Discord and Slack. It has its own
+    skill system — folders with <code>SKILL.md</code> — and also reads <code>AGENTS.md</code>.</p>
+  </li>
+  <li>
+    <p class="agent-head"><strong>OpenClaw</strong><span class="agent-meta">MIT · chats and own machine</span></p>
+    <p>An open assistant that runs on your computer and shows up in your conversations. Extended through
+    tools, skills and plugins.</p>
+  </li>
+  <li>
+    <p class="agent-head"><strong>Claude Code</strong><span class="agent-meta">Commercial · terminal and IDE</span></p>
+    <p>From Anthropic. Uses the same folder-based skill format with <code>SKILL.md</code> this site follows —
+    it is usually the reference against which compatibility is measured.</p>
+  </li>
+  <li>
+    <p class="agent-head"><strong>Codex CLI</strong><span class="agent-meta">Apache-2.0 · terminal</span></p>
+    <p>From OpenAI. Project instructions enter through <code>AGENTS.md</code>: the skill becomes text inside
+    those instructions, and the scripts stay out.</p>
+  </li>
+  <li>
+    <p class="agent-head"><strong>Gemini CLI</strong><span class="agent-meta">Apache-2.0 · terminal</span></p>
+    <p>From Google. Persistent context through <code>GEMINI.md</code>, plus reusable custom
+    commands.</p>
+  </li>
+</ul>
+
+<p>Cline, Aider, Continue, Goose and OpenHands are other open harnesses; they are not listed here because we
+have not yet checked each one's documentation for this date.</p>
+
 <div class="callout">
-  <p><strong>Status of this page.</strong> The comparison matrix with per-agent records is in preparation.
-  Each record will require verification against official documentation, with a recorded date, and will state
-  explicitly what could not be confirmed. Until a verified record exists, this page teaches the criteria
-  instead of publishing unchecked numbers.</p>
+  <p><strong>What this page still leaves out.</strong> Performance, cost per task and comparative quality.
+  That would require measuring on your task, with your data — and someone else's aggregate number is no
+  substitute for your own verification. What this page gives is the map: what is an agent, what is a model,
+  and what to ask before installing any of them.</p>
 </div>
 
 <h2 class="sec-h">Warning signs</h2>

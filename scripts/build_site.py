@@ -1330,6 +1330,16 @@ summary:focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
 .path-steps{margin:12px 0 22px;padding:0 0 0 22px;max-width:78ch}
 .path-steps li{margin:0 0 12px;line-height:1.6}
 .path-steps li::marker{color:var(--brand);font-weight:700}
+/* lista de agentes: ficha por linha, não cartão — cresce sem deixar célula órfã */
+.agent-list{list-style:none;margin:14px 0 20px;padding:0;max-width:86ch}
+.agent-list li{padding:14px 0;border-top:1px solid var(--line)}
+.agent-list li:last-child{border-bottom:1px solid var(--line)}
+.agent-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 4px}
+.agent-head strong{font-family:var(--font-head);font-size:1rem;color:var(--ink);font-weight:600}
+.agent-meta{font-family:var(--mono);font-size:0.6875rem;letter-spacing:.04em;color:var(--muted)}
+.agent-list p{margin:0;font-size:0.9375rem;line-height:1.55;color:var(--muted)}
+.agent-list code{font-family:var(--mono);font-size:0.8125em;background:var(--bg-soft);
+  border:1px solid var(--line);border-radius:4px;padding:1px 4px;color:var(--ink)}
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 22px;max-width:86ch}
 .compare-col{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg-soft)}
 .compare-col h3{margin:0 0 6px;font-size:0.9375rem;color:var(--ink)}
