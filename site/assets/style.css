@@ -756,6 +756,25 @@ summary:focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
 .compare-col{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg-soft)}
 .compare-col h3{margin:0 0 6px;font-size:0.9375rem;color:var(--ink)}
 .compare-col p{margin:0;font-size:0.9375rem;line-height:1.55;color:var(--muted)}
+/* citações e bibliografia */
+.cite{font-size:0.9375em;color:var(--muted);white-space:nowrap}
+.fontes{margin-top:38px;padding-top:16px;border-top:1px solid var(--line);max-width:86ch}
+.fontes .sec-h{font-size:0.9375rem;margin-bottom:8px}
+.fontes-lista{list-style:none;margin:0;padding-left:18px;font-size:0.8125rem;line-height:1.65;color:var(--muted)}
+.fontes-lista li{position:relative}
+.fontes-lista li::before{content:'·';position:absolute;left:-14px;color:var(--brand)}
+.fontes-lista li{margin:0 0 8px}
+.fontes-lista a{word-break:break-word}
+.fontes-nota{margin:12px 0 0;font-size:0.75rem;line-height:1.55;color:var(--muted)}
+.biblio-grupo{margin:30px 0 0;max-width:86ch}
+.biblio-grupo .sec-h{margin-bottom:2px}
+.biblio-lista{list-style:none;margin:0;padding:0}
+.biblio-lista li{padding:12px 0;border-top:1px solid var(--line);font-size:0.875rem;line-height:1.65;color:var(--ink)}
+.biblio-lista li:last-child{border-bottom:1px solid var(--line)}
+.biblio-lista a{word-break:break-word}
+.biblio-uso{margin:6px 0 0;font-size:0.75rem;color:var(--muted);font-family:var(--mono)}
+.biblio-uso a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.biblio-lista li:target{background:var(--brand-soft)}
 .entenda-pager{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:34px 0 0;
   padding-top:18px;border-top:1px solid var(--line)}
 .entenda-pager a{display:flex;flex-direction:column;gap:2px;min-height:44px;text-decoration:none;

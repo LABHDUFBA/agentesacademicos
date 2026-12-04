@@ -1200,6 +1200,47 @@ O trilho do percurso media 1,2:1 no escuro e sumia — passou a `color-mix(--lin
 4 colunas iguais; zero overflow em 390 e 1440; tema escuro trocado pelo próprio botão (`#101b15`);
 ficha de skill e "Como usar" com a pele nova; 12 testes verdes; CI `success`.
 
+## Entry 041 — 2026-12-04 — Aparato bibliográfico do percurso "Entenda"
+
+**Status:** done
+
+**O que entrou.** O percurso explicava muito e não citava ninguém. As oito páginas ganharam citação
+autor–data no fim dos parágrafos substantivos, um bloco "Fontes desta página" e uma página central de
+bibliografia. Nada de texto bibliográfico escrito à mão: os metadados vivem em
+`registry/references.csl.json` e o build falha se a marca `[[cite:id]]` apontar para referência inexistente.
+
+- `registry/references.csl.json` — 24 referências em quatro categorias: literatura acadêmica (12),
+  relatórios e orientações institucionais (4), padrões abertos (3), documentação de fornecedores (5).
+- `scripts/references.py` — formatação ABNT (PT) e APA 7 (EN) a partir do mesmo JSON, expansão das marcas,
+  bloco de fontes por página e serialização do mapa.
+- `/bibliografia.html` e `/en/bibliography.html` — entradas agrupadas por categoria, cada uma dizendo em
+  quais páginas sustenta o quê.
+- `registry/reference-map.json` — gerado no build: página, ordem, seção, função e fontes.
+- 24 citações distribuídas: agentes (2), funcionamento (3), anatomia (5), tipos (2), escolha (5), limites (4),
+  visão geral (1). Toda referência do JSON é citada em pelo menos uma página.
+
+**Verificação das fontes.** Nenhum metadado veio de memória: 9 DOI conferidos na API do Crossref, 2 preprints
+na API do arXiv, e as demais páginas abertas em navegador (Agent Skills, MCP, OSI, OWASP, Anthropic, OpenAI,
+Google, Russell & Norvig, Wooldridge, livro do Bojie Li). A data de conferência — 4 de dezembro de 2026 —
+aparece na página e em cada entrada. Dois endereços (OECD e COPE) bloqueiam acesso automatizado por Cloudflare;
+o metadado da OECD foi confirmado pelo DOI no Crossref e o da COPE por espelhos institucionais que reproduzem
+o position statement.
+
+**Correções editoriais aplicadas.** Afirmações quantitativas sem fonte saíram ("a maior parte opera com
+aprovação humana", "metade das falhas"); os oito componentes passaram a ser apresentados como esquema
+analítico do site, não ontologia universal; "ferramentas mudam de versão por semana" virou "podem mudar
+rapidamente"; "o modelo raciocina" virou "interpreta e propõe ações", inclusive no diagrama; a autoria segue
+agora a formulação da COPE; e o card "Local" avisa que rodar na máquina não garante sigilo.
+
+**Decisão de arquitetura.** O `reference-map.json` é gerado, não mantido à mão. Um mapa paralelo desatualiza
+no primeiro parágrafo reescrito — e passa a mentir com aparência de rigor.
+
+**Pendente.** O glossário ainda não tem fonte canônica por verbete (exige componente expansível, não um item
+de lista). Cline, Aider, Continue, Goose e OpenHands aparecem nomeados como não verificados na página de
+escolha.
+
+**Verificado:** 83 arquivos, 12 testes verdes, hash `edccb22e346742b4`.
+
 ## Next steps (ordered)
 
 1. ~~Operator authorises repository creation (private first)~~ — done, private repository exists.

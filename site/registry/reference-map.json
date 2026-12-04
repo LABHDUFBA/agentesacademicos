@@ -1,0 +1,201 @@
+{
+ "gerado_em": "2026-12-04",
+ "paginas": [
+  {
+   "pagina": "entenda:pt",
+   "ordem": 1,
+   "secao": "O percurso",
+   "funcao": "especificação",
+   "fontes": [
+    "agentskills-spec"
+   ]
+  },
+  {
+   "pagina": "entenda_agentes:pt",
+   "ordem": 1,
+   "secao": "Abertura",
+   "funcao": "definição",
+   "fontes": [
+    "russell-norvig-2020",
+    "franklin-graesser-1997",
+    "wooldridge-2009",
+    "wang-2024-survey"
+   ]
+  },
+  {
+   "pagina": "entenda_agentes:pt",
+   "ordem": 2,
+   "secao": "Chatbot e agente",
+   "funcao": "definição",
+   "fontes": [
+    "oecd-2026-agentic",
+    "franklin-graesser-1997"
+   ]
+  },
+  {
+   "pagina": "entenda_funciona:pt",
+   "ordem": 1,
+   "secao": "Cada etapa deixa rastro — ou não deveria contar",
+   "funcao": "diretriz técnica",
+   "fontes": [
+    "anthropic-building-effective-agents"
+   ]
+  },
+  {
+   "pagina": "entenda_funciona:pt",
+   "ordem": 2,
+   "secao": "Cada etapa deixa rastro — ou não deveria contar",
+   "funcao": "fundamento",
+   "fontes": [
+    "yao-2022-react"
+   ]
+  },
+  {
+   "pagina": "entenda_anatomia:pt",
+   "ordem": 1,
+   "secao": "Abertura",
+   "funcao": "formulação",
+   "fontes": [
+    "bojieli-ai-agent-book"
+   ]
+  },
+  {
+   "pagina": "entenda_anatomia:pt",
+   "ordem": 2,
+   "secao": "Abertura",
+   "funcao": "levantamento",
+   "fontes": [
+    "wang-2024-survey"
+   ]
+  },
+  {
+   "pagina": "entenda_anatomia:pt",
+   "ordem": 3,
+   "secao": "Modelo, agente, skill e ferramenta",
+   "funcao": "especificação",
+   "fontes": [
+    "agentskills-spec"
+   ]
+  },
+  {
+   "pagina": "entenda_anatomia:pt",
+   "ordem": 4,
+   "secao": "Modelo, agente, skill e ferramenta",
+   "funcao": "documentação",
+   "fontes": [
+    "anthropic-agent-skills-overview",
+    "anthropic-claude-code-skills"
+   ]
+  },
+  {
+   "pagina": "entenda_anatomia:pt",
+   "ordem": 5,
+   "secao": "Modelo, agente, skill e ferramenta",
+   "funcao": "norma",
+   "fontes": [
+    "mcp-spec"
+   ]
+  },
+  {
+   "pagina": "entenda_tipos:pt",
+   "ordem": 1,
+   "secao": "2. Grau de autonomia",
+   "funcao": "tipologia",
+   "fontes": [
+    "parasuraman-2000"
+   ]
+  },
+  {
+   "pagina": "entenda_tipos:pt",
+   "ordem": 2,
+   "secao": "4. Modelo econômico e abertura",
+   "funcao": "norma",
+   "fontes": [
+    "osi-osd"
+   ]
+  },
+  {
+   "pagina": "entenda_escolha:pt",
+   "ordem": 1,
+   "secao": "O que perguntar",
+   "funcao": "risco",
+   "fontes": [
+    "nist-2023-ai-rmf",
+    "owasp-agent-security"
+   ]
+  },
+  {
+   "pagina": "entenda_escolha:pt",
+   "ordem": 2,
+   "secao": "Agentes que existem hoje",
+   "funcao": "documentação",
+   "fontes": [
+    "openai-codex-agents-md"
+   ]
+  },
+  {
+   "pagina": "entenda_escolha:pt",
+   "ordem": 3,
+   "secao": "Agentes que existem hoje",
+   "funcao": "documentação",
+   "fontes": [
+    "google-gemini-cli-gemini-md"
+   ]
+  },
+  {
+   "pagina": "entenda_escolha:pt",
+   "ordem": 4,
+   "secao": "Agentes que existem hoje",
+   "funcao": "crítica",
+   "fontes": [
+    "kapoor-2024-agents-matter"
+   ]
+  },
+  {
+   "pagina": "entenda_escolha:pt",
+   "ordem": 5,
+   "secao": "Agentes que existem hoje",
+   "funcao": "inventário",
+   "fontes": [
+    "staufer-2025-agent-index"
+   ]
+  },
+  {
+   "pagina": "entenda_limites:pt",
+   "ordem": 1,
+   "secao": "Human-in-the-loop, concretamente",
+   "funcao": "risco",
+   "fontes": [
+    "nist-2023-ai-rmf",
+    "amershi-2019-guidelines"
+   ]
+  },
+  {
+   "pagina": "entenda_limites:pt",
+   "ordem": 2,
+   "secao": "Human-in-the-loop, concretamente",
+   "funcao": "responsabilização",
+   "fontes": [
+    "raji-2020-accountability"
+   ]
+  },
+  {
+   "pagina": "entenda_limites:pt",
+   "ordem": 3,
+   "secao": "Human-in-the-loop, concretamente",
+   "funcao": "autoria",
+   "fontes": [
+    "cope-2023-authorship-ai"
+   ]
+  },
+  {
+   "pagina": "entenda_limites:pt",
+   "ordem": 4,
+   "secao": "Riscos específicos de pesquisa",
+   "funcao": "evidência",
+   "fontes": [
+    "walters-wilder-2023"
+   ]
+  }
+ ]
+}

@@ -48,7 +48,7 @@ H = {
         "en": ("How an agent carries out a task", "The loop of goal, plan, action, observation and verification — and the points where work can and should stop."),
     },
     "entenda_anatomia": {
-        "pt": ("Anatomia de um agente", "Oito componentes que aparecem em qualquer agente sério, do modelo à pessoa responsável."),
+        "pt": ("Anatomia de um agente", "Oito componentes que este site usa para descrever a anatomia de um agente, do modelo à pessoa responsável."),
         "en": ("Anatomy of an agent", "Eight components present in any serious agent, from the model to the accountable person."),
     },
     "entenda_tipos": {
@@ -89,7 +89,7 @@ quem nunca viu um agente funcionar não tem onde encaixar a informação.</p>
 <svg class="dg" viewBox="0 0 720 560" role="img" aria-labelledby="map-t map-d">
   <title id="map-t">Mapa mental: pessoa, agente, modelo, skill, memória, ferramentas e resultado</title>
   <desc id="map-d">A pessoa define objetivo e limites e fica no topo. Abaixo, o agente coordena o trabalho e
-  consulta três componentes: o modelo, que interpreta e raciocina; a skill, que orienta o procedimento; e a
+  consulta três componentes: o modelo, que interpreta e propõe ações; a skill, que orienta o procedimento; e a
   memória, que registra o que já aconteceu. O agente aciona ferramentas — APIs, programas, bases, web — e obtém
   um resultado, que volta para a verificação humana.</desc>
   <defs><marker id="map-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
@@ -109,7 +109,7 @@ quem nunca viu um agente funcionar não tem onde encaixar a informação.</p>
     <text x="360" y="198" text-anchor="middle" class="dg-t dg-small">decide o próximo passo</text></g>
   <g class="dg-box"><rect x="30" y="270" width="200" height="82" rx="10"/>
     <text x="130" y="298" text-anchor="middle" class="dg-h">Modelo</text>
-    <text x="130" y="318" text-anchor="middle" class="dg-t">interpreta e raciocina</text></g>
+    <text x="130" y="318" text-anchor="middle" class="dg-t">interpreta e propõe</text></g>
   <g class="dg-box dg-skill"><rect x="260" y="270" width="200" height="82" rx="10"/>
     <text x="360" y="298" text-anchor="middle" class="dg-h">Skill</text>
     <text x="360" y="318" text-anchor="middle" class="dg-t">orienta o procedimento</text></g>
@@ -150,7 +150,8 @@ precisa resolver agora.</p>
 
 <div class="callout">
   <p><strong>A frase que resume a seção.</strong> A skill não é o agente: é um protocolo legível pelo agente
-  para realizar uma tarefa de maneira delimitada, verificável e reutilizável.</p>
+  para realizar uma tarefa de maneira delimitada, verificável e reutilizável
+  [[cite:agentskills-spec|especificação]].</p>
 </div>
 
 <p>Se você já sabe tudo isso e veio atrás do procedimento, o caminho é direto: escolha uma
@@ -171,7 +172,7 @@ agents, but a reader who has never seen an agent at work has nowhere to put the 
 <svg class="dg" viewBox="0 0 720 560" role="img" aria-labelledby="map-te map-de">
   <title id="map-te">Mental map: person, agent, model, skill, memory, tools and result</title>
   <desc id="map-de">The person sets the goal and the limits and stays at the top. Below, the agent coordinates
-  the work and consults three components: the model, which interprets and reasons; the skill, which governs the
+  the work and consults three components: the model, which interprets and proposes actions; the skill, which governs the
   procedure; and memory, which records what has already happened. The agent calls tools — APIs, programs,
   databases, the web — and obtains a result, which returns to human verification.</desc>
   <defs><marker id="map-ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
@@ -191,7 +192,7 @@ agents, but a reader who has never seen an agent at work has nowhere to put the 
     <text x="360" y="198" text-anchor="middle" class="dg-t dg-small">decides the next step</text></g>
   <g class="dg-box"><rect x="30" y="270" width="200" height="82" rx="10"/>
     <text x="130" y="298" text-anchor="middle" class="dg-h">Model</text>
-    <text x="130" y="318" text-anchor="middle" class="dg-t">interprets and reasons</text></g>
+    <text x="130" y="318" text-anchor="middle" class="dg-t">interprets, proposes</text></g>
   <g class="dg-box dg-skill"><rect x="260" y="270" width="200" height="82" rx="10"/>
     <text x="360" y="298" text-anchor="middle" class="dg-h">Skill</text>
     <text x="360" y="318" text-anchor="middle" class="dg-t">governs the procedure</text></g>
@@ -251,7 +252,10 @@ próximos passos, acionar ferramentas, manter informação sobre a tarefa e veri
 <p>Cada verbo dessa frase corresponde a uma capacidade que pode faltar. Sem <em>interpretar objetivos</em>,
 o sistema só executa comando. Sem <em>decidir próximos passos</em>, é um pipeline de passos fixos. Sem
 <em>acionar ferramentas</em>, produz texto sobre o mundo em vez de agir nele. Sem <em>manter informação</em>,
-esquece o que já fez e repete erros. Sem <em>verificar</em>, não sabe se funcionou.</p>
+esquece o que já fez e repete erros. Sem <em>verificar</em>, não sabe se funcionou. A definição não é
+invenção deste site: é a convergência entre a taxonomia clássica de agentes autônomos, a definição de sistemas
+multiagentes e os levantamentos recentes de agentes baseados em modelos de linguagem
+[[cite:russell-norvig-2020,franklin-graesser-1997,wooldridge-2009,wang-2024-survey|definição]].</p>
 
 <h2 class="sec-h">Chatbot e agente</h2>
 <p>A distinção útil é de escopo, não de essência:</p>
@@ -268,7 +272,7 @@ esquece o que já fez e repete erros. Sem <em>verificar</em>, não sabe se funci
 </div>
 <p>Transformar isso numa oposição absoluta seria falso nos dois sentidos. Muitos chatbots já incorporam
 capacidades agênticas — chamam uma ferramenta, lembram o histórico, encadeiam etapas. E nem todo agente é
-autônomo: a maior parte opera com aprovação humana a cada passo sensível. “Agente” descreve uma arquitetura
+autônomo: muitos operam com aprovação humana nos passos sensíveis [[cite:oecd-2026-agentic,franklin-graesser-1997|definição]]. “Agente” descreve uma arquitetura
 de controle, não um grau de independência.</p>
 
 <h2 class="sec-h">O que autonomia não significa</h2>
@@ -301,7 +305,9 @@ call tools, keep information about the task and verify results.</p>
 the system only runs commands. Without <em>deciding next steps</em>, it is a pipeline of fixed steps.
 Without <em>calling tools</em>, it produces text about the world instead of acting in it. Without
 <em>keeping information</em>, it forgets what it did and repeats mistakes. Without <em>verifying</em>, it
-cannot know whether it worked.</p>
+cannot know whether it worked. The definition is not this site's invention: it is where the classic taxonomy
+of autonomous agents, the definition of multi-agent systems and recent surveys of language-model agents
+converge [[cite:russell-norvig-2020,franklin-graesser-1997,wooldridge-2009,wang-2024-survey|definition]].</p>
 
 <h2 class="sec-h">Chatbot and agent</h2>
 <div class="compare">
@@ -317,7 +323,7 @@ cannot know whether it worked.</p>
 </div>
 <p>Turning that into an absolute opposition would be false in both directions. Many chatbots already embed
 agentic capabilities — they call a tool, remember history, chain steps. And not every agent is autonomous:
-most operate with human approval at each sensitive step. “Agent” describes a control architecture, not a
+many operate with human approval at sensitive steps [[cite:oecd-2026-agentic,franklin-graesser-1997|definition]]. “Agent” describes a control architecture, not a
 degree of independence.</p>
 
 <h2 class="sec-h">What autonomy does not mean</h2>
@@ -387,13 +393,19 @@ observa o resultado, verifica e então continua, corrige ou para.</p>
   é o que permite a uma pessoa discordar antes do dano.</li>
   <li><strong>Agir</strong> — chama a ferramenta. Aqui o sistema sai do texto e toca o mundo: escreve
   arquivo, consulta API, envia mensagem.</li>
-  <li><strong>Observar</strong> — lê o que voltou, inclusive o erro. Metade das falhas de agente é observar
-  mal: aceitar uma página de bloqueio como se fosse resultado.</li>
+  <li><strong>Observar</strong> — lê o que voltou, inclusive o erro. Boa parte das falhas de agente começa em
+  observar mal: aceitar uma página de bloqueio como se fosse resultado.</li>
   <li><strong>Verificar</strong> — compara o observado com o critério. Sem esta etapa, o agente confunde
   “executei” com “deu certo”.</li>
   <li><strong>Decidir</strong> — continuar, corrigir ou parar. Parar é resultado legítimo, e um agente que
   nunca para é um agente que não sabe que falhou.</li>
 </ol>
+<p>A distinção prática é entre fluxo fixo e ciclo aberto: quando o caminho é conhecido de antemão, um
+encadeamento programado resolve e custa menos; o agente começa onde esse caminho deixa de ser previsível
+[[cite:anthropic-building-effective-agents|diretriz técnica]].</p>
+<p>Esse ciclo tem nome na literatura: raciocínio e ação intercalados, com a observação realimentando a decisão
+seguinte, em vez de um plano calculado de uma vez [[cite:yao-2022-react|fundamento]]. A formulação importa
+porque explica o custo e o risco: cada volta é uma chamada ao modelo, e cada observação pode estar errada.</p>
 
 <h2 class="sec-h">Onde o ciclo quebra</h2>
 <div class="compare">
@@ -462,13 +474,19 @@ result, verifies, and then continues, corrects or stops.</p>
   lets a person disagree before the damage.</li>
   <li><strong>Act</strong> — calls the tool. Here the system leaves text and touches the world: writes a
   file, queries an API, sends a message.</li>
-  <li><strong>Observe</strong> — reads what came back, errors included. Half of agent failures are bad
+  <li><strong>Observe</strong> — reads what came back, errors included. Many agent failures start with bad
   observation: accepting a block page as if it were a result.</li>
   <li><strong>Verify</strong> — compares what was observed with the criterion. Without this step the agent
   confuses “I ran it” with “it worked”.</li>
   <li><strong>Decide</strong> — continue, correct or stop. Stopping is a legitimate result, and an agent
   that never stops is an agent that cannot tell it failed.</li>
 </ol>
+<p>The practical distinction is between a fixed flow and an open loop: when the path is known in advance, a
+programmed chain solves it and costs less; an agent starts where that path stops being predictable
+[[cite:anthropic-building-effective-agents|technical guidance]].</p>
+<p>That loop has a name in the literature: interleaved reasoning and acting, each observation feeding the next
+decision instead of a plan computed once [[cite:yao-2022-react|foundation]]. The formulation matters because it
+explains both cost and risk: every turn is a model call, and every observation can be wrong.</p>
 
 <h2 class="sec-h">Where the loop breaks</h2>
 <div class="compare">
@@ -505,8 +523,11 @@ result, verifies, and then continues, corrects or stops.</p>
 # ---------------------------------------------------------------------------
 BODY["entenda_anatomia"] = {
 "pt": """
-<p class="lede-strong">Oito componentes aparecem, com nomes diferentes, em qualquer agente que faça
-trabalho sério. Reconhecê-los é o que permite comparar ferramentas em vez de comparar rótulos.</p>
+<p class="lede-strong">Oito componentes, reunidos aqui como esquema analítico deste site — não como
+ontologia universal. Reconhecê-los é o que permite comparar ferramentas em vez de comparar rótulos. A divisão
+mínima da literatura técnica é mais econômica — modelo, contexto e ferramentas
+[[cite:bojieli-ai-agent-book|formulação]] — e os levantamentos acadêmicos acrescentam planejamento, memória e
+perfil de ação [[cite:wang-2024-survey|levantamento]].</p>
 
 <h2 class="sec-h">Os oito componentes</h2>
 <div class="cgrid">
@@ -555,12 +576,21 @@ antes de apagar arquivo e o outro não.</p>
   agente: copia um procedimento para uma pasta que o agente lê. Quem não tem agente não tem onde instalar.</p>
 </div>
 
+<p>A definição de skill não é analogia deste site. O formato — uma pasta com instruções, scripts e referências,
+carregada quando a tarefa corresponde — tem especificação publicada [[cite:agentskills-spec|especificação]], e
+é o mesmo mecanismo descrito na documentação do agente que o adotou primeiro
+[[cite:anthropic-agent-skills-overview,anthropic-claude-code-skills|documentação]]. A ligação entre agente e
+ferramentas externas também é padronizada [[cite:mcp-spec|norma]], o que permite trocar de harness sem
+reescrever a ferramenta.</p>
+
 <p>As combinações entre esses quatro componentes variam muito na prática — é o que a próxima página
 organiza em <a href="{rel}{entenda_tipos}">eixos</a>.</p>
 """,
 "en": """
-<p class="lede-strong">Eight components appear, under different names, in any agent doing serious work.
-Recognising them is what lets you compare tools instead of comparing labels.</p>
+<p class="lede-strong">Eight components, gathered here as this site's analytical scheme — not a universal
+ontology. Recognising them is what lets you compare tools instead of comparing labels. The minimal split in
+technical writing is leaner — model, context and tools [[cite:bojieli-ai-agent-book|formulation]] — while
+academic surveys add planning, memory and an action profile [[cite:wang-2024-survey|survey]].</p>
 
 <h2 class="sec-h">The eight components</h2>
 <div class="cgrid">
@@ -609,6 +639,13 @@ differently because of their harness. One may ask for confirmation before deleti
   to install it into.</p>
 </div>
 
+<p>The definition of a skill is not this site's analogy. The format — a folder with instructions, scripts and
+references, loaded when the task matches — has a published specification [[cite:agentskills-spec|specification]],
+and it is the same mechanism described in the documentation of the agent that adopted it first
+[[cite:anthropic-agent-skills-overview,anthropic-claude-code-skills|documentation]]. The link between agent and
+external tools is also standardised [[cite:mcp-spec|standard]], which is what lets you swap harnesses without
+rewriting the tool.</p>
+
 <p>The combinations among these four vary widely in practice — the next page organises them into
 <a href="{rel}{entenda_tipos}">axes</a>.</p>
 """,
@@ -642,7 +679,9 @@ independentes respondem melhor do que uma lista única de categorias.</p>
   <li><strong>Autônomo</strong> — trabalha por mais tempo dentro de limites definidos previamente.</li>
 </ol>
 <p>O eixo é de controle, não de qualidade: um agente assistivo com boa verificação é mais confiável que um
-autônomo sem registro.</p>
+autônomo sem registro. A gradação também não é uma escala única: níveis de automação se descrevem por função
+(obter informação, escolher opções, executar a ação) e não por um número global
+[[cite:parasuraman-2000|tipologia]].</p>
 
 <h2 class="sec-h">3. Ambiente</h2>
 <p>Terminal · aplicativo desktop · navegador · editor de código · nuvem · instalação local. O ambiente decide
@@ -655,7 +694,8 @@ lista de recursos.</p>
   <div class="compare-col">
     <h3>Código aberto</h3>
     <p>O código pode ser lido, modificado e redistribuído sob uma licença. Não diz nada sobre o custo de
-    operação.</p>
+    operação. “Aberto” tem definição publicada, e ela trata de licença, não de preço
+    [[cite:osi-osd|norma]].</p>
   </div>
   <div class="compare-col">
     <h3>Gratuito</h3>
@@ -665,7 +705,8 @@ lista de recursos.</p>
 <div class="compare">
   <div class="compare-col">
     <h3>Local</h3>
-    <p>Roda na máquina da pessoa. Pode ser aberto e gratuito, e ainda assim custar hardware e energia.</p>
+    <p>Roda na máquina da pessoa. Pode ser aberto e gratuito, e ainda assim custar hardware e energia. Rodar
+    localmente não garante sigilo: um harness instalado no computador pode enviar prompts a modelos em nuvem.</p>
   </div>
   <div class="compare-col">
     <h3>Proprietário</h3>
@@ -719,7 +760,7 @@ things</strong>.</p>
   <div class="compare-col">
     <h3>Open source</h3>
     <p>The code can be read, modified and redistributed under a licence. It says nothing about operating
-    cost.</p>
+    cost. “Open” has a published definition, and it is about licence, not price [[cite:osi-osd|standard]].</p>
   </div>
   <div class="compare-col">
     <h3>Free of charge</h3>
@@ -729,7 +770,8 @@ things</strong>.</p>
 <div class="compare">
   <div class="compare-col">
     <h3>Local</h3>
-    <p>Runs on the person's machine. It can be open and free and still cost hardware and electricity.</p>
+    <p>Runs on the person's machine. It can be open and free and still cost hardware and electricity. Running
+    locally does not guarantee privacy: a locally installed harness can send prompts to cloud models.</p>
   </div>
   <div class="compare-col">
     <h3>Proprietary</h3>
@@ -760,7 +802,7 @@ só: o agente, o modelo, o provedor do modelo e a forma de cobrança.</p>
 <div class="cgrid">
   <article class="ccard"><h3>Agente (harness)</h3><p>Onde o trabalho acontece: interface, ferramentas,
   permissões, memória, pontos de parada.</p></article>
-  <article class="ccard"><h3>Modelo</h3><p>Quem interpreta e raciocina. Pode ser trocado dentro do mesmo
+  <article class="ccard"><h3>Modelo</h3><p>Quem interpreta e propõe ações. Pode ser trocado dentro do mesmo
   agente, às vezes por tarefa.</p></article>
   <article class="ccard"><h3>Provedor</h3><p>Quem serve o modelo e sob que política de dados, retenção e
   disponibilidade.</p></article>
@@ -772,7 +814,9 @@ só: o agente, o modelo, o provedor do modelo e a forma de cobrança.</p>
 <p>Estas são as perguntas que decidem adoção, na ordem em que costumam eliminar candidatos:</p>
 <ol class="path-steps">
   <li><strong>Onde meus dados passam?</strong> Local, nuvem do fornecedor, provedor de modelo, terceiros.</li>
-  <li><strong>Que permissões ele pede?</strong> Acesso a arquivos, terminal, navegador, credenciais.</li>
+  <li><strong>Que permissões ele pede?</strong> Acesso a arquivos, terminal, navegador, credenciais — a
+  superfície de ataque que os quadros de risco e as listas de segurança de agentes tratam primeiro
+  [[cite:nist-2023-ai-rmf,owasp-agent-security|risco]].</li>
   <li><strong>Ele para?</strong> Existe confirmação antes de ação irreversível e teto de custo?</li>
   <li><strong>O que fica registrado?</strong> Log por passo, artefatos, possibilidade de reconstruir o que
   foi feito.</li>
@@ -807,17 +851,23 @@ páginas oficiais de cada projeto em <strong>4 de dezembro de 2026</strong>.</p>
   <li>
     <p class="agent-head"><strong>Codex CLI</strong><span class="agent-meta">Apache-2.0 · terminal</span></p>
     <p>Da OpenAI. As instruções do projeto entram por <code>AGENTS.md</code>: a skill vira texto dessas
-    instruções e os scripts ficam de fora.</p>
+    instruções e os scripts ficam de fora [[cite:openai-codex-agents-md|documentação]].</p>
   </li>
   <li>
     <p class="agent-head"><strong>Gemini CLI</strong><span class="agent-meta">Apache-2.0 · terminal</span></p>
     <p>Do Google. Contexto persistente por <code>GEMINI.md</code>, além de comandos próprios
-    reutilizáveis.</p>
+    reutilizáveis [[cite:google-gemini-cli-gemini-md|documentação]].</p>
   </li>
 </ul>
 
 <p>Cline, Aider, Continue, Goose e OpenHands são outros harnesses abertos; não entraram nesta lista porque
 ainda não conferimos a documentação de cada um para esta data.</p>
+
+<p>Há razão para desconfiar de comparações prontas: os números que circulam medem conjuntos de tarefas
+diferentes, com critérios de acerto diferentes, e raramente declaram o custo por tarefa concluída
+[[cite:kapoor-2024-agents-matter|crítica]]. Um inventário de agentes implantados, com campos declarados de
+autonomia, arquitetura e segurança, serve melhor como ponto de partida
+[[cite:staufer-2025-agent-index|inventário]].</p>
 
 <div class="callout">
   <p><strong>O que continua fora desta página.</strong> Desempenho, preço por tarefa e qualidade comparada.
@@ -846,7 +896,7 @@ ainda não conferimos a documentação de cada um para esta data.</p>
   </div>
   <div class="compare-col">
     <h3>Ausência de data</h3>
-    <p>Ferramentas mudam de versão por semana. Ficha sem data de verificação não é informação, é memória do
+    <p>Ferramentas podem mudar de versão rapidamente. Ficha sem data de verificação não é informação, é memória do
     autor.</p>
   </div>
 </div>
@@ -862,7 +912,7 @@ the model, the model provider and the billing model.</p>
 <div class="cgrid">
   <article class="ccard"><h3>Agent (harness)</h3><p>Where the work happens: interface, tools, permissions,
   memory, stopping points.</p></article>
-  <article class="ccard"><h3>Model</h3><p>Who interprets and reasons. Can be swapped inside the same agent,
+  <article class="ccard"><h3>Model</h3><p>Who interprets and proposes actions. Can be swapped inside the same agent,
   sometimes per task.</p></article>
   <article class="ccard"><h3>Provider</h3><p>Who serves the model, and under which data, retention and
   availability policy.</p></article>
@@ -875,7 +925,9 @@ the model, the model provider and the billing model.</p>
 <ol class="path-steps">
   <li><strong>Where does my data pass?</strong> Local machine, vendor cloud, model provider, third
   parties.</li>
-  <li><strong>Which permissions does it ask for?</strong> Files, terminal, browser, credentials.</li>
+  <li><strong>Which permissions does it ask for?</strong> Files, terminal, browser, credentials — the attack
+  surface that risk frameworks and agent security sheets address first
+  [[cite:nist-2023-ai-rmf,owasp-agent-security|risk]].</li>
   <li><strong>Does it stop?</strong> Is there confirmation before irreversible action, and a cost cap?</li>
   <li><strong>What is recorded?</strong> Per-step log, artefacts, the ability to reconstruct what was
   done.</li>
@@ -911,17 +963,23 @@ project's official pages on <strong>4 December 2026</strong>.</p>
   <li>
     <p class="agent-head"><strong>Codex CLI</strong><span class="agent-meta">Apache-2.0 · terminal</span></p>
     <p>From OpenAI. Project instructions enter through <code>AGENTS.md</code>: the skill becomes text inside
-    those instructions, and the scripts stay out.</p>
+    those instructions, and the scripts stay out [[cite:openai-codex-agents-md|documentation]].</p>
   </li>
   <li>
     <p class="agent-head"><strong>Gemini CLI</strong><span class="agent-meta">Apache-2.0 · terminal</span></p>
     <p>From Google. Persistent context through <code>GEMINI.md</code>, plus reusable custom
-    commands.</p>
+    commands [[cite:google-gemini-cli-gemini-md|documentation]].</p>
   </li>
 </ul>
 
 <p>Cline, Aider, Continue, Goose and OpenHands are other open harnesses; they are not listed here because we
 have not yet checked each one's documentation for this date.</p>
+
+<p>There is reason to distrust ready-made comparisons: the numbers in circulation measure different task
+sets, with different success criteria, and rarely state cost per completed task
+[[cite:kapoor-2024-agents-matter|critique]]. An inventory of deployed agents, with declared fields for
+autonomy, architecture and safety, is a better starting point
+[[cite:staufer-2025-agent-index|inventory]].</p>
 
 <div class="callout">
   <p><strong>What this page still leaves out.</strong> Performance, cost per task and comparative quality.
@@ -951,7 +1009,7 @@ have not yet checked each one's documentation for this date.</p>
   </div>
   <div class="compare-col">
     <h3>No date</h3>
-    <p>Tools change version weekly. A record without a verification date is not information, it is the
+    <p>Tools can change version quickly. A record without a verification date is not information, it is the
     author's memory.</p>
   </div>
 </div>
@@ -993,11 +1051,17 @@ que produz. Essas três frases resumem por que a responsabilidade continua sendo
   <li><strong>Julgar o resultado</strong> — aceitar, corrigir ou descartar, com critério declarado.</li>
   <li><strong>Assinar</strong> — assumir a autoria do que sai com o nome de alguém.</li>
 </ol>
+<p>A recomendação de reservar decisões a pessoas não é retórica de governança: é o que os quadros de risco e
+as diretrizes de interação humano–IA prescrevem, com o mesmo vocabulário de supervisão, registro e
+responsabilização [[cite:nist-2023-ai-rmf,amershi-2019-guidelines|risco]]. O mesmo vale para a
+prestação de contas: auditoria de sistema só funciona quando há registro de decisão e um responsável
+nomeado [[cite:raji-2020-accountability|responsabilização]].</p>
 
 <div class="callout">
-  <p><strong>Para um projeto acadêmico, a regra é simples.</strong> O agente pode produzir o artefato; não
-  pode ser o autor da afirmação. A cadeia de responsabilidade termina em uma pessoa identificável, com
-  registro do que foi delegado e do que foi verificado.</p>
+  <p><strong>Para um projeto acadêmico, a regra é simples.</strong> O agente pode produzir o artefato, mas
+  ferramentas de IA não atendem aos critérios de autoria acadêmica: a responsabilidade pelo conteúdo permanece
+  de pessoas identificáveis [[cite:cope-2023-authorship-ai|autoria]]. A cadeia termina numa pessoa, com registro
+  do que foi delegado e do que foi verificado.</p>
 </div>
 
 <h2 class="sec-h">O que declarar ao usar um agente</h2>
@@ -1010,7 +1074,7 @@ conhecidos). É o mesmo padrão que o <a href="{catalogue}">catálogo</a> exige 
   <div class="compare-col">
     <h3>Fonte fabricada</h3>
     <p>Uma referência que parece perfeita e não existe. Verificação: buscar o DOI ou o registro na base
-    primária, não no texto gerado.</p>
+    primária, não no texto gerado [[cite:walters-wilder-2023|evidência]].</p>
   </div>
   <div class="compare-col">
     <h3>Método inventado</h3>
@@ -1051,11 +1115,17 @@ human.</p>
   <li><strong>Judge the result</strong> — accept, correct or discard, against a declared criterion.</li>
   <li><strong>Sign</strong> — take authorship of what goes out under someone's name.</li>
 </ol>
+<p>Reserving decisions for people is not governance rhetoric: it is what risk frameworks and human–AI
+interaction guidelines prescribe, in the same vocabulary of oversight, logging and
+accountability [[cite:nist-2023-ai-rmf,amershi-2019-guidelines|risk]]. The same holds for
+accountability: auditing a system only works when decisions are logged and someone is named responsible
+[[cite:raji-2020-accountability|accountability]].</p>
 
 <div class="callout">
-  <p><strong>For an academic project the rule is simple.</strong> The agent may produce the artefact; it
-  cannot be the author of the claim. The chain of responsibility ends at an identifiable person, with a
-  record of what was delegated and what was verified.</p>
+  <p><strong>For an academic project the rule is simple.</strong> The agent may produce the artefact, but AI
+  tools do not meet the criteria for academic authorship: responsibility for the content stays with
+  identifiable people [[cite:cope-2023-authorship-ai|authorship]]. The chain ends at a person, with a record of
+  what was delegated and what was verified.</p>
 </div>
 
 <h2 class="sec-h">What to declare when using an agent</h2>
@@ -1068,7 +1138,7 @@ the same standard the <a href="{catalogue}">catalogue</a> requires from every sk
   <div class="compare-col">
     <h3>Fabricated source</h3>
     <p>A reference that looks perfect and does not exist. Verification: look up the DOI or the record in the
-    primary database, not in the generated text.</p>
+    primary database, not in the generated text [[cite:walters-wilder-2023|evidence]].</p>
   </div>
   <div class="compare-col">
     <h3>Invented method</h3>

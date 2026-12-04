@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="assets/fonts/heebo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/signika.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=d31daa41bf">
+<link rel="stylesheet" href="assets/style.css?v=ddb05ea531">
 <link rel="icon" href="assets/img/labhd.png">
 <script>try{var t=localStorage.getItem('smd-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Tipos de agentes","description":"Quatro eixos independentes — interação, autonomia, ambiente e modelo econômico — em vez de uma lista única de categorias.","url":"https://agentes.metodosdigitais.org/entenda-tipos.html","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Agentes Acadêmicos","url":"https://agentes.metodosdigitais.org/"}}</script>
@@ -83,7 +83,9 @@ independentes respondem melhor do que uma lista única de categorias.</p>
   <li><strong>Autônomo</strong> — trabalha por mais tempo dentro de limites definidos previamente.</li>
 </ol>
 <p>O eixo é de controle, não de qualidade: um agente assistivo com boa verificação é mais confiável que um
-autônomo sem registro.</p>
+autônomo sem registro. A gradação também não é uma escala única: níveis de automação se descrevem por função
+(obter informação, escolher opções, executar a ação) e não por um número global
+<span class="cite">(Parasuraman et al., 2000)</span>.</p>
 
 <h2 class="sec-h">3. Ambiente</h2>
 <p>Terminal · aplicativo desktop · navegador · editor de código · nuvem · instalação local. O ambiente decide
@@ -96,7 +98,8 @@ lista de recursos.</p>
   <div class="compare-col">
     <h3>Código aberto</h3>
     <p>O código pode ser lido, modificado e redistribuído sob uma licença. Não diz nada sobre o custo de
-    operação.</p>
+    operação. “Aberto” tem definição publicada, e ela trata de licença, não de preço
+    <span class="cite">(Open Source Initiative, s.d.)</span>.</p>
   </div>
   <div class="compare-col">
     <h3>Gratuito</h3>
@@ -106,7 +109,8 @@ lista de recursos.</p>
 <div class="compare">
   <div class="compare-col">
     <h3>Local</h3>
-    <p>Roda na máquina da pessoa. Pode ser aberto e gratuito, e ainda assim custar hardware e energia.</p>
+    <p>Roda na máquina da pessoa. Pode ser aberto e gratuito, e ainda assim custar hardware e energia. Rodar
+    localmente não garante sigilo: um harness instalado no computador pode enviar prompts a modelos em nuvem.</p>
   </div>
   <div class="compare-col">
     <h3>Proprietário</h3>
@@ -122,13 +126,13 @@ lista de recursos.</p>
 
 <p>Com os quatro eixos na mão, a próxima página trata da decisão prática:
 <a href="entenda-escolha.html">escolher um agente</a>.</p>
-<nav class="entenda-pager"><a class="pg-prev" href="entenda-anatomia.html"><span>Anterior</span><strong>Anatomia</strong></a><a class="pg-next" href="entenda-escolha.html"><span>Próximo</span><strong>Escolha um agente</strong></a></nav>
+<section class="fontes" aria-labelledby="fontes-h"><h2 class="sec-h" id="fontes-h">Fontes desta página</h2><ul class="fontes-lista"><li>OSI. <strong>The Open Source Definition</strong>. Open Source Initiative. Disponível em: <a href="https://opensource.org/osd" rel="noopener">https://opensource.org/osd</a>. Acesso em: 4 dez. 2026.</li><li>PARASURAMAN, R.; SHERIDAN, T.B.; WICKENS, C.D. <strong>A model for types and levels of human interaction with automation</strong>. Institute of Electrical and Electronics Engineers (IEEE). 2000. Disponível em: <a href="https://doi.org/10.1109/3468.844354" rel="noopener">https://doi.org/10.1109/3468.844354</a>. Acesso em: 4 dez. 2026.</li></ul><p class="fontes-nota">Referências conferidas em 4 de dezembro de 2026. As entradas completas, com o que cada fonte sustenta, estão na <a href="bibliografia.html">bibliografia</a>.</p></section><nav class="entenda-pager"><a class="pg-prev" href="entenda-anatomia.html"><span>Anterior</span><strong>Anatomia</strong></a><a class="pg-next" href="entenda-escolha.html"><span>Próximo</span><strong>Escolha um agente</strong></a></nav>
 </main>
 <footer class="site"><div class="wrap">
   <span><img src="assets/img/labhd.webp" alt="" style="width:20px;height:20px;border-radius:50%;vertical-align:-5px;margin-right:7px;background:#0a1f0c">Laboratório de Humanidades Digitais — Universidade Federal da Bahia (LABHDUFBA)</span>
-  <nav class="footer-nav" aria-label="Sobre"><a href="sobre.html">Sobre</a> · <a href="https://github.com/LABHDUFBA/agentesacademicos" rel="noopener">GitHub</a> · <a href="api/registry.json">Catálogo JSON</a> · <a href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/registry/EDITORIAL_POLICY.md">Política editorial</a> · <a href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/LICENSE">Licença</a></nav>
+  <nav class="footer-nav" aria-label="Sobre"><a href="sobre.html">Sobre</a> · <a href="bibliografia.html">Bibliografia</a> · <a href="https://github.com/LABHDUFBA/agentesacademicos" rel="noopener">GitHub</a> · <a href="api/registry.json">Catálogo JSON</a> · <a href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/registry/EDITORIAL_POLICY.md">Política editorial</a> · <a href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/LICENSE">Licença</a></nav>
   <span>Código e documentação originais: MIT · sem rastreamento, sem cookies</span>
   <span>Ícones: Zotero (marca da Corporation for Digital Scholarship) e Hermes Agent (Nous Research), usados apenas para indicar integração.</span>
 </div></footer>
-<script src="assets/app.js?v=d31daa41bf"></script>
+<script src="assets/app.js?v=ddb05ea531"></script>
 </body></html>

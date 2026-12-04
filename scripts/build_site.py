@@ -21,7 +21,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import content  # noqa: E402  (editorial copy lives next to this generator)
-import content_entenda as ce  # noqa: E402  (seção "Entenda os agentes")
+import content_entenda as ce
+import references as refs  # noqa: E402  (seção "Entenda os agentes")
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "registry" / "registry.json"
@@ -475,6 +476,8 @@ PAGES = {
     "entenda_escolha": ("entenda-escolha.html", "choose-agent.html"),
     "entenda_limites": ("entenda-limites.html", "limits.html"),
     "glossario": ("glossario.html", "glossary.html"),
+    # Página central de fontes: sustenta o percurso "Entenda" e é citada por ele.
+    "bibliografia": ("bibliografia.html", "bibliography.html"),
 }
 
 ENTENDA_PAGES = ("entenda", "entenda_agentes", "entenda_funciona", "entenda_anatomia",
@@ -1344,6 +1347,25 @@ summary:focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
 .compare-col{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg-soft)}
 .compare-col h3{margin:0 0 6px;font-size:0.9375rem;color:var(--ink)}
 .compare-col p{margin:0;font-size:0.9375rem;line-height:1.55;color:var(--muted)}
+/* citações e bibliografia */
+.cite{font-size:0.9375em;color:var(--muted);white-space:nowrap}
+.fontes{margin-top:38px;padding-top:16px;border-top:1px solid var(--line);max-width:86ch}
+.fontes .sec-h{font-size:0.9375rem;margin-bottom:8px}
+.fontes-lista{list-style:none;margin:0;padding-left:18px;font-size:0.8125rem;line-height:1.65;color:var(--muted)}
+.fontes-lista li{position:relative}
+.fontes-lista li::before{content:'·';position:absolute;left:-14px;color:var(--brand)}
+.fontes-lista li{margin:0 0 8px}
+.fontes-lista a{word-break:break-word}
+.fontes-nota{margin:12px 0 0;font-size:0.75rem;line-height:1.55;color:var(--muted)}
+.biblio-grupo{margin:30px 0 0;max-width:86ch}
+.biblio-grupo .sec-h{margin-bottom:2px}
+.biblio-lista{list-style:none;margin:0;padding:0}
+.biblio-lista li{padding:12px 0;border-top:1px solid var(--line);font-size:0.875rem;line-height:1.65;color:var(--ink)}
+.biblio-lista li:last-child{border-bottom:1px solid var(--line)}
+.biblio-lista a{word-break:break-word}
+.biblio-uso{margin:6px 0 0;font-size:0.75rem;color:var(--muted);font-family:var(--mono)}
+.biblio-uso a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.biblio-lista li:target{background:var(--brand-soft)}
 .entenda-pager{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:34px 0 0;
   padding-top:18px;border-top:1px solid var(--line)}
 .entenda-pager a{display:flex;flex-direction:column;gap:2px;min-height:44px;text-decoration:none;
@@ -1836,6 +1858,8 @@ def site_footer(hub: dict, lang: str, rel: str) -> str:
     repo = (hub.get("repo_url") or "https://github.com/LABHDUFBA/agentesacademicos").rstrip("/")
     links = [
         f'<a href="{rel}{page_path("about", lang)}">{t(lang, "footer_about")}</a>',
+        f'<a href="{rel}{page_path("bibliografia", lang)}">'
+        f'{"Bibliografia" if lang == "pt" else "Bibliography"}</a>',
         f'<a href="{repo}" rel="noopener">{t(lang, "footer_github")}</a>',
         f'<a href="{rel}api/registry.json">{t(lang, "footer_registry")}</a>',
         f'<a href="{repo}/blob/main/registry/EDITORIAL_POLICY.md">{t(lang, "footer_policy")}</a>',
@@ -2294,6 +2318,68 @@ def render_concepts_page(hub: dict, lang: str) -> str:
         t(lang, "page_concepts_d"), body, active="concepts")
 
 
+USOS: dict[tuple[str, str], list[dict]] = {}
+
+
+def render_bibliografia(hub: dict, lang: str) -> str:
+    """Página central de fontes, em ABNT (PT) ou APA 7 (EN), a partir do mesmo JSON."""
+    rel = "" if lang == "pt" else "../"
+    usada_em: dict[str, list[str]] = {}
+    for (page, lg), usos in USOS.items():
+        if lg != lang:
+            continue
+        for u in usos:
+            for rid in u["fontes"]:
+                usada_em.setdefault(rid, [])
+                if page not in usada_em[rid]:
+                    usada_em[rid].append(page)
+
+    rotulos = dict(ce.TRILHA[lang])
+    blocos = []
+    for titulo, lista in refs.por_categoria(lang):
+        itens = []
+        for r in lista:
+            paginas = [p for p in usada_em.get(r["id"], []) if p in rotulos]
+            uso = ""
+            if paginas:
+                links = ", ".join(
+                    f'<a href="{rel}{page_path(p, lang)}">{esc(rotulos[p])}</a>' for p in paginas)
+                uso = ("<p class=\"biblio-uso\">" +
+                       ("Sustenta: " if lang == "pt" else "Supports: ") + links + "</p>")
+            itens.append(f'<li id="ref-{r["id"]}">{refs.entrada(r, lang)}{uso}</li>')
+        blocos.append(f'<section class="biblio-grupo"><h2 class="sec-h">{esc(titulo)}</h2>'
+                      f'<ol class="biblio-lista">{"".join(itens)}</ol></section>')
+
+    if lang == "pt":
+        intro = ('<p class="lede-strong">Toda afirmação substantiva deste percurso remete a uma fonte. '
+                 'As entradas abaixo estão no mesmo formato dos metadados que geram as citações no texto, '
+                 'e cada uma informa em quais páginas ela sustenta o quê.</p>'
+                 '<p>As referências foram conferidas em <strong>4 de dezembro de 2026</strong>: os DOI na API '
+                 'do Crossref, os preprints na API do arXiv, as demais páginas abertas no navegador. '
+                 'Data de acesso registrada por item.</p>')
+        nota = ('<p class="fontes-nota">Documentação de fornecedor aparece separada de propósito. '
+                'A documentação da Anthropic, da OpenAI ou do Google explica muito bem o próprio sistema, '
+                'mas não sustenta sozinha afirmações gerais sobre agentes — para isso entram a literatura '
+                'acadêmica, os relatórios institucionais e as especificações abertas.</p>')
+        titulo = "Bibliografia"
+        lede = "As fontes que sustentam as definições, tipologias, riscos e recomendações deste site."
+    else:
+        intro = ('<p class="lede-strong">Every substantive claim in this path points to a source. '
+                 'The entries below come from the same metadata that generates the in-text citations, '
+                 'and each one states which pages it supports.</p>'
+                 '<p>References were checked on <strong>4 December 2026</strong>: DOIs against the Crossref '
+                 'API, preprints against the arXiv API, the remaining pages opened in a browser. '
+                 'Access dates are recorded per item.</p>')
+        nota = ('<p class="fontes-nota">Vendor documentation is kept apart on purpose. '
+                'Anthropic, OpenAI or Google documentation explains its own system very well, but it does '
+                'not on its own support general claims about agents — academic literature, institutional '
+                'reports and open specifications do that.</p>')
+        titulo = "Bibliography"
+        lede = "The sources behind this site's definitions, typologies, risks and recommendations."
+    corpo = intro + "".join(blocos) + nota
+    return render_static_page(hub, lang, "bibliografia", titulo, lede, lede, corpo, active="entenda")
+
+
 def entenda_subnav(lang: str, rel: str, active: str) -> str:
     """Percurso da seção: a navegação interna existe porque o menu principal não tem lugar
     para oito itens, e a ordem é parte do argumento pedagógico."""
@@ -2329,7 +2415,11 @@ def render_entenda_page(hub: dict, lang: str, page: str) -> str:
     rel = "" if lang == "pt" else "../"
     title, lede = ce.H[page][lang]
     body = _fill(ce.BODY[page][lang], lang, rel, hub)
-    corpo = entenda_subnav(lang, rel, page) + body + _entenda_vizinhos(lang, rel, page)
+    # Citações: [[cite:id|função]] → (Autor, ano) formatado em ABNT ou APA.
+    body, usos = refs.expandir(body, lang)
+    USOS[(page, lang)] = usos
+    fontes = refs.fontes_desta_pagina(usos, lang, rel + page_path("bibliografia", lang))
+    corpo = entenda_subnav(lang, rel, page) + body + fontes + _entenda_vizinhos(lang, rel, page)
     return render_static_page(hub, lang, page, title, lede, lede, corpo, active="entenda")
 
 
@@ -2895,6 +2985,8 @@ def build(out: Path) -> dict:
             render = render_glossario if page == "glossario" else None
             html_page = render(hub, lang) if render else render_entenda_page(hub, lang, page)
             _write_html(base / page_path(page, lang).split("/")[-1], html_page)
+        _write_html(base / page_path("bibliografia", lang).split("/")[-1],
+                    render_bibliografia(hub, lang))
         for s in reg["skills"]:
             _write_html(base / "skills" / f"{s['slug']}.html",
                         render_skill(s, hub, stages, lang, reg.get("disciplines") or {}, dims))
@@ -2920,6 +3012,10 @@ def build(out: Path) -> dict:
     if brief.exists():
         shutil.copy(brief, dl / "skill-brief.md")
 
+    (out / "registry").mkdir(parents=True, exist_ok=True)
+    (out / "registry" / "reference-map.json").write_text(
+        json.dumps(refs.mapa({f"{p}:{lg}": u for (p, lg), u in USOS.items() if lg == "pt"}),
+                   indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     (out / "api").mkdir(parents=True, exist_ok=True)
     (out / "api" / "registry.json").write_text(
         json.dumps(reg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

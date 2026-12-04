@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="../assets/fonts/heebo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/signika.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=d31daa41bf">
+<link rel="stylesheet" href="../assets/style.css?v=ddb05ea531">
 <link rel="icon" href="../assets/img/labhd.png">
 <script>try{var t=localStorage.getItem('smd-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Anatomy of an agent","description":"Eight components present in any serious agent, from the model to the accountable person.","url":"https://agentes.metodosdigitais.org/en/anatomy.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Agentes Acadêmicos","url":"https://agentes.metodosdigitais.org/"}}</script>
@@ -60,8 +60,10 @@
     <p class="lede">Eight components present in any serious agent, from the model to the accountable person.</p>
   </header>
   <nav class="entenda-nav" aria-label="Section path"><a href="../en/start.html">Overview</a><a href="../en/what-are-agents.html">What an agent is</a><a href="../en/how-agents-work.html">How it works</a><a href="../en/anatomy.html" class="on" aria-current="page">Anatomy</a><a href="../en/agent-types.html">Types</a><a href="../en/choose-agent.html">Choosing an agent</a><a href="../en/limits.html">Limits and risk</a><a href="../en/glossary.html">Glossary</a></nav>
-<p class="lede-strong">Eight components appear, under different names, in any agent doing serious work.
-Recognising them is what lets you compare tools instead of comparing labels.</p>
+<p class="lede-strong">Eight components, gathered here as this site's analytical scheme — not a universal
+ontology. Recognising them is what lets you compare tools instead of comparing labels. The minimal split in
+technical writing is leaner — model, context and tools <span class="cite">(Li, n.d.)</span> — while
+academic surveys add planning, memory and an action profile <span class="cite">(Wang et al., 2024)</span>.</p>
 
 <h2 class="sec-h">The eight components</h2>
 <div class="cgrid">
@@ -110,15 +112,22 @@ differently because of their harness. One may ask for confirmation before deleti
   to install it into.</p>
 </div>
 
+<p>The definition of a skill is not this site's analogy. The format — a folder with instructions, scripts and
+references, loaded when the task matches — has a published specification <span class="cite">(Agent Skills, n.d.)</span>,
+and it is the same mechanism described in the documentation of the agent that adopted it first
+<span class="cite">(Anthropic, n.d.; Anthropic, n.d.)</span>. The link between agent and
+external tools is also standardised <span class="cite">(Model Context Protocol, 2025)</span>, which is what lets you swap harnesses without
+rewriting the tool.</p>
+
 <p>The combinations among these four vary widely in practice — the next page organises them into
 <a href="../en/agent-types.html">axes</a>.</p>
-<nav class="entenda-pager"><a class="pg-prev" href="../en/how-agents-work.html"><span>Previous</span><strong>How it works</strong></a><a class="pg-next" href="../en/agent-types.html"><span>Next</span><strong>Types</strong></a></nav>
+<section class="fontes" aria-labelledby="fontes-h"><h2 class="sec-h" id="fontes-h">Sources for this page</h2><ul class="fontes-lista"><li>Agent Skills (n.d.). <em>Agent Skills Specification</em>. <a href="https://agentskills.io/specification" rel="noopener">https://agentskills.io/specification</a></li><li>Anthropic (n.d.). <em>Agent Skills: overview</em>. <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" rel="noopener">https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview</a></li><li>Anthropic (n.d.). <em>Extend Claude with skills</em>. <a href="https://code.claude.com/docs/en/skills" rel="noopener">https://code.claude.com/docs/en/skills</a></li><li>Li, B. (n.d.). <em>AI Agents in Depth: From principles to practice</em>. <a href="https://bojieli.github.io/ai-agent-book/astro/en" rel="noopener">https://bojieli.github.io/ai-agent-book/astro/en</a></li><li>MCP (2025). <em>Model Context Protocol Specification, version 2025-11-25</em>. <a href="https://modelcontextprotocol.io/specification/2025-11-25" rel="noopener">https://modelcontextprotocol.io/specification/2025-11-25</a></li><li>Wang, L., Ma, C., Feng, X., Zhang, Z., Yang, H., Zhang, J., Chen, Z., Tang, J., Chen, X., Lin, Y., Zhao, W. X., Wei, Z., &amp; Wen, J. (2024). <em>A survey on large language model based autonomous agents</em>. <a href="https://doi.org/10.1007/s11704-024-40231-1" rel="noopener">https://doi.org/10.1007/s11704-024-40231-1</a></li></ul><p class="fontes-nota">References checked on 4 December 2026. Full entries, with what each source supports, are in the <a href="../en/bibliography.html">bibliography</a>.</p></section><nav class="entenda-pager"><a class="pg-prev" href="../en/how-agents-work.html"><span>Previous</span><strong>How it works</strong></a><a class="pg-next" href="../en/agent-types.html"><span>Next</span><strong>Types</strong></a></nav>
 </main>
 <footer class="site"><div class="wrap">
   <span><img src="../assets/img/labhd.webp" alt="" style="width:20px;height:20px;border-radius:50%;vertical-align:-5px;margin-right:7px;background:#0a1f0c">Laboratório de Humanidades Digitais — Universidade Federal da Bahia (LABHDUFBA)</span>
-  <nav class="footer-nav" aria-label="About"><a href="../en/about.html">About</a> · <a href="https://github.com/LABHDUFBA/agentesacademicos" rel="noopener">GitHub</a> · <a href="../api/registry.json">JSON catalogue</a> · <a href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/registry/EDITORIAL_POLICY.md">Editorial policy</a> · <a href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/LICENSE">Licence</a></nav>
+  <nav class="footer-nav" aria-label="About"><a href="../en/about.html">About</a> · <a href="../en/bibliography.html">Bibliography</a> · <a href="https://github.com/LABHDUFBA/agentesacademicos" rel="noopener">GitHub</a> · <a href="../api/registry.json">JSON catalogue</a> · <a href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/registry/EDITORIAL_POLICY.md">Editorial policy</a> · <a href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/LICENSE">Licence</a></nav>
   <span>Original code and documentation: MIT · no tracking, no cookies</span>
   <span>Icons: Zotero (trademark of the Corporation for Digital Scholarship) and Hermes Agent (Nous Research), used only to indicate integration.</span>
 </div></footer>
-<script src="../assets/app.js?v=d31daa41bf"></script>
+<script src="../assets/app.js?v=ddb05ea531"></script>
 </body></html>

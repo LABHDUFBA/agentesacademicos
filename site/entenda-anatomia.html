@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anatomia de um agente</title>
-<meta name="description" content="Oito componentes que aparecem em qualquer agente sério, do modelo à pessoa responsável.">
+<meta name="description" content="Oito componentes que este site usa para descrever a anatomia de um agente, do modelo à pessoa responsável.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://agentes.metodosdigitais.org/entenda-anatomia.html">
 <link rel="alternate" hreflang="pt-BR" href="https://agentes.metodosdigitais.org/entenda-anatomia.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://agentes.metodosdigitais.org/entenda-anatomia.html">
 <meta property="og:site_name" content="Agentes Acadêmicos">
 <meta property="og:title" content="Anatomia de um agente">
-<meta property="og:description" content="Oito componentes que aparecem em qualquer agente sério, do modelo à pessoa responsável.">
+<meta property="og:description" content="Oito componentes que este site usa para descrever a anatomia de um agente, do modelo à pessoa responsável.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agentes.metodosdigitais.org/entenda-anatomia.html">
 <meta property="og:locale" content="pt_BR">
@@ -21,10 +21,10 @@
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="assets/fonts/heebo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/signika.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=d31daa41bf">
+<link rel="stylesheet" href="assets/style.css?v=ddb05ea531">
 <link rel="icon" href="assets/img/labhd.png">
 <script>try{var t=localStorage.getItem('smd-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Anatomia de um agente","description":"Oito componentes que aparecem em qualquer agente sério, do modelo à pessoa responsável.","url":"https://agentes.metodosdigitais.org/entenda-anatomia.html","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Agentes Acadêmicos","url":"https://agentes.metodosdigitais.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Anatomia de um agente","description":"Oito componentes que este site usa para descrever a anatomia de um agente, do modelo à pessoa responsável.","url":"https://agentes.metodosdigitais.org/entenda-anatomia.html","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Agentes Acadêmicos","url":"https://agentes.metodosdigitais.org/"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Pular para o conteúdo</a>
@@ -57,11 +57,14 @@
 </div></header><main id="main" class="wrap page">
   <header class="page-head">
     <h1>Anatomia de um agente</h1>
-    <p class="lede">Oito componentes que aparecem em qualquer agente sério, do modelo à pessoa responsável.</p>
+    <p class="lede">Oito componentes que este site usa para descrever a anatomia de um agente, do modelo à pessoa responsável.</p>
   </header>
   <nav class="entenda-nav" aria-label="Percurso da seção"><a href="entenda.html">Visão geral</a><a href="entenda-agentes.html">O que é um agente</a><a href="entenda-funcionamento.html">Como funciona</a><a href="entenda-anatomia.html" class="on" aria-current="page">Anatomia</a><a href="entenda-tipos.html">Tipos</a><a href="entenda-escolha.html">Escolha um agente</a><a href="entenda-limites.html">Limites e risco</a><a href="glossario.html">Glossário</a></nav>
-<p class="lede-strong">Oito componentes aparecem, com nomes diferentes, em qualquer agente que faça
-trabalho sério. Reconhecê-los é o que permite comparar ferramentas em vez de comparar rótulos.</p>
+<p class="lede-strong">Oito componentes, reunidos aqui como esquema analítico deste site — não como
+ontologia universal. Reconhecê-los é o que permite comparar ferramentas em vez de comparar rótulos. A divisão
+mínima da literatura técnica é mais econômica — modelo, contexto e ferramentas
+<span class="cite">(Li, s.d.)</span> — e os levantamentos acadêmicos acrescentam planejamento, memória e
+perfil de ação <span class="cite">(Wang et al., 2024)</span>.</p>
 
 <h2 class="sec-h">Os oito componentes</h2>
 <div class="cgrid">
@@ -110,15 +113,22 @@ antes de apagar arquivo e o outro não.</p>
   agente: copia um procedimento para uma pasta que o agente lê. Quem não tem agente não tem onde instalar.</p>
 </div>
 
+<p>A definição de skill não é analogia deste site. O formato — uma pasta com instruções, scripts e referências,
+carregada quando a tarefa corresponde — tem especificação publicada <span class="cite">(Agent Skills, s.d.)</span>, e
+é o mesmo mecanismo descrito na documentação do agente que o adotou primeiro
+<span class="cite">(Anthropic, s.d.; Anthropic, s.d.)</span>. A ligação entre agente e
+ferramentas externas também é padronizada <span class="cite">(Model Context Protocol, 2025)</span>, o que permite trocar de harness sem
+reescrever a ferramenta.</p>
+
 <p>As combinações entre esses quatro componentes variam muito na prática — é o que a próxima página
 organiza em <a href="entenda-tipos.html">eixos</a>.</p>
-<nav class="entenda-pager"><a class="pg-prev" href="entenda-funcionamento.html"><span>Anterior</span><strong>Como funciona</strong></a><a class="pg-next" href="entenda-tipos.html"><span>Próximo</span><strong>Tipos</strong></a></nav>
+<section class="fontes" aria-labelledby="fontes-h"><h2 class="sec-h" id="fontes-h">Fontes desta página</h2><ul class="fontes-lista"><li>AGENT SKILLS. <strong>Agent Skills Specification</strong>. agentskills.io. Disponível em: <a href="https://agentskills.io/specification" rel="noopener">https://agentskills.io/specification</a>. Acesso em: 4 dez. 2026.</li><li>ANTHROPIC. <strong>Agent Skills: overview</strong>. s.d. Disponível em: <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" rel="noopener">https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview</a>. Acesso em: 4 dez. 2026.</li><li>ANTHROPIC. <strong>Extend Claude with skills</strong>. s.d. Disponível em: <a href="https://code.claude.com/docs/en/skills" rel="noopener">https://code.claude.com/docs/en/skills</a>. Acesso em: 4 dez. 2026.</li><li>LI, Bojie. <strong>AI Agents in Depth: From principles to practice</strong>. Disponível em: <a href="https://bojieli.github.io/ai-agent-book/astro/en" rel="noopener">https://bojieli.github.io/ai-agent-book/astro/en</a>. Acesso em: 4 dez. 2026.</li><li>MCP. <strong>Model Context Protocol Specification, version 2025-11-25</strong>. Anthropic / comunidade MCP. 2025. Disponível em: <a href="https://modelcontextprotocol.io/specification/2025-11-25" rel="noopener">https://modelcontextprotocol.io/specification/2025-11-25</a>. Acesso em: 4 dez. 2026.</li><li>WANG, Lei et al. <strong>A survey on large language model based autonomous agents</strong>. Springer Science and Business Media LLC. 2024. Disponível em: <a href="https://doi.org/10.1007/s11704-024-40231-1" rel="noopener">https://doi.org/10.1007/s11704-024-40231-1</a>. Acesso em: 4 dez. 2026.</li></ul><p class="fontes-nota">Referências conferidas em 4 de dezembro de 2026. As entradas completas, com o que cada fonte sustenta, estão na <a href="bibliografia.html">bibliografia</a>.</p></section><nav class="entenda-pager"><a class="pg-prev" href="entenda-funcionamento.html"><span>Anterior</span><strong>Como funciona</strong></a><a class="pg-next" href="entenda-tipos.html"><span>Próximo</span><strong>Tipos</strong></a></nav>
 </main>
 <footer class="site"><div class="wrap">
   <span><img src="assets/img/labhd.webp" alt="" style="width:20px;height:20px;border-radius:50%;vertical-align:-5px;margin-right:7px;background:#0a1f0c">Laboratório de Humanidades Digitais — Universidade Federal da Bahia (LABHDUFBA)</span>
-  <nav class="footer-nav" aria-label="Sobre"><a href="sobre.html">Sobre</a> · <a href="https://github.com/LABHDUFBA/agentesacademicos" rel="noopener">GitHub</a> · <a href="api/registry.json">Catálogo JSON</a> · <a href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/registry/EDITORIAL_POLICY.md">Política editorial</a> · <a href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/LICENSE">Licença</a></nav>
+  <nav class="footer-nav" aria-label="Sobre"><a href="sobre.html">Sobre</a> · <a href="bibliografia.html">Bibliografia</a> · <a href="https://github.com/LABHDUFBA/agentesacademicos" rel="noopener">GitHub</a> · <a href="api/registry.json">Catálogo JSON</a> · <a href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/registry/EDITORIAL_POLICY.md">Política editorial</a> · <a href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/LICENSE">Licença</a></nav>
   <span>Código e documentação originais: MIT · sem rastreamento, sem cookies</span>
   <span>Ícones: Zotero (marca da Corporation for Digital Scholarship) e Hermes Agent (Nous Research), usados apenas para indicar integração.</span>
 </div></footer>
-<script src="assets/app.js?v=d31daa41bf"></script>
+<script src="assets/app.js?v=ddb05ea531"></script>
 </body></html>

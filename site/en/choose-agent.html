@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="../assets/fonts/heebo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/signika.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=d31daa41bf">
+<link rel="stylesheet" href="../assets/style.css?v=ddb05ea531">
 <link rel="icon" href="../assets/img/labhd.png">
 <script>try{var t=localStorage.getItem('smd-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Choosing an agent","description":"What to ask before adopting an agent, and why agent, model, provider and billing are four separate decisions.","url":"https://agentes.metodosdigitais.org/en/choose-agent.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Agentes Acadêmicos","url":"https://agentes.metodosdigitais.org/"}}</script>
@@ -67,7 +67,7 @@ the model, the model provider and the billing model.</p>
 <div class="cgrid">
   <article class="ccard"><h3>Agent (harness)</h3><p>Where the work happens: interface, tools, permissions,
   memory, stopping points.</p></article>
-  <article class="ccard"><h3>Model</h3><p>Who interprets and reasons. Can be swapped inside the same agent,
+  <article class="ccard"><h3>Model</h3><p>Who interprets and proposes actions. Can be swapped inside the same agent,
   sometimes per task.</p></article>
   <article class="ccard"><h3>Provider</h3><p>Who serves the model, and under which data, retention and
   availability policy.</p></article>
@@ -80,7 +80,9 @@ the model, the model provider and the billing model.</p>
 <ol class="path-steps">
   <li><strong>Where does my data pass?</strong> Local machine, vendor cloud, model provider, third
   parties.</li>
-  <li><strong>Which permissions does it ask for?</strong> Files, terminal, browser, credentials.</li>
+  <li><strong>Which permissions does it ask for?</strong> Files, terminal, browser, credentials — the attack
+  surface that risk frameworks and agent security sheets address first
+  <span class="cite">(Tabassi, 2023; OWASP Foundation, n.d.)</span>.</li>
   <li><strong>Does it stop?</strong> Is there confirmation before irreversible action, and a cost cap?</li>
   <li><strong>What is recorded?</strong> Per-step log, artefacts, the ability to reconstruct what was
   done.</li>
@@ -116,17 +118,23 @@ project's official pages on <strong>4 December 2026</strong>.</p>
   <li>
     <p class="agent-head"><strong>Codex CLI</strong><span class="agent-meta">Apache-2.0 · terminal</span></p>
     <p>From OpenAI. Project instructions enter through <code>AGENTS.md</code>: the skill becomes text inside
-    those instructions, and the scripts stay out.</p>
+    those instructions, and the scripts stay out <span class="cite">(OpenAI, n.d.)</span>.</p>
   </li>
   <li>
     <p class="agent-head"><strong>Gemini CLI</strong><span class="agent-meta">Apache-2.0 · terminal</span></p>
     <p>From Google. Persistent context through <code>GEMINI.md</code>, plus reusable custom
-    commands.</p>
+    commands <span class="cite">(Google, n.d.)</span>.</p>
   </li>
 </ul>
 
 <p>Cline, Aider, Continue, Goose and OpenHands are other open harnesses; they are not listed here because we
 have not yet checked each one's documentation for this date.</p>
+
+<p>There is reason to distrust ready-made comparisons: the numbers in circulation measure different task
+sets, with different success criteria, and rarely state cost per completed task
+<span class="cite">(Kapoor et al., 2024)</span>. An inventory of deployed agents, with declared fields for
+autonomy, architecture and safety, is a better starting point
+<span class="cite">(Staufer et al., 2026)</span>.</p>
 
 <div class="callout">
   <p><strong>What this page still leaves out.</strong> Performance, cost per task and comparative quality.
@@ -156,20 +164,20 @@ have not yet checked each one's documentation for this date.</p>
   </div>
   <div class="compare-col">
     <h3>No date</h3>
-    <p>Tools change version weekly. A record without a verification date is not information, it is the
+    <p>Tools can change version quickly. A record without a verification date is not information, it is the
     author's memory.</p>
   </div>
 </div>
 
 <p>Once chosen, the path is to <a href="../en/using.html">install and use it</a> — or return to
 <a href="../en/limits.html">limits</a>, if the decision involves third-party data.</p>
-<nav class="entenda-pager"><a class="pg-prev" href="../en/agent-types.html"><span>Previous</span><strong>Types</strong></a><a class="pg-next" href="../en/limits.html"><span>Next</span><strong>Limits and risk</strong></a></nav>
+<section class="fontes" aria-labelledby="fontes-h"><h2 class="sec-h" id="fontes-h">Sources for this page</h2><ul class="fontes-lista"><li>Google (n.d.). <em>Provide context with GEMINI.md files</em>. <a href="https://www.geminicli.com/docs/cli/gemini-md" rel="noopener">https://www.geminicli.com/docs/cli/gemini-md</a></li><li>Kapoor, S., Stroebl, B., Siegel, Z. S., Nadgir, A., &amp; Narayanan, A. (2024). AI Agents That Matter. <em>arXiv</em>. <a href="https://doi.org/10.48550/arXiv.2407.01502" rel="noopener">https://doi.org/10.48550/arXiv.2407.01502</a></li><li>OpenAI (n.d.). <em>Custom instructions with AGENTS.md</em>. <a href="https://developers.openai.com/codex/guides/agents-md" rel="noopener">https://developers.openai.com/codex/guides/agents-md</a></li><li>OWASP (n.d.). <em>AI Agent Security Cheat Sheet</em>. <a href="https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html" rel="noopener">https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html</a></li><li>Staufer, L., Feng, K., Wei, K., Bailey, L., Duan, Y., Yang, M., Ozisik, A. P., Casper, S., &amp; Kolt, N. (2026). <em>The 2025 AI Agent Index: Documenting Technical and Safety Features of Deployed Agentic AI Systems</em>. <a href="https://doi.org/10.1145/3805689.3806728" rel="noopener">https://doi.org/10.1145/3805689.3806728</a></li><li>Tabassi, E. (2023). <em>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</em>. National Institute of Standards and Technology (U.S.). <a href="https://doi.org/10.6028/nist.ai.100-1" rel="noopener">https://doi.org/10.6028/nist.ai.100-1</a></li></ul><p class="fontes-nota">References checked on 4 December 2026. Full entries, with what each source supports, are in the <a href="../en/bibliography.html">bibliography</a>.</p></section><nav class="entenda-pager"><a class="pg-prev" href="../en/agent-types.html"><span>Previous</span><strong>Types</strong></a><a class="pg-next" href="../en/limits.html"><span>Next</span><strong>Limits and risk</strong></a></nav>
 </main>
 <footer class="site"><div class="wrap">
   <span><img src="../assets/img/labhd.webp" alt="" style="width:20px;height:20px;border-radius:50%;vertical-align:-5px;margin-right:7px;background:#0a1f0c">Laboratório de Humanidades Digitais — Universidade Federal da Bahia (LABHDUFBA)</span>
-  <nav class="footer-nav" aria-label="About"><a href="../en/about.html">About</a> · <a href="https://github.com/LABHDUFBA/agentesacademicos" rel="noopener">GitHub</a> · <a href="../api/registry.json">JSON catalogue</a> · <a href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/registry/EDITORIAL_POLICY.md">Editorial policy</a> · <a href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/LICENSE">Licence</a></nav>
+  <nav class="footer-nav" aria-label="About"><a href="../en/about.html">About</a> · <a href="../en/bibliography.html">Bibliography</a> · <a href="https://github.com/LABHDUFBA/agentesacademicos" rel="noopener">GitHub</a> · <a href="../api/registry.json">JSON catalogue</a> · <a href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/registry/EDITORIAL_POLICY.md">Editorial policy</a> · <a href="https://github.com/LABHDUFBA/agentesacademicos/blob/main/LICENSE">Licence</a></nav>
   <span>Original code and documentation: MIT · no tracking, no cookies</span>
   <span>Icons: Zotero (trademark of the Corporation for Digital Scholarship) and Hermes Agent (Nous Research), used only to indicate integration.</span>
 </div></footer>
-<script src="../assets/app.js?v=d31daa41bf"></script>
+<script src="../assets/app.js?v=ddb05ea531"></script>
 </body></html>
