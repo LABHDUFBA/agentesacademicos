@@ -42,6 +42,8 @@ CATEGORIA_NOTA = {
            "not what agents in general are."),
 }
 
+NB = "\u00a0"
+
 MESES_PT = ("jan.", "fev.", "mar.", "abr.", "mai.", "jun.",
             "jul.", "ago.", "set.", "out.", "nov.", "dez.")
 
@@ -197,12 +199,12 @@ def abnt(r: dict) -> str:
     if r["tipo"] in TIPOS_ARTIGO:
         partes.append(f"{titulo}.")
         if r.get("veiculo"):
-            vol = f", v. {r['volume']}" if r.get("volume") else ""
-            num = f", n. {r['numero']}" if r.get("numero") else ""
+            vol = f", v.{NB}{r['volume']}" if r.get("volume") else ""
+            num = f", n.{NB}{r['numero']}" if r.get("numero") else ""
             if r.get("article-number"):
-                pag = f", art. {r['article-number']}"
+                pag = f", art.{NB}{r['article-number']}"
             elif r.get("paginas"):
-                pag = f", p. {r['paginas'].replace('-', '–')}"
+                pag = f", p.{NB}{r['paginas'].replace('-', '–')}"
             else:
                 pag = ""
             partes.append(f"<em>{html.escape(r['veiculo'])}</em>{vol}{num}{pag}")
@@ -256,12 +258,12 @@ def apa(r: dict) -> str:
         return texto + " <em>arXiv</em>." + (f' <a href="{html.escape(link)}" rel="noopener">'
                                             f'{html.escape(link)}</a>' if link else "")
     if r.get("veiculo") and r["tipo"] in TIPOS_ARTIGO:
-        vol = f", {r['volume']}" if r.get("volume") else ""
+        vol = f",{NB}{r['volume']}" if r.get("volume") else ""
         num = f"({r['numero']})" if r.get("numero") else ""
         if r.get("article-number"):
-            pag = f", Article {r['article-number']}"
+            pag = f", Article{NB}{r['article-number']}"
         elif r.get("paginas"):
-            pag = f", {r['paginas'].replace('-', '–')}"
+            pag = f",{NB}{r['paginas'].replace('-', '–')}"
         else:
             pag = ""
         texto += f" <em>{html.escape(r['veiculo'])}</em>{vol}{num}{pag}."
