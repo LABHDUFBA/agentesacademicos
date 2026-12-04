@@ -1797,7 +1797,7 @@ def site_header(rel: str, lang: str, hub: dict, page: str = "home",
         item("contribute", f"{rel}{page_path('contribute', lang)}", t(lang, "nav_contribute"), "cta"),
     ])
 
-    brand_small = "LABHDUFBA · UFBA"
+    brand_small = "LABHDUFBA"
     return f"""<header class="site"><div class="wrap">
   <a class="brand" href="{rel}{page_path('home', lang)}">
     <span class="mark"><img src="{rel}assets/img/labhd.webp" alt="LABHDUFBA"></span>
