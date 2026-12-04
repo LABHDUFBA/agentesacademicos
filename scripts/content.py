@@ -442,7 +442,7 @@ ABOUT = {
 
 <h2 class="sec-h">Como citar</h2>
 <div class="prose">
-<p>Para o catálogo, use o <code>CITATION.cff</code> do repositório e o DOI de conceito do projeto. Para uma skill específica, use o DOI de versão indicado na página do pacote, quando existir. O DOI de conceito identifica o registro que reúne as versões; o DOI de versão identifica a execução que você usou.</p>
+<p>Para o catálogo, use o <code>CITATION.cff</code> do repositório e o DOI de conceito do projeto. Para uma skill específica, use o DOI de versão indicado na página do pacote, quando existir. O DOI de conceito identifica o registro que reúne as versões; o DOI de versão identifica a versão arquivada que você usou.</p>
 </div>
 
 <h2 class="sec-h">Licenças e direitos</h2>
@@ -481,7 +481,7 @@ ABOUT = {
 
 <h2 class="sec-h">How to cite</h2>
 <div class="prose">
-<p>For the catalogue, use the repository's <code>CITATION.cff</code> and the project's concept DOI. For a specific skill, use the version DOI shown on the package page where one exists. The concept DOI identifies the record that gathers the versions; the version DOI identifies the run you used.</p>
+<p>For the catalogue, use the repository's <code>CITATION.cff</code> and the project's concept DOI. For a specific skill, use the version DOI shown on the package page where one exists. The concept DOI identifies the record that gathers the versions; the version DOI identifies the archived version you used.</p>
 </div>
 
 <h2 class="sec-h">Licences and rights</h2>

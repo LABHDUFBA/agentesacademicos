@@ -144,7 +144,7 @@ precisa resolver agora.</p>
   adoção, e as quatro decisões que costumam ser confundidas numa só.</li>
   <li><a href="{rel}{entenda_limites}"><strong>Limites e responsabilidade</strong></a> — o que o agente faz
   sem avisar, e quem responde.</li>
-  <li><a href="{rel}{glossario}"><strong>Glossário</strong></a> — trinta termos, com definição, exemplo e
+  <li><a href="{rel}{glossario}"><strong>Glossário</strong></a> — os termos-chave do percurso, com definição, exemplo e
   “não confundir com”.</li>
 </ol>
 
@@ -226,7 +226,7 @@ and memory condition what it may do. Every arrow is a dependency that can fail.<
   adoption, and the four decisions usually mistaken for one.</li>
   <li><a href="{rel}{entenda_limites}"><strong>Limits and responsibility</strong></a> — what the agent does
   without telling you, and who answers for it.</li>
-  <li><a href="{rel}{glossario}"><strong>Glossary</strong></a> — thirty terms with definition, example and
+  <li><a href="{rel}{glossario}"><strong>Glossary</strong></a> — the path's key terms, with definition, example and
   “not to be confused with”.</li>
 </ol>
 
@@ -1246,7 +1246,7 @@ VERBETES = {
   "Every model response is one inference.", "training", "entenda_escolha"),
  ("Licence", "The legal instrument defining what may be done with the code or content.",
   "A permissive licence allows commercial use with attribution.", "open source", "entenda_tipos"),
- ("Local", "Running on the user's own machine, with no data leaving it.",
+ ("Local", "Running on the user's own machine. Local execution does not by itself keep data on the machine: the harness may still call cloud models and APIs.",
   "Running the agent on a laptop instead of a server.", "cloud", "entenda_tipos"),
  ("Log", "Chronological record of what the system did, with date, action and result.",
   "One line per downloaded file, with size and status.", "report", "entenda_funciona"),

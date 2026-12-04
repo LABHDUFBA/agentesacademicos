@@ -291,7 +291,7 @@ T_EXTRA = {
   "package_citation": "CITATION.cff", "package_changelog": "Histórico de versões",
   "cite_bibtex": "BibTeX", "copy_bibtex": "Copiar BibTeX",
   "copy_cite": "Copiar citação", "cite_h": "Como citar",
-  "cite_note": "O DOI de versão identifica a execução; o DOI de conceito reúne as versões.",
+  "cite_note": "O DOI de versão identifica a versão arquivada; o DOI de conceito reúne as versões.",
   "roadmap_notice": "Este é um registro de roadmap, não um pacote publicado. Não há versão, DOI, citação de software, instalação ou evidência de execução.",
   "roadmap_documented": "O que está documentado",
   "roadmap_paths": "Trilhas previstas", "roadmap_deps": "Dependências previstas",
@@ -396,7 +396,7 @@ T_EXTRA = {
   "package_citation": "CITATION.cff", "package_changelog": "Changelog",
   "cite_bibtex": "BibTeX", "copy_bibtex": "Copy BibTeX",
   "copy_cite": "Copy citation", "cite_h": "How to cite",
-  "cite_note": "The version DOI identifies the run; the concept DOI gathers the versions.",
+  "cite_note": "The version DOI identifies the archived version; the concept DOI gathers the versions.",
   "roadmap_notice": "This is a roadmap record, not a published package. There is no version, DOI, software citation, installation or execution evidence.",
   "roadmap_documented": "What is documented",
   "roadmap_paths": "Planned paths", "roadmap_deps": "Planned dependencies",
@@ -2101,7 +2101,7 @@ def render_index(reg: dict, lang: str) -> str:
     out = html_head(title, hub.get("description_pt" if lang == "pt" else "description", ""),
                     rel, lang, hub, page="home", jsonld=jsonld)
     out += site_header(rel, lang, hub, page="home", active="home")
-    out += f"""<section class="hero"><div class="wrap">
+    out += f"""<main id="main"><section class="hero"><div class="wrap">
   <div class="hero-grid">
     <div class="hero-copy">
       <h1>{esc(site_name(hub, lang))}</h1>
@@ -2143,7 +2143,7 @@ def render_index(reg: dict, lang: str) -> str:
 """
     out += render_concepts(hub, lang, rel)
     out += f"""
-<main id="main" class="wrap">
+<div class="wrap">
   <section id="skills" aria-labelledby="skills-h">
     {render_newcomer(lang, rel)}
     <h2 class="sec-h" id="skills-h">{t(lang,"nav_catalogue")}</h2>
@@ -2184,7 +2184,7 @@ def render_index(reg: dict, lang: str) -> str:
     </select>
     </div>
     <button type="button" class="btn clear" id="clear-filters">{esc(t(lang,'filters_clear'))}</button>
-    <span class="count" role="status" aria-live="polite"><span id="count">{len(skills)}</span> {esc(t(lang,'results'))}</span>
+    <span class="count" role="status" aria-live="polite"><span id="count">{len(ordered)}</span> {esc(t(lang,'results'))}</span>
   </div>
   <p class="note filter-note">{esc(t(lang, 'type_note'))}</p>
   <div class="grid">
@@ -2207,7 +2207,10 @@ def render_index(reg: dict, lang: str) -> str:
     <p class="sec-p">{esc(t(lang,'roadmap_p'))}</p>
     <div class="grid roadmap-grid">
 """
-    out += "\n".join(card(s, lang, stages, rel) for s in planned)
+    # As fichas do roadmap não entram no seletor [data-skill] do catálogo: elas já aparecem
+    # na grade principal, e repeti-las inflava a contagem (24 resultados para 16 skills).
+    out += "\n".join(card(s, lang, stages, rel).replace("data-skill ", "data-roadmap ", 1)
+                      for s in planned)
     out += f"""
     </div>
     <p class="note">{esc(t(lang,'roadmap_note'))}</p>
@@ -2629,7 +2632,7 @@ def package_links(s: dict, lang: str) -> list[tuple[str, str]]:
     out = []
     for relpath, label in wanted:
         if (ROOT / slug / relpath).exists():
-            out.append((t(lang, label), f"{repo}/blob/main/{slug}/{relpath}"))
+            out.append((t(lang, label), repo_path(s, relpath)))
     return out
 
 
@@ -2669,6 +2672,26 @@ def evidence_list(s: dict, dims: list, lang: str) -> str:
     return f'<ul class="dims-list">{"".join(items)}</ul>'
 
 
+def repo_base(s: dict) -> str:
+    """Raiz do repositório no GitHub, sem o caminho da skill (o registry varia entre as duas formas)."""
+    repo = (s.get("repository") or "").rstrip("/")
+    slug = s.get("slug") or ""
+    for sufixo in (f"/tree/main/{slug}", f"/{slug}"):
+        if sufixo and repo.endswith(sufixo):
+            return repo[: -len(sufixo)]
+    return repo
+
+
+def repo_path(s: dict, relpath: str) -> str:
+    """Link para um arquivo dentro do diretório da skill."""
+    base = repo_base(s)
+    slug = s.get("slug") or ""
+    caminho = relpath.lstrip("/")
+    if slug and caminho.startswith(slug + "/"):
+        caminho = caminho[len(slug) + 1:]      # o registry às vezes já grava o caminho com o slug
+    return f"{base}/blob/main/{slug}/{caminho}" if slug and base else base
+
+
 def evidence_url(s: dict) -> str:
     """The registry stores either a URL or a repository-relative path; both must leave the site."""
     value = (s.get("evidence") or "").strip()
@@ -2676,8 +2699,7 @@ def evidence_url(s: dict) -> str:
         return ""
     if value.startswith(("http://", "https://")):
         return value
-    repo = (s.get("repository") or "").rstrip("/")
-    return f"{repo}/blob/main/{value.lstrip('/')}"
+    return repo_path(s, value)
 
 
 def render_skill(s: dict, hub: dict, stages: dict, lang: str, reg_disc: dict = None,
@@ -2692,7 +2714,13 @@ def render_skill(s: dict, hub: dict, stages: dict, lang: str, reg_disc: dict = N
     reg_disc = reg_disc or {}
     reqs_html = render_requirements(s, lang)
     repo = (s.get("repository") or "").rstrip("/")
-    pkg = f"{repo}/tree/main/{s.get('slug')}"
+    slug = s.get("slug") or ""
+    # O registry às vezes já aponta para o diretório da skill (…/tree/main/<slug>).
+    # Sem esta checagem o link sai duplicado e responde 404.
+    if not repo or repo.endswith("/" + slug) or repo.endswith("/tree/main/" + slug):
+        pkg = repo
+    else:
+        pkg = f"{repo}/tree/main/{slug}"
     raw_url = ((hub.get("repo_url") or repo).rstrip("/")
                + f"/raw/main/{s.get('slug')}/SKILL.md")
     doi = s.get("doi_version")
@@ -2740,7 +2768,7 @@ def render_skill(s: dict, hub: dict, stages: dict, lang: str, reg_disc: dict = N
         for label, u in plinks)
     install_block = f'<pre><code>{esc(install)}</code></pre>' if install else f'<p class="note">{esc(t(lang, "no_install"))}</p>'
 
-    out += f"""<section class="skill-head" {stage_style(stage)}><div class="wrap">
+    out += f"""<main id="main"><section class="skill-head" {stage_style(stage)}><div class="wrap">
   <div class="crumbs"><a href="{rel}{page_path('home', lang)}">{t(lang,'hub')}</a> /
     <a href="{rel}{page_path('home', lang)}#skills">{t(lang,'nav_catalogue')}</a> /
     <span class="current">{esc(s.get('id'))}</span></div>
@@ -2784,7 +2812,7 @@ def render_skill(s: dict, hub: dict, stages: dict, lang: str, reg_disc: dict = N
   </div>
 </div></section>
 
-<main id="main" class="wrap"><div class="cols">
+<div class="wrap"><div class="cols">
   <div>
     <h2 class="sec">{t(lang,'when_h')}</h2>
     <p>{esc(objective)}</p>
@@ -2885,7 +2913,7 @@ def render_roadmap(s: dict, hub: dict, stages: dict, lang: str, reg_disc: dict =
                             "creativeWorkStatus": "UnderDevelopment",
                             "inLanguage": "pt-BR" if lang == "pt" else "en"})
     out += site_header(rel, lang, hub, page="skill", slug=s.get("slug"), active="catalogue")
-    out += f"""<section class="skill-head" {stage_style(stage)}><div class="wrap">
+    out += f"""<main id="main"><section class="skill-head" {stage_style(stage)}><div class="wrap">
   <div class="crumbs"><a href="{rel}{page_path('home', lang)}">{t(lang,'hub')}</a> /
     <a href="{rel}{page_path('home', lang)}#roadmap">{t(lang,'roadmap_h')}</a> /
     <span class="current">{esc(s.get('id'))}</span></div>
@@ -2897,7 +2925,7 @@ def render_roadmap(s: dict, hub: dict, stages: dict, lang: str, reg_disc: dict =
     <span class="badge stage">{esc(name)}</span>
   </div>
 </div></section>
-<main id="main" class="wrap"><div class="cols">
+<div class="wrap"><div class="cols">
   <div>
     <p class="notice">{esc(t(lang,'roadmap_notice'))}</p>
     <h2 class="sec">{t(lang,'roadmap_documented')}</h2>
@@ -2958,7 +2986,7 @@ def sitemap(reg: dict, hub: dict) -> str:
     urls = []
     for lang in LANGS:
         for page in ("home", "concepts", "using", "evidence", "contribute", "about",
-                     *ENTENDA_PAGES):
+                     "bibliografia", *ENTENDA_PAGES):
             urls.append((canonical(page, lang, hub), "1.0" if page == "home" else "0.7"))
         for s in reg["skills"]:
             prio = "0.8" if s.get("status") == "available" else "0.4"

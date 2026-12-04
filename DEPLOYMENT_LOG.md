@@ -1259,6 +1259,31 @@ escolha.
 
 **Verificado:** 83 arquivos, 12 testes verdes, hash `edccb22e346742b4`.
 
+## Entry 042 — 2026-12-04 — Correções da auditoria integral
+
+**Status:** done
+
+- **Links quebrados (P1).** O renderizador concatenava `/tree/main/<slug>` a um `repository` que em seis
+  skills já terminava no diretório da skill. Resultado: `…/tree/main/x/tree/main/x`, 404 em 24 pontos.
+  Agora há `repo_base()` e `repo_path()`: a raiz do repositório é calculada uma vez, o slug entra no máximo
+  uma vez, e o caminho relativo que já vem com o slug não é prefixado de novo.
+- **Sitemap.** Passou de 60 para 62 URLs, incluindo as duas bibliografias.
+- **`<h1>` fora de `<main>` (P1).** 34 páginas — home e 33 fichas — tinham o título antes do marco principal,
+  o que fazia o atalho "pular para o conteúdo" pular justamente a manchete. `<main>` agora abre antes do hero
+  e do cabeçalho de ficha; uma página, um `<main>`.
+- **Contagem do catálogo (P2).** As oito fichas do roadmap eram renderizadas duas vezes, com `data-skill`
+  nas duas cópias: o filtro contava 24 resultados para 16 skills. As cópias do roadmap passaram a usar
+  `data-roadmap` e a contagem estática segue a mesma fonte do filtro.
+- **Texto.** "Trinta termos" (são 27) saiu; o glossário EN não afirma mais que execução local impede saída
+  de dados; "o DOI de versão identifica a execução" virou "identifica a versão arquivada", em PT e EN.
+
+**Não aplicado, e por quê.** Divergência de versão entre Zenodo e CFF (P2) exige novo depósito, não edição de
+site. Traduções EN que perderam procedimento (P2) exigem reescrita de conteúdo a partir do PT — não é
+substituição mecânica. Descrições de Codex e Gemini (P3) dependem de conferir a documentação dos dois
+fornecedores na data. Maturidade divergente entre registry e frontmatter (P3) é decisão editorial de Leo.
+
+**Verificado:** 89 arquivos, 12 testes verdes, hash `688ca84d832c0414`.
+
 ## Next steps (ordered)
 
 1. ~~Operator authorises repository creation (private first)~~ — done, private repository exists.
