@@ -76,6 +76,8 @@ def _lista_abnt(r: dict) -> str:
             partes.append((r.get("sigla") or r.get("editora") or "ANÔNIMO").upper())
         else:
             partes.append(f"{fam.upper()}, {nom}")
+    if r.get("sigla"):
+        return r["sigla"].upper()
     if len(partes) > 3:
         return _sem_ponto_duplo(partes[0]) + " et al"
     return "; ".join(partes)
@@ -93,6 +95,8 @@ def _lista_apa(r: dict) -> str:
         partes.append(f"{fam}, {iniciais}")
     if len(partes) > 20:
         partes = partes[:19] + ["..."] + partes[-1:]
+    if r.get("sigla"):
+        return r["sigla"]
     if len(partes) == 1:
         return partes[0]
     return ", ".join(partes[:-1]) + ", & " + partes[-1]
@@ -118,8 +122,10 @@ def _data_acesso(iso: str, lang: str) -> str:
 
 def _curta(r: dict, lang: str) -> str:
     fams = [(a.get("familia") or "").strip() for a in r["autores"]]
-    if not any(fams):                     # organização: usa a sigla
-        fams = [(r.get("sigla") or r.get("editora") or "Anônimo").strip()]
+    if r.get("sigla"):                    # organização com sigla publicada
+        fams = [r["sigla"]]
+    elif not any(fams):
+        fams = [(r.get("editora") or "Anônimo").strip()]
     ano = _ano(r) or ("s.d." if lang == "pt" else "n.d.")
     if _eh_organizacao(r):
         return f"{fams[0]}, {ano}"

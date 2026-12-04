@@ -747,7 +747,9 @@ independent axes answer better than a single list of categories.</p>
   <li><strong>Autonomous</strong> — works for longer within limits defined in advance.</li>
 </ol>
 <p>This axis is about control, not quality: an assistive agent with good verification is more reliable than an
-autonomous one with no record.</p>
+autonomous one with no record. It is also not a single ladder — levels of automation are described by function
+(getting information, choosing options, executing the action), not by one global number
+[[cite:parasuraman-2000|typology]].</p>
 
 <h2 class="sec-h">3. Environment</h2>
 <p>Terminal · desktop app · browser · code editor · cloud · local install. The environment decides where data
