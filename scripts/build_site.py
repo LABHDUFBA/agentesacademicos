@@ -1371,6 +1371,7 @@ summary:focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
 .biblio-lista a{word-break:break-word}
 .biblio-nota{margin:6px 0 0;font-size:0.78rem;line-height:1.5;color:var(--ink-2,var(--muted));font-style:italic}
 .biblio-uso{margin:6px 0 0;font-size:0.75rem;color:var(--muted);font-family:var(--mono)}
+.biblio-tag{text-transform:uppercase;letter-spacing:0.04em;font-size:0.62rem;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:0 4px}
 .biblio-uso a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
 .biblio-lista li:target{background:var(--brand-soft)}
 .entenda-pager{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:34px 0 0;
@@ -2349,12 +2350,14 @@ def render_bibliografia(hub: dict, lang: str) -> str:
             paginas = [p for p in usada_em.get(r["id"], []) if p in rotulos]
             uso = ""
             if paginas:
+                preposicao = "Citada em" if lang == "pt" else "Cited in"
                 links = ", ".join(
-                    f'<a href="{rel}{page_path(p, lang)}">{esc(rotulos[p])}</a>' for p in paginas)
+                    f'<a href="{rel}{page_path(p, lang)}" title="{esc(preposicao)}: {esc(rotulos[p])}">'
+                    f'{esc(rotulos[p])}</a>' for p in paginas)
+                rotulo = ""
                 if r["categoria"] == "fornecedor":
-                    rotulo = "Exemplifica: " if lang == "pt" else "Illustrates: "
-                else:
-                    rotulo = "Sustenta: " if lang == "pt" else "Supports: "
+                    marca = "exemplifica" if lang == "pt" else "illustrates"
+                    rotulo = f'<span class="biblio-tag">{marca}</span> '
                 uso = f'<p class="biblio-uso">{rotulo}{links}</p>'
             nota = ""
             if r.get("nota"):
@@ -2366,32 +2369,30 @@ def render_bibliografia(hub: dict, lang: str) -> str:
     if lang == "pt":
         intro = ('<p class="lede-strong">As definições e afirmações centrais deste percurso remetem a '
                  'fontes identificadas. As entradas abaixo estão no mesmo formato dos metadados que geram '
-                 'as citações no texto, '
-                 'e cada uma informa em quais páginas ela sustenta o quê.</p>'
+                 'as citações no texto.</p>'
                  '<p>As referências foram conferidas em <strong>4 de dezembro de 2026</strong>: os DOI na API '
                  'do Crossref, os preprints na API do arXiv, as demais páginas abertas no navegador. '
                  'Data de acesso registrada por item.</p>')
-        nota = ('<p class="fontes-nota">Documentação de fornecedor aparece separada de propósito. '
-                'A documentação da Anthropic, da OpenAI ou do Google explica muito bem o próprio sistema, '
-                'mas não sustenta sozinha afirmações gerais sobre agentes — para isso entram a literatura '
-                'acadêmica, os relatórios institucionais e as especificações abertas.</p>')
+        nota = ('<p class="fontes-nota">O link sob cada entrada indica em que página a fonte é usada. '
+                'Documentação de fornecedor aparece separada de propósito e marcada como '
+                '<em>exemplifica</em>: ela explica o próprio sistema, mas não sustenta sozinha afirmação '
+                'geral sobre agentes.</p>')
         titulo = "Bibliografia"
         lede = "As fontes que sustentam as definições, tipologias, riscos e recomendações deste site."
     else:
         intro = ('<p class="lede-strong">The definitions and central claims in this path refer to '
                  'identified sources. The entries below come from the same metadata that generates the '
                  'in-text citations, '
-                 'and each one states which pages it supports.</p>'
+                 '</p>'
                  '<p>References were checked on <strong>4 December 2026</strong>: DOIs against the Crossref '
                  'API, preprints against the arXiv API, the remaining pages opened in a browser. '
                  'Access dates are recorded per item.</p>')
-        nota = ('<p class="fontes-nota">Vendor documentation is kept apart on purpose. '
-                'Anthropic, OpenAI or Google documentation explains its own system very well, but it does '
-                'not on its own support general claims about agents — academic literature, institutional '
-                'reports and open specifications do that.</p>')
+        nota = ('<p class="fontes-nota">The link under each entry shows which page uses the source. Vendor '
+                'documentation is kept apart on purpose and marked <em>illustrates</em>: it explains its own '
+                'system but does not on its own support a general claim about agents.</p>')
         titulo = "Bibliography"
         lede = "The sources behind this site's definitions, typologies, risks and recommendations."
-    corpo = intro + "".join(blocos) + nota
+    corpo = intro + nota + "".join(blocos)
     return render_static_page(hub, lang, "bibliografia", titulo, lede, lede, corpo, active="entenda")
 
 
