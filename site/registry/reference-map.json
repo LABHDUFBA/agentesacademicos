@@ -2,7 +2,8 @@
  "gerado_em": "2026-12-04",
  "paginas": [
   {
-   "pagina": "entenda:pt",
+   "pagina": "entenda",
+   "idioma": "pt",
    "ordem": 1,
    "secao": "O percurso",
    "funcao": "especificação",
@@ -11,7 +12,8 @@
    ]
   },
   {
-   "pagina": "entenda_agentes:pt",
+   "pagina": "entenda_agentes",
+   "idioma": "pt",
    "ordem": 1,
    "secao": "Abertura",
    "funcao": "definição",
@@ -23,7 +25,8 @@
    ]
   },
   {
-   "pagina": "entenda_agentes:pt",
+   "pagina": "entenda_agentes",
+   "idioma": "pt",
    "ordem": 2,
    "secao": "Chatbot e agente",
    "funcao": "definição",
@@ -33,7 +36,8 @@
    ]
   },
   {
-   "pagina": "entenda_funciona:pt",
+   "pagina": "entenda_funciona",
+   "idioma": "pt",
    "ordem": 1,
    "secao": "Cada etapa deixa rastro — ou não deveria contar",
    "funcao": "diretriz técnica",
@@ -42,7 +46,8 @@
    ]
   },
   {
-   "pagina": "entenda_funciona:pt",
+   "pagina": "entenda_funciona",
+   "idioma": "pt",
    "ordem": 2,
    "secao": "Cada etapa deixa rastro — ou não deveria contar",
    "funcao": "fundamento",
@@ -51,7 +56,8 @@
    ]
   },
   {
-   "pagina": "entenda_anatomia:pt",
+   "pagina": "entenda_anatomia",
+   "idioma": "pt",
    "ordem": 1,
    "secao": "Abertura",
    "funcao": "formulação",
@@ -60,7 +66,8 @@
    ]
   },
   {
-   "pagina": "entenda_anatomia:pt",
+   "pagina": "entenda_anatomia",
+   "idioma": "pt",
    "ordem": 2,
    "secao": "Abertura",
    "funcao": "levantamento",
@@ -69,7 +76,8 @@
    ]
   },
   {
-   "pagina": "entenda_anatomia:pt",
+   "pagina": "entenda_anatomia",
+   "idioma": "pt",
    "ordem": 3,
    "secao": "Modelo, agente, skill e ferramenta",
    "funcao": "especificação",
@@ -78,7 +86,8 @@
    ]
   },
   {
-   "pagina": "entenda_anatomia:pt",
+   "pagina": "entenda_anatomia",
+   "idioma": "pt",
    "ordem": 4,
    "secao": "Modelo, agente, skill e ferramenta",
    "funcao": "documentação",
@@ -88,7 +97,8 @@
    ]
   },
   {
-   "pagina": "entenda_anatomia:pt",
+   "pagina": "entenda_anatomia",
+   "idioma": "pt",
    "ordem": 5,
    "secao": "Modelo, agente, skill e ferramenta",
    "funcao": "norma",
@@ -97,7 +107,8 @@
    ]
   },
   {
-   "pagina": "entenda_tipos:pt",
+   "pagina": "entenda_tipos",
+   "idioma": "pt",
    "ordem": 1,
    "secao": "2. Grau de autonomia",
    "funcao": "tipologia",
@@ -106,7 +117,8 @@
    ]
   },
   {
-   "pagina": "entenda_tipos:pt",
+   "pagina": "entenda_tipos",
+   "idioma": "pt",
    "ordem": 2,
    "secao": "4. Modelo econômico e abertura",
    "funcao": "norma",
@@ -115,7 +127,8 @@
    ]
   },
   {
-   "pagina": "entenda_escolha:pt",
+   "pagina": "entenda_escolha",
+   "idioma": "pt",
    "ordem": 1,
    "secao": "O que perguntar",
    "funcao": "risco",
@@ -125,7 +138,8 @@
    ]
   },
   {
-   "pagina": "entenda_escolha:pt",
+   "pagina": "entenda_escolha",
+   "idioma": "pt",
    "ordem": 2,
    "secao": "Agentes que existem hoje",
    "funcao": "documentação",
@@ -134,7 +148,8 @@
    ]
   },
   {
-   "pagina": "entenda_escolha:pt",
+   "pagina": "entenda_escolha",
+   "idioma": "pt",
    "ordem": 3,
    "secao": "Agentes que existem hoje",
    "funcao": "documentação",
@@ -143,7 +158,8 @@
    ]
   },
   {
-   "pagina": "entenda_escolha:pt",
+   "pagina": "entenda_escolha",
+   "idioma": "pt",
    "ordem": 4,
    "secao": "Agentes que existem hoje",
    "funcao": "crítica",
@@ -152,7 +168,8 @@
    ]
   },
   {
-   "pagina": "entenda_escolha:pt",
+   "pagina": "entenda_escolha",
+   "idioma": "pt",
    "ordem": 5,
    "secao": "Agentes que existem hoje",
    "funcao": "inventário",
@@ -161,7 +178,8 @@
    ]
   },
   {
-   "pagina": "entenda_limites:pt",
+   "pagina": "entenda_limites",
+   "idioma": "pt",
    "ordem": 1,
    "secao": "Human-in-the-loop, concretamente",
    "funcao": "risco",
@@ -171,7 +189,8 @@
    ]
   },
   {
-   "pagina": "entenda_limites:pt",
+   "pagina": "entenda_limites",
+   "idioma": "pt",
    "ordem": 2,
    "secao": "Human-in-the-loop, concretamente",
    "funcao": "responsabilização",
@@ -180,7 +199,8 @@
    ]
   },
   {
-   "pagina": "entenda_limites:pt",
+   "pagina": "entenda_limites",
+   "idioma": "pt",
    "ordem": 3,
    "secao": "Human-in-the-loop, concretamente",
    "funcao": "autoria",
@@ -189,10 +209,228 @@
    ]
   },
   {
-   "pagina": "entenda_limites:pt",
+   "pagina": "entenda_limites",
+   "idioma": "pt",
    "ordem": 4,
    "secao": "Riscos específicos de pesquisa",
    "funcao": "evidência",
+   "fontes": [
+    "walters-wilder-2023"
+   ]
+  },
+  {
+   "pagina": "entenda",
+   "idioma": "en",
+   "ordem": 1,
+   "secao": "The path",
+   "funcao": "specification",
+   "fontes": [
+    "agentskills-spec"
+   ]
+  },
+  {
+   "pagina": "entenda_agentes",
+   "idioma": "en",
+   "ordem": 1,
+   "secao": "Opening",
+   "funcao": "definition",
+   "fontes": [
+    "russell-norvig-2020",
+    "franklin-graesser-1997",
+    "wooldridge-2009",
+    "wang-2024-survey"
+   ]
+  },
+  {
+   "pagina": "entenda_agentes",
+   "idioma": "en",
+   "ordem": 2,
+   "secao": "Chatbot and agent",
+   "funcao": "definition",
+   "fontes": [
+    "oecd-2026-agentic",
+    "franklin-graesser-1997"
+   ]
+  },
+  {
+   "pagina": "entenda_funciona",
+   "idioma": "en",
+   "ordem": 1,
+   "secao": "Every step leaves a trace — or should not count",
+   "funcao": "technical guidance",
+   "fontes": [
+    "anthropic-building-effective-agents"
+   ]
+  },
+  {
+   "pagina": "entenda_funciona",
+   "idioma": "en",
+   "ordem": 2,
+   "secao": "Every step leaves a trace — or should not count",
+   "funcao": "foundation",
+   "fontes": [
+    "yao-2022-react"
+   ]
+  },
+  {
+   "pagina": "entenda_anatomia",
+   "idioma": "en",
+   "ordem": 1,
+   "secao": "Opening",
+   "funcao": "formulation",
+   "fontes": [
+    "bojieli-ai-agent-book"
+   ]
+  },
+  {
+   "pagina": "entenda_anatomia",
+   "idioma": "en",
+   "ordem": 2,
+   "secao": "Opening",
+   "funcao": "survey",
+   "fontes": [
+    "wang-2024-survey"
+   ]
+  },
+  {
+   "pagina": "entenda_anatomia",
+   "idioma": "en",
+   "ordem": 3,
+   "secao": "Model, agent, skill and tool",
+   "funcao": "specification",
+   "fontes": [
+    "agentskills-spec"
+   ]
+  },
+  {
+   "pagina": "entenda_anatomia",
+   "idioma": "en",
+   "ordem": 4,
+   "secao": "Model, agent, skill and tool",
+   "funcao": "documentation",
+   "fontes": [
+    "anthropic-agent-skills-overview",
+    "anthropic-claude-code-skills"
+   ]
+  },
+  {
+   "pagina": "entenda_anatomia",
+   "idioma": "en",
+   "ordem": 5,
+   "secao": "Model, agent, skill and tool",
+   "funcao": "standard",
+   "fontes": [
+    "mcp-spec"
+   ]
+  },
+  {
+   "pagina": "entenda_tipos",
+   "idioma": "en",
+   "ordem": 1,
+   "secao": "2. Degree of autonomy",
+   "funcao": "typology",
+   "fontes": [
+    "parasuraman-2000"
+   ]
+  },
+  {
+   "pagina": "entenda_tipos",
+   "idioma": "en",
+   "ordem": 2,
+   "secao": "4. Economic model and openness",
+   "funcao": "standard",
+   "fontes": [
+    "osi-osd"
+   ]
+  },
+  {
+   "pagina": "entenda_escolha",
+   "idioma": "en",
+   "ordem": 1,
+   "secao": "What to ask",
+   "funcao": "risk",
+   "fontes": [
+    "nist-2023-ai-rmf",
+    "owasp-agent-security"
+   ]
+  },
+  {
+   "pagina": "entenda_escolha",
+   "idioma": "en",
+   "ordem": 2,
+   "secao": "Agents that exist today",
+   "funcao": "documentation",
+   "fontes": [
+    "openai-codex-agents-md"
+   ]
+  },
+  {
+   "pagina": "entenda_escolha",
+   "idioma": "en",
+   "ordem": 3,
+   "secao": "Agents that exist today",
+   "funcao": "documentation",
+   "fontes": [
+    "google-gemini-cli-gemini-md"
+   ]
+  },
+  {
+   "pagina": "entenda_escolha",
+   "idioma": "en",
+   "ordem": 4,
+   "secao": "Agents that exist today",
+   "funcao": "critique",
+   "fontes": [
+    "kapoor-2024-agents-matter"
+   ]
+  },
+  {
+   "pagina": "entenda_escolha",
+   "idioma": "en",
+   "ordem": 5,
+   "secao": "Agents that exist today",
+   "funcao": "inventory",
+   "fontes": [
+    "staufer-2025-agent-index"
+   ]
+  },
+  {
+   "pagina": "entenda_limites",
+   "idioma": "en",
+   "ordem": 1,
+   "secao": "Human-in-the-loop, concretely",
+   "funcao": "risk",
+   "fontes": [
+    "nist-2023-ai-rmf",
+    "amershi-2019-guidelines"
+   ]
+  },
+  {
+   "pagina": "entenda_limites",
+   "idioma": "en",
+   "ordem": 2,
+   "secao": "Human-in-the-loop, concretely",
+   "funcao": "accountability",
+   "fontes": [
+    "raji-2020-accountability"
+   ]
+  },
+  {
+   "pagina": "entenda_limites",
+   "idioma": "en",
+   "ordem": 3,
+   "secao": "Human-in-the-loop, concretely",
+   "funcao": "authorship",
+   "fontes": [
+    "cope-2023-authorship-ai"
+   ]
+  },
+  {
+   "pagina": "entenda_limites",
+   "idioma": "en",
+   "ordem": 4,
+   "secao": "Risks specific to research",
+   "funcao": "evidence",
    "fontes": [
     "walters-wilder-2023"
    ]

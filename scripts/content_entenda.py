@@ -232,7 +232,7 @@ and memory condition what it may do. Every arrow is a dependency that can fail.<
 
 <div class="callout">
   <p><strong>The sentence that sums up this section.</strong> The skill is not the agent: it is a protocol
-  legible to the agent for carrying out a task in a bounded, verifiable and reusable way.</p>
+  legible to the agent for carrying out a task in a bounded, verifiable and reusable way [[cite:agentskills-spec|specification]].</p>
 </div>
 
 <p>If you already know all this and came for the procedure, go straight to a
@@ -282,7 +282,7 @@ de controle, não um grau de independência.</p>
   pessoa — e é essa pessoa que responde pelo resultado.</p>
 </div>
 <p>Para um projeto acadêmico, a diferença é decisiva. O site não apresenta agentes como pesquisadores
-independentes, e sim como infraestrutura de ação delegada e supervisionada. A delegacia é explícita: o que
+independentes, e sim como infraestrutura de ação delegada e supervisionada. A delegação é explícita: o que
 foi delegado, com que ferramentas, sob que condições e com que verificação.</p>
 
 <h2 class="sec-h">Três perguntas que separam promessa de capacidade</h2>

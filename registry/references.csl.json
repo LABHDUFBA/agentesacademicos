@@ -21,16 +21,16 @@
     }
    ],
    "ano": 1997,
-   "veiculo": "Lecture Notes in Computer Science",
-   "volume": "",
+   "veiculo": "Intelligent Agents III: Agent Theories, Architectures, and Languages (ATAL 1996)",
+   "volume": "1193",
    "numero": "",
    "paginas": "21-35",
-   "editora": "Springer Berlin Heidelberg",
+   "editora": "Springer",
    "doi": "10.1007/bfb0013570",
    "url": "",
    "acesso": "2026-12-04",
    "idioma": "en",
-   "verificado": "Crossref",
+   "verificado": "Springer Nature Link (LNAI v. 1193)",
    "edicao": ""
   },
   {
@@ -135,7 +135,8 @@
    "acesso": "2026-12-04",
    "idioma": "en",
    "verificado": "Crossref",
-   "edicao": ""
+   "edicao": "",
+   "article-number": "186345"
   },
   {
    "id": "walters-wilder-2023",
@@ -163,7 +164,8 @@
    "acesso": "2026-12-04",
    "idioma": "en",
    "verificado": "Crossref",
-   "edicao": ""
+   "edicao": "",
+   "article-number": "14045"
   },
   {
    "id": "raji-2020-accountability",
@@ -403,7 +405,7 @@
   {
    "id": "yao-2022-react",
    "categoria": "academico",
-   "tipo": "article",
+   "tipo": "proceedings-article",
    "titulo": "ReAct: Synergizing Reasoning and Acting in Language Models",
    "autores": [
     {
@@ -435,18 +437,21 @@
      "nome": "Yuan"
     }
    ],
-   "ano": 2022,
-   "veiculo": "arXiv",
+   "ano": 2023,
+   "veiculo": "The Eleventh International Conference on Learning Representations (ICLR)",
    "volume": "",
-   "numero": "2210.03629",
+   "numero": "",
    "paginas": "",
-   "editora": "arXiv",
-   "doi": "10.48550/arXiv.2210.03629",
-   "url": "https://arxiv.org/abs/2210.03629",
+   "editora": "ICLR",
+   "doi": "",
+   "url": "https://iclr.cc/virtual/2023/oral/12647",
    "acesso": "2026-12-04",
    "idioma": "en",
-   "verificado": "API arXiv",
-   "edicao": ""
+   "verificado": "página da ICLR 2023",
+   "edicao": "",
+   "url_alt": "https://arxiv.org/abs/2210.03629",
+   "nota": "Versão publicada na ICLR 2023 (oral, top 5%). O preprint é arXiv:2210.03629.",
+   "preprint": false
   },
   {
    "id": "kapoor-2024-agents-matter",
@@ -486,7 +491,8 @@
    "acesso": "2026-12-04",
    "idioma": "en",
    "verificado": "API arXiv",
-   "edicao": ""
+   "edicao": "",
+   "preprint": true
   },
   {
    "id": "russell-norvig-2020",
@@ -514,7 +520,8 @@
    "url": "https://aima.cs.berkeley.edu/",
    "acesso": "2026-12-04",
    "idioma": "en",
-   "verificado": "página oficial do livro"
+   "verificado": "catálogo da Pearson",
+   "nota": "Publicação em abril de 2020; o exemplar traz copyright de 2021. O site adota o ano de publicação e mantém essa convenção em todo o percurso."
   },
   {
    "id": "wooldridge-2009",
@@ -544,25 +551,28 @@
    "id": "bojieli-ai-agent-book",
    "categoria": "academico",
    "tipo": "book",
-   "titulo": "AI Agents in Depth: From principles to practice",
+   "titulo": "Agentes de IA em Profundidade: Princípios de Design e Prática de Engenharia",
    "autores": [
     {
      "familia": "Li",
      "nome": "Bojie"
     }
    ],
-   "ano": null,
+   "ano": 2026,
    "veiculo": "",
    "volume": "",
    "numero": "",
    "paginas": "",
    "editora": "",
    "doi": "",
-   "url": "https://bojieli.github.io/ai-agent-book/astro/en",
+   "url": "https://bojieli.github.io/ai-agent-book/index.ptbr",
    "acesso": "2026-12-04",
-   "idioma": "en",
-   "verificado": "livro aberto, sem data de publicação na página",
-   "edicao": ""
+   "idioma": "pt",
+   "verificado": "página PT-BR e build_epub.sh do repositório",
+   "edicao": "3.0",
+   "tradutor": "Leonardo F. Nascimento",
+   "url_alt": "https://github.com/bojieli/ai-agent-book",
+   "nota": "Versão 3.0 da edição brasileira; o ano segue a revisão do repositório, não uma data de publicação declarada."
   },
   {
    "id": "cope-2023-authorship-ai",
@@ -575,19 +585,20 @@
      "nome": ""
     }
    ],
-   "ano": 2023,
+   "ano": 2024,
    "veiculo": "",
    "volume": "",
    "numero": "",
    "paginas": "",
    "editora": "COPE",
-   "doi": "",
+   "doi": "10.24318/cCVRZBms",
    "url": "https://publicationethics.org/guidance/cope-position/authorship-and-ai-tools",
    "acesso": "2026-12-04",
    "idioma": "en",
-   "verificado": "texto confirmado em espelhos institucionais; site bloqueia acesso automatizado",
+   "verificado": "Crossref (10.24318/cCVRZBms)",
    "edicao": "",
-   "sigla": "COPE"
+   "sigla": "COPE",
+   "nota": "Posição original publicada em 2023; a versão registrada no Crossref data de 20 de agosto de 2024."
   },
   {
    "id": "owasp-agent-security",
@@ -662,7 +673,8 @@
    "idioma": "en",
    "verificado": "página da especificação",
    "edicao": "",
-   "sigla": "MCP"
+   "sigla": "MCP",
+   "nota": "Versão adotada por este site para reprodutibilidade. A especificação vigente é posterior (2026-07-28)."
   },
   {
    "id": "osi-osd",

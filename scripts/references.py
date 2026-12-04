@@ -23,6 +23,11 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 ARQUIVO = RAIZ / "registry" / "references.csl.json"
 
+# Tipos CSL que recebem tratamento de artigo (o JSON vem do Crossref: journal-article,
+# proceedings-article etc. — comparar contra conjunto, não contra uma lista solta).
+TIPOS_ARTIGO = {"article", "article-journal", "journal-article",
+                "paper-conference", "proceedings-article", "book-chapter"}
+
 CATEGORIAS = {
     "academico": ("Literatura acadêmica", "Academic literature"),
     "relatorio": ("Relatórios e orientações institucionais", "Institutional reports and guidance"),
@@ -106,6 +111,29 @@ def _ano(r: dict) -> str:
     return str(r["ano"]) if r.get("ano") else ""
 
 
+def _ordinal(n: str) -> str:
+    """2 -> 2nd; 3 -> 3rd; 4 -> 4th; 11 -> 11th."""
+    try:
+        i = int(str(n).strip())
+    except ValueError:
+        return str(n)
+    if 10 <= i % 100 <= 20:
+        suf = "th"
+    else:
+        suf = {1: "st", 2: "nd", 3: "rd"}.get(i % 10, "th")
+    return f"{i}{suf}"
+
+
+def _edicao(r: dict, lang: str) -> str:
+    """Edição numérica vira ordinal em inglês; versões com ponto viram 'versão 3.0'."""
+    ed = str(r.get("edicao") or "").strip()
+    if not ed:
+        return ""
+    if "." in ed:                      # versão de obra aberta, não edição comercial
+        return f"versão {ed}" if lang == "pt" else f"version {ed}"
+    return f"{ed}. ed." if lang == "pt" else f"{_ordinal(ed)} ed."
+
+
 def _data_acesso(iso: str, lang: str) -> str:
     if not iso:
         return ""
@@ -166,28 +194,41 @@ def abnt(r: dict) -> str:
         autores += "."
     partes: list[str] = [autores]
 
-    if r["tipo"] in ("article", "paper-conference", "book-chapter"):
+    if r["tipo"] in TIPOS_ARTIGO:
         partes.append(f"{titulo}.")
         if r.get("veiculo"):
             vol = f", v. {r['volume']}" if r.get("volume") else ""
             num = f", n. {r['numero']}" if r.get("numero") else ""
-            pag = f", p. {r['paginas'].replace('-', '–')}" if r.get("paginas") else ""
+            if r.get("article-number"):
+                pag = f", art. {r['article-number']}"
+            elif r.get("paginas"):
+                pag = f", p. {r['paginas'].replace('-', '–')}"
+            else:
+                pag = ""
             partes.append(f"<em>{html.escape(r['veiculo'])}</em>{vol}{num}{pag}")
     else:
         partes.append(f"<strong>{titulo}</strong>.")
-        if r.get("edicao"):
-            partes.append(f"{r['edicao']}. ed.")
+        if _edicao(r, "pt"):
+            partes.append(_edicao(r, "pt"))
         ed = (r.get("editora") or "").rstrip(".")
         sigla = (r.get("sigla") or "").lower()
         if ed and ed.lower() != sigla:
             partes.append(html.escape(ed))
 
-    if r.get("ano"):
-        partes.append(str(r["ano"]))
-    elif r.get("veiculo"):
-        partes.append("s.d.")
+    ano = str(r["ano"]) if r.get("ano") else ("s.d." if r.get("veiculo") else "")
+    if ano:
+        ultimo = partes[-1]
+        if (not ultimo.endswith((".", "?", "!")) and r["tipo"] not in TIPOS_ARTIGO
+                and not ultimo.startswith("<em>")):
+            partes[-1] = ultimo + ","
+        partes.append(ano)
 
-    saida = " ".join(p if p.endswith((".", "?", "!")) else p + "." for p in partes)
+    if r.get("tradutor"):
+        partes.insert(2 if len(partes) > 2 else 1,
+                      f"Tradução de {html.escape(r['tradutor'])}.")
+    saida = " ".join(p if p.endswith((".", "?", "!", ",")) else p + "." for p in partes)
+    if r.get("preprint"):
+        saida += " Preprint."
     if link:
         saida += (f' Disponível em: <a href="{html.escape(link)}" rel="noopener">'
                   f'{html.escape(link)}</a>.')
@@ -205,26 +246,40 @@ def apa(r: dict) -> str:
         titulo += ": " + html.escape(r["subtitulo"])
     link = _link(r)
 
-    if r["tipo"] in ("article", "paper-conference", "book-chapter"):
+    if r["tipo"] in TIPOS_ARTIGO:
         texto = f"{autores} {ano}. {titulo}."
     else:
         texto = f"{autores} {ano}. <em>{titulo}</em>."
-        if r.get("edicao"):
-            texto = texto[:-1] + f" ({r['edicao']}th ed.)."
+        if _edicao(r, "en"):
+            texto = texto[:-1] + f" ({_edicao(r, 'en')})."
     if r.get("veiculo") == "arXiv":
         return texto + " <em>arXiv</em>." + (f' <a href="{html.escape(link)}" rel="noopener">'
                                             f'{html.escape(link)}</a>' if link else "")
-    if r.get("veiculo") and r["tipo"] in ("article", "paper-conference", "book-chapter"):
+    if r.get("veiculo") and r["tipo"] in TIPOS_ARTIGO:
         vol = f", {r['volume']}" if r.get("volume") else ""
         num = f"({r['numero']})" if r.get("numero") else ""
-        pag = f", {r['paginas'].replace('-', '–')}" if r.get("paginas") else ""
+        if r.get("article-number"):
+            pag = f", Article {r['article-number']}"
+        elif r.get("paginas"):
+            pag = f", {r['paginas'].replace('-', '–')}"
+        else:
+            pag = ""
         texto += f" <em>{html.escape(r['veiculo'])}</em>{vol}{num}{pag}."
-    elif r.get("editora") and r["tipo"] in ("book", "report"):
-        texto += f" {html.escape(r['editora']).rstrip('.')}."
     if link:
         texto += (f' <a href="{html.escape(link)}" rel="noopener">'
                   f'{html.escape(link)}</a>')
     return texto
+
+
+def nota_html(r: dict, lang: str) -> str:
+    """Nota metodológica da entrada, com identificadores arXiv transformados em link."""
+    nota = (r.get("nota") or "").strip()
+    if not nota:
+        return ""
+    nota = html.escape(nota)
+    nota = re.sub(r"arXiv:(\d{4}\.\d{4,5})",
+                  r'<a href="https://arxiv.org/abs/\1" rel="noopener">arXiv:\1</a>', nota)
+    return nota
 
 
 def entrada(r: dict, lang: str) -> str:
@@ -296,9 +351,10 @@ def fontes_desta_pagina(usos: list[dict], lang: str, href: str = "bibliografia.h
 def mapa(paginas: dict[str, list[dict]]) -> dict:
     """Serializa o mapa página → seção → função → fontes."""
     out = []
-    for pagina, usos in paginas.items():
+    for chave, usos in paginas.items():
+        pagina, _, idioma = chave.partition(":")
         for i, u in enumerate(usos, start=1):
-            out.append({"pagina": pagina, "ordem": i, "secao": u["secao"],
+            out.append({"pagina": pagina, "idioma": idioma, "ordem": i, "secao": u["secao"],
                         "funcao": u["funcao"], "fontes": u["fontes"]})
     return {"gerado_em": "2026-12-04", "paginas": out}
 

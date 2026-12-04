@@ -1369,6 +1369,7 @@ summary:focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
 .biblio-lista li{padding:12px 0;border-top:1px solid var(--line);font-size:0.875rem;line-height:1.65;color:var(--ink)}
 .biblio-lista li:last-child{border-bottom:1px solid var(--line)}
 .biblio-lista a{word-break:break-word}
+.biblio-nota{margin:6px 0 0;font-size:0.78rem;line-height:1.5;color:var(--ink-2,var(--muted));font-style:italic}
 .biblio-uso{margin:6px 0 0;font-size:0.75rem;color:var(--muted);font-family:var(--mono)}
 .biblio-uso a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
 .biblio-lista li:target{background:var(--brand-soft)}
@@ -2350,9 +2351,15 @@ def render_bibliografia(hub: dict, lang: str) -> str:
             if paginas:
                 links = ", ".join(
                     f'<a href="{rel}{page_path(p, lang)}">{esc(rotulos[p])}</a>' for p in paginas)
-                uso = ("<p class=\"biblio-uso\">" +
-                       ("Sustenta: " if lang == "pt" else "Supports: ") + links + "</p>")
-            itens.append(f'<li id="ref-{r["id"]}">{refs.entrada(r, lang)}{uso}</li>')
+                if r["categoria"] == "fornecedor":
+                    rotulo = "Exemplifica: " if lang == "pt" else "Illustrates: "
+                else:
+                    rotulo = "Sustenta: " if lang == "pt" else "Supports: "
+                uso = f'<p class="biblio-uso">{rotulo}{links}</p>'
+            nota = ""
+            if r.get("nota"):
+                nota = f'<p class="biblio-nota">{refs.nota_html(r, lang)}</p>'
+            itens.append(f'<li id="ref-{r["id"]}">{refs.entrada(r, lang)}{nota}{uso}</li>')
         blocos.append(f'<section class="biblio-grupo"><h2 class="sec-h">{esc(titulo)}</h2>'
                       f'<ol class="biblio-lista">{"".join(itens)}</ol></section>')
 
@@ -3024,7 +3031,7 @@ def build(out: Path) -> dict:
 
     (out / "registry").mkdir(parents=True, exist_ok=True)
     (out / "registry" / "reference-map.json").write_text(
-        json.dumps(refs.mapa({f"{p}:{lg}": u for (p, lg), u in USOS.items() if lg == "pt"}),
+        json.dumps(refs.mapa({f"{p}:{lg}": u for (p, lg), u in USOS.items()}),
                    indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     (out / "api").mkdir(parents=True, exist_ok=True)
     (out / "api" / "registry.json").write_text(

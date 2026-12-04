@@ -1240,6 +1240,19 @@ no primeiro parágrafo reescrito — e passa a mentir com aparência de rigor.
 ícone oficial de cada um, normalizado a 64 px e exibido em moldura de 24 px. `assets/img/agents/` é
 copiado pelo build — o `rglob` passou a preservar subpastas, que antes eram ignoradas.
 
+**Rodada de integridade bibliográfica.** O renderizador passou a reconhecer os tipos do Crossref
+(`journal-article`, `proceedings-article`) por conjunto normalizado, e não por lista solta — era isso que
+engolia periódico, volume e páginas de Parasuraman, Amershi, Raji e Staufer. Edições viraram ordinais
+(`2nd`, `4th`), versões de obra aberta viram `versão 3.0`. Localizadores eletrônicos entram como
+`art. 186345` (Wang) e `art. 14045` (Walters e Wilder). ReAct passa a ser citado pela publicação da ICLR 2023,
+com o preprint como nota. COPE adota 2024 — a data do registro no Crossref — com nota sobre a posição original
+de 2023. O livro do Bojie Li entra pela edição brasileira (v3.0, tradução de Leonardo F. Nascimento). MCP fica
+pinado em 2025-11-25, com nota de que a especificação vigente é posterior. Franklin e Graesser ganharam volume
+(1193) e o título do proceedings; Russell e Norvig trazem a convenção de data (publicação 2020, copyright 2021);
+Kapoor et al. está marcado como preprint. O `reference-map.json` passou a registrar os dois idiomas (42
+ocorrências). Na bibliografia, documentação de fornecedor agora diz "Exemplifica", não "Sustenta", e a frase de
+abertura perdeu a promessa de exaustividade.
+
 **Pendente.** O glossário ainda não tem fonte canônica por verbete (exige componente expansível, não um item
 de lista). Cline, Aider, Continue, Goose e OpenHands aparecem nomeados como não verificados na página de
 escolha.

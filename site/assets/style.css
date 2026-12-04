@@ -778,6 +778,7 @@ summary:focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
 .biblio-lista li{padding:12px 0;border-top:1px solid var(--line);font-size:0.875rem;line-height:1.65;color:var(--ink)}
 .biblio-lista li:last-child{border-bottom:1px solid var(--line)}
 .biblio-lista a{word-break:break-word}
+.biblio-nota{margin:6px 0 0;font-size:0.78rem;line-height:1.5;color:var(--ink-2,var(--muted));font-style:italic}
 .biblio-uso{margin:6px 0 0;font-size:0.75rem;color:var(--muted);font-family:var(--mono)}
 .biblio-uso a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
 .biblio-lista li:target{background:var(--brand-soft)}
