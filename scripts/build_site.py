@@ -17,6 +17,7 @@ import re
 import shutil
 import sys
 import unicodedata
+import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -318,6 +319,10 @@ T_EXTRA = {
   "copy_agent_link": "Copiar SKILL.md",
   "agent_link_note": "A pasta traz o SKILL.md e os arquivos de apoio (scripts, references, requirements). O link do SKILL.md, sozinho, serve para o agente ler as instruções — mas não leva os scripts.",
   "copy_fail": "Texto selecionado — use Ctrl+C",
+  "al_open": "Abrir no GitHub",
+  "dl_md": "Baixar SKILL.md",
+  "dl_zip": "Baixar pacote (.zip)",
+  "al_dl_note": "O .md é o arquivo único de instruções; o .zip traz a pasta inteira (SKILL.md, scripts, references, requirements) — é o que se descompacta dentro de <code>~/.hermes/skills/</code>. Os dois links apontam para o arquivo gerado no build a partir do repositório, não para uma cópia editada à mão.",
   "page_using_h": "Como utilizar uma skill",
   "page_using_p": "O caminho curto — mandar o link da skill e deixar o agente instalar — e a instalação manual, para quem prefere fazer à mão.",
   "page_using_d": "Como usar uma skill científica passando o link do SKILL.md ao agente, e como instalar de vez em agentes compatíveis com Agent Skills.",
@@ -423,6 +428,10 @@ T_EXTRA = {
   "copy_agent_link": "Copy SKILL.md",
   "agent_link_note": "The folder carries SKILL.md and the supporting files (scripts, references, requirements). The SKILL.md link alone lets the agent read the instructions — but does not bring the scripts.",
   "copy_fail": "Text selected — press Ctrl+C",
+  "al_open": "Open on GitHub",
+  "dl_md": "Download SKILL.md",
+  "dl_zip": "Download package (.zip)",
+  "al_dl_note": "The .md is the single instruction file; the .zip carries the whole folder (SKILL.md, scripts, references, requirements) — unpack it inside <code>~/.hermes/skills/</code>. Both links serve the file generated at build time from the repository, not a hand-edited copy.",
   "page_using_h": "How to use a skill",
   "page_using_p": "The short path — sending the skill link and letting the agent install it — and manual installation, for those who prefer to do it by hand.",
   "page_using_d": "How to use a scientific skill by giving the agent the SKILL.md link, and how to install it permanently in Agent Skills-compatible agents.",
@@ -747,9 +756,13 @@ html[data-theme=dark] .theme-toggle .i-moon{display:none}
 /* rótulo em cima, caixa e botão na mesma linha: a caixa cede, o botão não */
 .agent-link-item{margin-top:10px}
 .al-tag{display:block;font-size:0.75rem;color:var(--muted);letter-spacing:.01em;margin-bottom:4px}
-.agent-link code wbr{display:inline}
-.agent-link code{flex:1 1 200px;min-width:0;padding:8px 10px;border-radius:8px;background:var(--surface-2, var(--surface));
-  border:1px solid var(--line);font-size:0.8125rem;overflow-wrap:anywhere}
+.agent-link .al-url wbr{display:inline}
+.agent-link .al-url{flex:1 1 200px;min-width:0;padding:8px 10px;border-radius:8px;background:var(--surface-2, var(--surface));
+  border:1px solid var(--line);font-size:0.8125rem;overflow-wrap:anywhere;display:block;
+  color:var(--ink);text-decoration:none}
+/* o endereço é clicável: sem afordância no hover, o visitante conclui que a caixa é só texto */
+.agent-link .al-url:hover,.agent-link .al-url:focus-visible{border-color:var(--link);color:var(--link);text-decoration:underline}
+.al-dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .brand-title{display:inline-block}
 .brand-bot{width:38px;height:38px;flex:0 0 auto;color:var(--link);display:block;
   align-self:center;
@@ -2767,6 +2780,15 @@ def render_skill(s: dict, hub: dict, stages: dict, lang: str, reg_disc: dict = N
         f'<a class="btn" style="margin:0 8px 8px 0" href="{esc(u)}">{esc(label)}</a>'
         for label, u in plinks)
     install_block = f'<pre><code>{esc(install)}</code></pre>' if install else f'<p class="note">{esc(t(lang, "no_install"))}</p>'
+    # O botão de download só existe se o build realmente emitiu o arquivo: apontar para
+    # assets/downloads/<slug>.zip numa skill sem diretório entrega 404 com cara de pacote.
+    dl_ok = bool(slug) and (ROOT / slug / "SKILL.md").exists()
+    dl_html = (f'<div class="al-dl">'
+               f'<a class="btn" href="{rel}assets/downloads/{esc(slug)}/SKILL.md" download>'
+               f'{esc(t(lang, "dl_md"))}</a>'
+               f'<a class="btn primary" href="{rel}assets/downloads/{esc(slug)}.zip" download>'
+               f'{esc(t(lang, "dl_zip"))}</a></div>'
+               f'<p class="note" style="margin:8px 0 0">{t(lang, "al_dl_note")}</p>') if dl_ok else ""
 
     out += f"""<main id="main"><section class="skill-head" {stage_style(stage)}><div class="wrap">
   <div class="crumbs"><a href="{rel}{page_path('home', lang)}">{t(lang,'hub')}</a> /
@@ -2795,7 +2817,8 @@ def render_skill(s: dict, hub: dict, stages: dict, lang: str, reg_disc: dict = N
     <div class="agent-link-item">
       <span class="al-tag">{t(lang,'al_full')}</span>
       <div class="agent-link-row">
-        <code id="agent-dir">{url_break(pkg)}</code>
+        <a class="al-url" id="agent-dir" href="{esc(pkg)}" target="_blank" rel="noopener"
+          title="{esc(t(lang,'al_open'))}">{url_break(pkg)}</a>
         <button class="btn" data-copy="agent-dir" data-copy-text="{esc(pkg)}" data-label="{esc(t(lang,'copy_dir'))}"
           data-done="{esc(t(lang,'copied'))}" data-fail="{esc(t(lang,'copy_fail'))}">{t(lang,'copy_dir')}</button>
       </div>
@@ -2803,12 +2826,14 @@ def render_skill(s: dict, hub: dict, stages: dict, lang: str, reg_disc: dict = N
     <div class="agent-link-item">
       <span class="al-tag">{t(lang,'al_prose')}</span>
       <div class="agent-link-row">
-        <code id="agent-url">{url_break(raw_url)}</code>
+        <a class="al-url" id="agent-url" href="{esc(raw_url)}" target="_blank" rel="noopener"
+          title="{esc(t(lang,'al_open'))}">{url_break(raw_url)}</a>
         <button class="btn" data-copy="agent-url" data-copy-text="{esc(raw_url)}" data-label="{esc(t(lang,'copy_agent_link'))}"
           data-done="{esc(t(lang,'copied'))}" data-fail="{esc(t(lang,'copy_fail'))}">{t(lang,'copy_agent_link')}</button>
       </div>
     </div>
     <p class="note" style="margin:10px 0 0">{t(lang,'agent_link_note')}</p>
+    {dl_html}
   </div>
 </div></section>
 
@@ -2998,6 +3023,47 @@ def sitemap(reg: dict, hub: dict) -> str:
             + body + "\n</urlset>\n")
 
 
+def _skill_zip(skill_dir: Path, dest: Path) -> None:
+    """Pacote determinístico: mesma pasta → mesmo arquivo, byte a byte.
+
+    Sem isso, dois builds seguidos mudam o hash do site e o `--check` do CI acusa divergência
+    que ninguém introduziu. Data fixa e ordem alfabética resolvem; o nome do slug abre o ZIP.
+    """
+    arquivos = sorted(p for p in skill_dir.rglob("*") if p.is_file()
+                      and "__pycache__" not in p.parts and p.suffix != ".pyc"
+                      and not p.name.startswith("."))
+    with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED) as zf:
+        for f in arquivos:
+            zi = zipfile.ZipInfo(f"{skill_dir.name}/{f.relative_to(skill_dir).as_posix()}",
+                                 date_time=(2020, 1, 1, 0, 0, 0))
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            zi.external_attr = 0o644 << 16
+            zf.writestr(zi, f.read_bytes())
+
+
+def emit_skill_downloads(reg: dict, out: Path) -> list:
+    """Copia o SKILL.md e empacota a pasta de cada skill em assets/downloads/.
+
+    O arquivo servido é o do repositório (o build lê o diretório da skill), não uma cópia
+    paralela que envelhece sozinha. Download no mesmo domínio é o único jeito de o atributo
+    `download` funcionar: em URL do GitHub o navegador ignora o atributo e abre o texto.
+    """
+    dl = out / "assets" / "downloads"
+    dl.mkdir(parents=True, exist_ok=True)
+    feitos = []
+    for s in reg["skills"]:
+        slug = s.get("slug") or ""
+        origem = ROOT / slug
+        skill_md = origem / "SKILL.md"
+        if not slug or not skill_md.exists():
+            continue
+        (dl / slug).mkdir(parents=True, exist_ok=True)
+        shutil.copy(skill_md, dl / slug / "SKILL.md")
+        _skill_zip(origem, dl / f"{slug}.zip")
+        feitos.append(slug)
+    return feitos
+
+
 def _write_html(path: Path, text: str) -> None:
     """Write generated HTML without trailing whitespace, so `git diff --check` stays clean."""
     path.write_text("\n".join(line.rstrip() for line in text.splitlines()) + "\n", encoding="utf-8")
@@ -3056,6 +3122,7 @@ def build(out: Path) -> dict:
     brief = ROOT / "templates" / "skill-brief.md"
     if brief.exists():
         shutil.copy(brief, dl / "skill-brief.md")
+    emit_skill_downloads(reg, out)
 
     (out / "registry").mkdir(parents=True, exist_ok=True)
     (out / "registry" / "reference-map.json").write_text(

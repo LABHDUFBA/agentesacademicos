@@ -156,9 +156,13 @@ html[data-theme=dark] .theme-toggle .i-moon{display:none}
 /* rótulo em cima, caixa e botão na mesma linha: a caixa cede, o botão não */
 .agent-link-item{margin-top:10px}
 .al-tag{display:block;font-size:0.75rem;color:var(--muted);letter-spacing:.01em;margin-bottom:4px}
-.agent-link code wbr{display:inline}
-.agent-link code{flex:1 1 200px;min-width:0;padding:8px 10px;border-radius:8px;background:var(--surface-2, var(--surface));
-  border:1px solid var(--line);font-size:0.8125rem;overflow-wrap:anywhere}
+.agent-link .al-url wbr{display:inline}
+.agent-link .al-url{flex:1 1 200px;min-width:0;padding:8px 10px;border-radius:8px;background:var(--surface-2, var(--surface));
+  border:1px solid var(--line);font-size:0.8125rem;overflow-wrap:anywhere;display:block;
+  color:var(--ink);text-decoration:none}
+/* o endereço é clicável: sem afordância no hover, o visitante conclui que a caixa é só texto */
+.agent-link .al-url:hover,.agent-link .al-url:focus-visible{border-color:var(--link);color:var(--link);text-decoration:underline}
+.al-dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .brand-title{display:inline-block}
 .brand-bot{width:38px;height:38px;flex:0 0 auto;color:var(--link);display:block;
   align-self:center;
