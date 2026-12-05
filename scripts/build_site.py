@@ -294,6 +294,10 @@ T_EXTRA = {
   "copy_cite": "Copiar citação", "cite_h": "Como citar",
   "cite_note": "O DOI de versão identifica a versão arquivada; o DOI de conceito reúne as versões.",
   "roadmap_notice": "Este é um registro de roadmap, não um pacote publicado. Não há versão, DOI, citação de software, instalação ou evidência de execução.",
+  "planned_dl_h": "Pacote ainda não publicado",
+  "planned_dl_p": "Esta skill está no roadmap: existe a descrição do método, não o pacote executável. O que se pode baixar hoje é o brief que orienta a escrita — sete seções factuais e as instruções para o agente que for escrevê-la. Quando o pacote existir, os downloads do SKILL.md e do .zip aparecem nesta mesma caixa.",
+  "planned_dl_btn": "Baixar o brief (.md)",
+  "planned_dl_cta": "Como contribuir",
   "roadmap_documented": "O que está documentado",
   "roadmap_paths": "Trilhas previstas", "roadmap_deps": "Dependências previstas",
   "roadmap_deps_none": "Não documentadas publicamente.",
@@ -403,6 +407,10 @@ T_EXTRA = {
   "copy_cite": "Copy citation", "cite_h": "How to cite",
   "cite_note": "The version DOI identifies the archived version; the concept DOI gathers the versions.",
   "roadmap_notice": "This is a roadmap record, not a published package. There is no version, DOI, software citation, installation or execution evidence.",
+  "planned_dl_h": "Package not published yet",
+  "planned_dl_p": "This skill is on the roadmap: the description of the method exists, not the executable package. What you can download today is the brief that guides the writing — seven factual sections and the instructions for the agent that will write it. When the package exists, the SKILL.md and .zip downloads appear in this same box.",
+  "planned_dl_btn": "Download the brief (.md)",
+  "planned_dl_cta": "How to contribute",
   "roadmap_documented": "What is documented",
   "roadmap_paths": "Planned paths", "roadmap_deps": "Planned dependencies",
   "roadmap_deps_none": "Not publicly documented.",
@@ -2953,6 +2961,13 @@ def render_roadmap(s: dict, hub: dict, stages: dict, lang: str, reg_disc: dict =
 <div class="wrap"><div class="cols">
   <div>
     <p class="notice">{esc(t(lang,'roadmap_notice'))}</p>
+    <div class="agent-link">
+      <p><b>{esc(t(lang,'planned_dl_h'))}.</b> {esc(t(lang,'planned_dl_p'))}</p>
+      <div class="al-dl">
+        <a class="btn primary" href="{rel}assets/downloads/skill-brief.md" download>{esc(t(lang,'planned_dl_btn'))}</a>
+        <a class="btn" href="{rel}{page_path('contribute', lang)}">{esc(t(lang,'planned_dl_cta'))}</a>
+      </div>
+    </div>
     <h2 class="sec">{t(lang,'roadmap_documented')}</h2>
     <p>{esc(summary or t(lang,'roadmap_none'))}</p>
     <h2 class="sec">{t(lang,'disc')}</h2>
