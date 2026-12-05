@@ -1284,6 +1284,36 @@ fornecedores na data. Maturidade divergente entre registry e frontmatter (P3) é
 
 **Verificado:** 89 arquivos, 12 testes verdes, hash `688ca84d832c0414`.
 
+## Entry 043 — 2026-12-05 — Download direto na ficha: `.md` e `.zip`
+
+**Status:** done
+
+- **Defeito relatado por quem usou o site.** O endereço "pronto para colar" estava em `<code>`: parecia
+  link, tinha botão de copiar ao lado e não levava a lugar nenhum. Agora é `<a>` com `target="_blank"`
+  e afordância no hover (`border-color`/`color` para `--link`, sublinhado). A página *Como usar* repetia
+  o defeito em outra forma: o exemplo era `…/tree/main/<skill>`, com o marcador literal, que responde
+  404 — virou exemplo real (Zotero) e o texto diz que `<slug>` é o nome do diretório.
+- **Download servido pelo domínio.** `download` só vale na mesma origem; em URL do GitHub o navegador
+  ignora o atributo e abre o texto. O build passou a emitir `assets/downloads/<slug>/SKILL.md` e
+  `assets/downloads/<slug>.zip` (SKILL.md + scripts + references + requirements) lendo o diretório da
+  skill — não uma cópia editada à mão.
+- **ZIP determinístico.** Data fixa (2020-01-01), ordem alfabética e nome do slug na raiz: dois builds
+  seguidos produzem o mesmo arquivo, então o `--check` do CI continua verde. `*.zip` já está no
+  `.gitignore`; o artefato nasce no build do Pages, não no histórico.
+- **Botão só onde há pacote.** `dl_ok` exige `SKILL.md` no diretório da skill. Das 16 entradas do
+  registry, 8 têm pacote (SS-0000, 0001, 0010–0015) e recebem os dois botões; as 8 planejadas
+  (SS-0002–0009) seguem sem download — nenhuma delas tem diretório, `install`, `how_it_works` nem
+  evidência, e `git log --all -- <slug>` está vazio: nunca existiram como pacote. Publicar botão ali
+  seria prometer arquivo inexistente.
+
+**Verificado:** 32 testes verdes (`unittest discover`), `build_site.py --check` → "site is up to date",
+links relativos resolvidos em todas as 105 páginas geradas (0 quebrados), botões e endereços conferidos
+no navegador em 1400/900/390 px nos dois temas (sem overflow horizontal; `aria`/`download` presentes).
+Hash do build: `c79074ca6f4b89c0`.
+
+**Pendente, e por quem.** Os oito pacotes do roadmap exigem escrita de método (SKILL.md, testes,
+`RESULTS.md`), decisão editorial de escopo e maturidade — não são download que se ligue por configuração.
+
 ## Next steps (ordered)
 
 1. ~~Operator authorises repository creation (private first)~~ — done, private repository exists.
