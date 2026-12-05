@@ -204,9 +204,17 @@ USING = {
 "pt": """
 <h2 class="sec-h">O caminho curto</h2>
 <div class="prose">
-<p>Na prática, quase ninguém instala skill à mão: você manda o link, o agente baixa e instala. Cada ficha traz dois endereços prontos — o da pasta da skill no repositório e o do <code>SKILL.md</code>.</p>
+<p>Na prática, quase ninguém instala skill à mão. Cada ficha começa com <b>dois botões de download</b> — o <code>SKILL.md</code> sozinho e o pacote <code>.zip</code> com scripts e referências — e com dois endereços prontos para colar na conversa com o agente.</p>
+<p>Para baixar, clique em <b>Baixar SKILL.md</b> ou <b>Baixar pacote (.zip)</b> na ficha: o arquivo vem do próprio site, com o nome certo. O <code>.zip</code> se descompacta dentro de <code>~/.hermes/skills/</code> no Hermes Agent, ou de <code>~/.claude/skills/</code> no Claude Code.</p>
 </div>
-<pre><code>Instale esta skill: {repo}/tree/main/&lt;skill&gt;</code></pre>
+<h2 class="sec-h">O caminho do agente</h2>
+<div class="prose">
+<p>O pedido tem esta forma — e o endereço que vale é o que está escrito na própria ficha, no botão <b>Copiar pasta</b>:</p>
+</div>
+<pre><code>Instale esta skill: {repo}/tree/main/&lt;slug&gt;</code></pre>
+<div class="prose">
+<p>Exemplo real, que abre direto no pacote: <a href="{repo}/tree/main/zotero-reference-management">gestão de referências Zotero</a>. Se o endereço cair numa página 404, o <code>&lt;slug&gt;</code> está errado — ele é o nome do diretório da skill e aparece no fim da URL de cada ficha.</p>
+</div>
 <div class="prose">
 <p>Com o link da <b>pasta</b>, um agente que tem acesso à web e permissão de escrita baixa tudo: <code>SKILL.md</code>, <code>scripts/</code>, <code>references/</code>, <code>requirements.txt</code>. Ele grava na pasta de skills dele e a skill passa a valer em toda sessão. No Hermes Agent é <code>~/.hermes/skills/&lt;nome&gt;/</code>, conferido com <code>hermes skills list</code>; no Claude Code, <code>~/.claude/skills/&lt;nome&gt;/</code>.</p>
 <p>Com o link do <b>SKILL.md</b>, sozinho, o agente lê as instruções e consegue seguir o método — mas não leva os scripts, e as partes que dependem deles ficam de fora. É o suficiente para entender a skill e para tarefas que só usam a prosa.</p>
@@ -282,9 +290,17 @@ python3 -m pip install -r requirements.txt</code></pre>
 "en": """
 <h2 class="sec-h">The short path</h2>
 <div class="prose">
-<p>In practice almost nobody installs a skill by hand: you send the link, the agent downloads and installs it. Every skill page carries two ready addresses — the skill folder in the repository and its <code>SKILL.md</code>.</p>
+<p>In practice almost nobody installs a skill by hand. Every skill page opens with <b>two download buttons</b> — the <code>SKILL.md</code> alone and the <code>.zip</code> package with scripts and references — plus two ready addresses to paste into the conversation with the agent.</p>
+<p>To download, click <b>Download SKILL.md</b> or <b>Download package (.zip)</b> on the page: the file is served by this site, with the right name. The <code>.zip</code> unpacks inside <code>~/.hermes/skills/</code> for Hermes Agent, or <code>~/.claude/skills/</code> for Claude Code.</p>
 </div>
-<pre><code>Install this skill: {repo}/tree/main/&lt;skill&gt;</code></pre>
+<h2 class="sec-h">The agent path</h2>
+<div class="prose">
+<p>The request looks like this — and the address that counts is the one written on the skill page, under <b>Copy folder</b>:</p>
+</div>
+<pre><code>Install this skill: {repo}/tree/main/&lt;slug&gt;</code></pre>
+<div class="prose">
+<p>A real example that opens the package: <a href="{repo}/tree/main/zotero-reference-management">Zotero reference management</a>. A 404 means the <code>&lt;slug&gt;</code> is wrong — it is the skill directory name and appears at the end of every skill page URL.</p>
+</div>
 <div class="prose">
 <p>With the <b>folder</b> link, an agent with web access and write permission downloads everything: <code>SKILL.md</code>, <code>scripts/</code>, <code>references/</code>, <code>requirements.txt</code>. It writes them into its skills folder and the skill applies to every session. In Hermes Agent that is <code>~/.hermes/skills/&lt;name&gt;/</code>, checked with <code>hermes skills list</code>; in Claude Code, <code>~/.claude/skills/&lt;name&gt;/</code>.</p>
 <p>With the <code>SKILL.md</code> link alone, the agent reads the instructions and can follow the method — but it does not bring the scripts, and the parts that depend on them stay out. That is enough to understand the skill and for tasks that only use the prose.</p>

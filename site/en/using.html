@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="../assets/fonts/heebo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/signika.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=58bd92df91">
+<link rel="stylesheet" href="../assets/style.css?v=866c28d49d">
 <link rel="icon" href="../assets/img/labhd.png">
 <script>try{var t=localStorage.getItem('smd-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"How to use a skill","description":"How to use a scientific skill by giving the agent the SKILL.md link, and how to install it permanently in Agent Skills-compatible agents.","url":"https://agentes.metodosdigitais.org/en/using.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Agentes Acadêmicos","url":"https://agentes.metodosdigitais.org/"}}</script>
@@ -62,9 +62,17 @@
 
 <h2 class="sec-h">The short path</h2>
 <div class="prose">
-<p>In practice almost nobody installs a skill by hand: you send the link, the agent downloads and installs it. Every skill page carries two ready addresses — the skill folder in the repository and its <code>SKILL.md</code>.</p>
+<p>In practice almost nobody installs a skill by hand. Every skill page opens with <b>two download buttons</b> — the <code>SKILL.md</code> alone and the <code>.zip</code> package with scripts and references — plus two ready addresses to paste into the conversation with the agent.</p>
+<p>To download, click <b>Download SKILL.md</b> or <b>Download package (.zip)</b> on the page: the file is served by this site, with the right name. The <code>.zip</code> unpacks inside <code>~/.hermes/skills/</code> for Hermes Agent, or <code>~/.claude/skills/</code> for Claude Code.</p>
 </div>
-<pre><code>Install this skill: https://github.com/LABHDUFBA/agentesacademicos/tree/main/&lt;skill&gt;</code></pre>
+<h2 class="sec-h">The agent path</h2>
+<div class="prose">
+<p>The request looks like this — and the address that counts is the one written on the skill page, under <b>Copy folder</b>:</p>
+</div>
+<pre><code>Install this skill: https://github.com/LABHDUFBA/agentesacademicos/tree/main/&lt;slug&gt;</code></pre>
+<div class="prose">
+<p>A real example that opens the package: <a href="https://github.com/LABHDUFBA/agentesacademicos/tree/main/zotero-reference-management">Zotero reference management</a>. A 404 means the <code>&lt;slug&gt;</code> is wrong — it is the skill directory name and appears at the end of every skill page URL.</p>
+</div>
 <div class="prose">
 <p>With the <b>folder</b> link, an agent with web access and write permission downloads everything: <code>SKILL.md</code>, <code>scripts/</code>, <code>references/</code>, <code>requirements.txt</code>. It writes them into its skills folder and the skill applies to every session. In Hermes Agent that is <code>~/.hermes/skills/&lt;name&gt;/</code>, checked with <code>hermes skills list</code>; in Claude Code, <code>~/.claude/skills/&lt;name&gt;/</code>.</p>
 <p>With the <code>SKILL.md</code> link alone, the agent reads the instructions and can follow the method — but it does not bring the scripts, and the parts that depend on them stay out. That is enough to understand the skill and for tasks that only use the prose.</p>
@@ -144,5 +152,5 @@ python3 -m pip install -r requirements.txt</code></pre>
   <span>Original code and documentation: MIT · no tracking, no cookies</span>
   <span>Icons: Zotero (trademark of the Corporation for Digital Scholarship) and Hermes Agent (Nous Research), used only to indicate integration.</span>
 </div></footer>
-<script src="../assets/app.js?v=58bd92df91"></script>
+<script src="../assets/app.js?v=866c28d49d"></script>
 </body></html>
